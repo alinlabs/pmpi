@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "code": "CUTI_TAHUNAN",
+      "label": "Cuti Tahunan",
+      "description": "Pengajuan cuti reguler sesuai ketentuan dan persetujuan internal perusahaan.",
+      "active": true,
+      "requiresAttachment": false,
+      "note": "Ketentuan hak dan batas hari mengikuti kebijakan resmi perusahaan."
+    },
+    {
+      "code": "CUTI_PENTING",
+      "label": "Cuti Alasan Penting",
+      "description": "Ketidakhadiran terencana untuk keperluan keluarga mendesak sesuai peraturan perusahaan.",
+      "active": true,
+      "requiresAttachment": false,
+      "note": "Kategori dan dokumen pendukung mengikuti ketentuan resmi perusahaan."
+    },
+    {
+      "code": "CUTI_KHUSUS",
+      "label": "Cuti Khusus",
+      "description": "Pengajuan cuti khusus seperti pernikahan, melahirkan, atau keperluan khusus lainnya.",
+      "active": true,
+      "requiresAttachment": true,
+      "note": "Daftar keperluan khusus serta lampiran ditetapkan dalam kebijakan resmi perusahaan."
+    }
+  ]
+}

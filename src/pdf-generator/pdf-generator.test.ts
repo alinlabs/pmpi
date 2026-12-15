@@ -1,0 +1,2193 @@
+import assert from 'node:assert/strict';
+import { test } from 'vitest';
+import jobRoleCatalog from '../data/json/job-roles.json';
+import kpiCatalog from '../data/json/kpi-definitions.json';
+import kpiGeneralDefaults from '../data/json/kpi-general-defaults.json';
+import sopCatalog from '../data/json/sop-documents.json';
+import submissionCatalog from '../data/json/submission-types.json';
+import type { JobRole } from '../data/schemas/job-role-schema';
+import type { KpiDefinition } from '../data/schemas/kpi-definition-schema';
+import type { KpiGeneralConfig } from '../data/schemas/kpi-general-schema';
+import type { CreateKpiRecordInput } from '../data/schemas/kpi-record-schema';
+import type { SopDocument } from '../data/schemas/sop-document-schema';
+import type { SubmissionRequest } from '../data/schemas/submission-request-schema';
+import type {
+  SubmissionCategory,
+  SubmissionCategoryCatalogItem,
+} from '../data/schemas/submission-type-schema';
+import { summarizeScorecardWeights } from '../features/kpi/kpi-calculator';
+import {
+  applyPdfCorsToNodeResponse,
+  buildPdfCorsHeaders,
+  handlePdfCorsPreflight,
+  isPdfMagicHeader,
+  isPdfOriginAllowed,
+  validatePdfResourceUrl,
+} from './cors-handler';
+import { derivePdfFilenameFromUrl, generatePdfDocument } from './generator';
+
+function getCatalogItem(category: SubmissionCategory): SubmissionCategoryCatalogItem {
+  const item = (submissionCatalog.items as SubmissionCategoryCatalogItem[]).find(
+    (entry) => entry.category === category,
+  );
+  assert.ok(item, `Missing catalog item for ${category}`);
+  return item;
+}
+
+function pdfContainsAsciiText(bytes: Uint8Array, needle: string): boolean {
+  const raw = Buffer.from(bytes).toString('latin1');
+  return raw.includes(needle);
+}
+
+test('cors-handler validates allowed origins and preflight responses', () => {
+  assert.equal(isPdfOriginAllowed('https://portal.pmpi.co.id', ['https://portal.pmpi.co.id']), true);
+  assert.equal(isPdfOriginAllowed('https://evil.example', ['https://portal.pmpi.co.id']), false);
+  assert.equal(isPdfOriginAllowed('javascript:alert(1)', ['*']), false);
+
+  const preflightAllowed = handlePdfCorsPreflight('https://portal.pmpi.co.id', {
+    allowedOrigins: ['https://portal.pmpi.co.id'],
+    allowCredentials: true,
+  });
+  assert.equal(preflightAllowed.allowed, true);
+  assert.equal(preflightAllowed.status, 204);
+  assert.equal(preflightAllowed.headers['Access-Control-Allow-Origin'], 'https://portal.pmpi.co.id');
+  assert.equal(preflightAllowed.headers['Access-Control-Allow-Credentials'], 'true');
+
+  const preflightDenied = handlePdfCorsPreflight('https://untrusted.example', {
+    allowedOrigins: ['https://portal.pmpi.co.id'],
+  });
+  assert.equal(preflightDenied.allowed, false);
+  assert.equal(preflightDenied.status, 403);
+  assert.equal(preflightDenied.headers['Access-Control-Allow-Origin'], undefined);
+
+  const headers = buildPdfCorsHeaders('https://cdn.example', { allowedOrigins: ['*'] });
+  assert.equal(headers['Access-Control-Allow-Origin'], '*');
+
+  const capturedHeaders: Record<string, string> = {};
+  let ended = false;
+  const res = {
+    statusCode: 200,
+    setHeader(name: string, value: string) {
+      capturedHeaders[name] = value;
+    },
+    end() {
+      ended = true;
+    },
+  };
+  const handled = applyPdfCorsToNodeResponse(
+    { method: 'OPTIONS', headers: { origin: 'https://portal.pmpi.co.id' } },
+    res,
+    { allowedOrigins: ['https://portal.pmpi.co.id'] },
+  );
+  assert.equal(handled, true);
+  assert.equal(res.statusCode, 204);
+  assert.equal(ended, true);
+  assert.equal(capturedHeaders['Access-Control-Allow-Origin'], 'https://portal.pmpi.co.id');
+});
+
+test('cors-handler validates safe resource URLs and blocks SSRF/private hosts', () => {
+  const localAsset = validatePdfResourceUrl('/assets/sop/aturan-umum.pdf');
+  assert.equal(localAsset.pathname, '/assets/sop/aturan-umum.pdf');
+
+  const remoteAllowed = validatePdfResourceUrl('https://cdn.pmpi.co.id/docs/sop.pdf', [
+    'https://cdn.pmpi.co.id',
+  ]);
+  assert.equal(remoteAllowed.origin, 'https://cdn.pmpi.co.id');
+
+  assert.throws(() => validatePdfResourceUrl('http://cdn.pmpi.co.id/docs/sop.pdf'));
+  assert.throws(() => validatePdfResourceUrl('https://127.0.0.1/secret.pdf'));
+  assert.throws(() => validatePdfResourceUrl('https://169.254.169.254/latest/meta-data'));
+  assert.throws(() => validatePdfResourceUrl('https://192.168.1.10/doc.pdf'));
+  assert.throws(() =>
+    validatePdfResourceUrl('https://other.example/doc.pdf', ['https://cdn.pmpi.co.id']),
+  );
+
+  assert.equal(isPdfMagicHeader(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31])), true);
+  assert.equal(isPdfMagicHeader(new Uint8Array([0x3c, 0x68, 0x74, 0x6d, 0x6c])), false);
+});
+
+test('generatePdfDocument creates valid Cambria A4 PDF binaries for all 10 HRGA documents', async () => {
+  const companyName = 'PT Putra Mandiri Perkasa Indonesia';
+
+  // 1. Surat PKWT (multi-page)
+  const pkwtRequest: SubmissionRequest = {
+    id: 'req-pkwt-1',
+    documentNumber: 'PMPI-PKWT-20261207-099',
+    schemaVersion: 3,
+    category: 'surat-pkwt',
+    status: 'submitted-locally',
+    requestDate: '2026-12-07',
+    createdAt: '2026-12-07T08:00:00.000Z',
+    updatedAt: '2026-12-07T08:00:00.000Z',
+    employee: {
+      fullName: 'Kevin Pebie Ali',
+      employeeNumber: 'PMPI-099 / 1871051909950002',
+      position: 'IT Macro & Development Staff',
+      department: 'IT',
+    },
+    details: {
+      typeCode: 'PKWT_BARU',
+      contractNumber: '099/PKWT-PMPI/XII/2026',
+      startDate: '2026-12-07',
+      endDate: '2027-06-06',
+      employeeSnapshot: {
+        employeeCode: 'PMPI-099',
+        nationalId: '1871051909950002',
+        birthPlace: 'Bandar Lampung',
+        birthDate: '19 September 1995',
+        gender: 'Laki-laki',
+        phoneNumber: '081367999390',
+        ktpStreet: 'Kedamaian Indah Blok I No.12 A',
+        ktpVillage: 'Kedamaian',
+        ktpDistrict: 'Kedamaian',
+        ktpCity: 'Kota Bandar Lampung',
+      },
+    },
+  };
+  const pkwtPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: pkwtRequest,
+    categoryCatalog: getCatalogItem('surat-pkwt'),
+    companyName,
+    subtypeLabel: 'PKWT Baru',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(pkwtPdf.bytes), true);
+  assert.equal(pkwtPdf.filename, 'PMPI-PKWT-20261207-099.pdf');
+  assert.ok(pkwtPdf.pageCount >= 4 && pkwtPdf.pageCount <= 6);
+  assert.equal(pdfContainsAsciiText(pkwtPdf.bytes, 'Cambria'), true);
+
+  // 2. Surat Offering (exactly 2 pages with Kop Surat on both)
+  const offeringRequest: SubmissionRequest = {
+    id: 'req-off-1',
+    documentNumber: 'PMPI-OFF-20261120-033',
+    schemaVersion: 3,
+    category: 'surat-offering',
+    status: 'submitted-locally',
+    requestDate: '2026-11-20',
+    createdAt: '2026-11-20T08:00:00.000Z',
+    updatedAt: '2026-11-20T08:00:00.000Z',
+    employee: {
+      fullName: 'Alvareza Hilka Pratama',
+      employeeNumber: 'PMPI-033',
+      position: 'HRGA Staff',
+      department: 'HRGA',
+    },
+    details: {
+      typeCode: 'OFFERING_PKWT',
+      letterNumber: '033/PK/HGA.PMPI/20.11/2026',
+      targetJoinDate: '2026-12-07',
+      responseDeadline: '2026-11-27',
+      recipientAddress: 'Kp. Cilopang, RT.006 / RW.002, Desa Ciracas, Kec. Kiarapedes, Purwakarta',
+      employmentStatusText: 'Perjanjian Kerja Waktu Tertentu selama 6 (enam) bulan',
+      grade: 'G03',
+      directSupervisor: 'HRGA SPV',
+      workingDaysSchedule: 'Senin – Sabtu, sesuai aturan perusahaan',
+      resignationNoticeDays: '30 (tiga puluh) hari',
+      baseSalary: 'Rp 5.729.876 – Nett/bulan',
+      incentive: 'Rp 270.124',
+    },
+  };
+  const offeringPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: offeringRequest,
+    categoryCatalog: getCatalogItem('surat-offering'),
+    companyName,
+    subtypeLabel: 'Offering Letter PKWT',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(offeringPdf.bytes), true);
+  assert.equal(offeringPdf.pageCount, 2);
+  assert.equal(pdfContainsAsciiText(offeringPdf.bytes, 'Cambria'), true);
+
+  // 3. Pakta Integritas (1 page)
+  const paktaRequest: SubmissionRequest = {
+    id: 'req-pakta-1',
+    documentNumber: 'PMPI-PAKTA-20261210-001',
+    schemaVersion: 3,
+    category: 'pakta-integritas',
+    status: 'submitted-locally',
+    requestDate: '2026-12-10',
+    createdAt: '2026-12-10T08:00:00.000Z',
+    updatedAt: '2026-12-10T08:00:00.000Z',
+    employee: {
+      fullName: 'Alvareza Hilka Pratama',
+      employeeNumber: 'PMPI-033',
+      position: 'HRGA Staff',
+      department: 'HRGA',
+    },
+    details: {
+      typeCode: 'PAKTA_UMUM',
+      effectiveDate: '2026-12-10',
+    },
+  };
+  const paktaPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: paktaRequest,
+    categoryCatalog: getCatalogItem('pakta-integritas'),
+    companyName,
+    subtypeLabel: 'Pakta Integritas Umum',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(paktaPdf.bytes), true);
+  assert.equal(paktaPdf.pageCount, 1);
+  assert.equal(pdfContainsAsciiText(paktaPdf.bytes, 'Cambria'), true);
+
+  // 4. PB Kompensasi (1 page, no kop)
+  const pbKompRequest: SubmissionRequest = {
+    id: 'req-pbk-1',
+    documentNumber: 'PMPI-PBK-20261116-023',
+    schemaVersion: 3,
+    category: 'pb-kompensasi',
+    status: 'submitted-locally',
+    requestDate: '2026-11-16',
+    createdAt: '2026-11-16T08:00:00.000Z',
+    updatedAt: '2026-11-16T08:00:00.000Z',
+    employee: {
+      fullName: 'Achmad Syaihu',
+      employeeNumber: 'PMPI-023 / 3175030811890003',
+      position: 'GA Staff',
+      department: 'GA',
+    },
+    details: {
+      typeCode: 'PB_KOMPENSASI_PKWT',
+      letterNumber: '023/PK/HGA.PMPI/16.11/2026',
+      joinDate: '2026-10-15',
+      effectiveDate: '2026-11-15',
+      pkwtNumber: '087/PKWT-PMPI/X/2026',
+      pkwtDate: '2026-10-15',
+      compensationAmount: '100000',
+      employeeSnapshot: {
+        nationalId: '3175030811890003',
+        birthPlace: 'Jakarta',
+        birthDate: '08 November 1989',
+        ktpAddress:
+          'KP Besar No.23, RT 005 RW 008, Kel. Cipinang Besar Selatan, Kec. Jatinegara, Kota Jakarta Timur',
+      },
+    },
+  };
+  const pbKompPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: pbKompRequest,
+    categoryCatalog: getCatalogItem('pb-kompensasi'),
+    companyName,
+    subtypeLabel: 'PB Kompensasi PKWT',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(pbKompPdf.bytes), true);
+  assert.equal(pbKompPdf.pageCount, 1);
+  assert.equal(pdfContainsAsciiText(pbKompPdf.bytes, 'Cambria'), true);
+  const pbKompText = await extractPdfText(pbKompPdf.bytes);
+  assert.equal(pbKompText.includes('023/PK/HGA.PMPI/16.11/2026'), true);
+  assert.equal(pbKompText.includes('No. 023/PK/HGA.PMPI/16.11/2026'), false);
+
+  // 5. PB Pengakhiran Hubungan Kerja (1 page, no kop)
+  const phkRequest: SubmissionRequest = {
+    id: 'req-phk-1',
+    documentNumber: 'PMPI-PHK-20261223-058',
+    schemaVersion: 3,
+    category: 'surat-phk',
+    status: 'submitted-locally',
+    requestDate: '2026-12-23',
+    createdAt: '2026-12-23T08:00:00.000Z',
+    updatedAt: '2026-12-23T08:00:00.000Z',
+    employee: {
+      fullName: 'Yusuf Kurniawan',
+      employeeNumber: 'PMPI-058 / 3307092811940002',
+      position: 'IT Staff',
+      department: 'IT',
+    },
+    details: {
+      typeCode: 'PHK_KESEPAKATAN',
+      letterNumber: '058/PK/HGA.PMPI/23.12/2026',
+      effectiveDate: '2026-12-23',
+      pkwtNumber: '051/PKWT-PMPI/XII/2025',
+      pkwtDate: '2026-12-23',
+      employeeSnapshot: {
+        nationalId: '3307092811940002',
+        birthPlace: 'Bandar Lampung',
+        birthDate: '28 November 1994',
+        ktpAddress:
+          'Jl. Mayor Kaslam 35, RT. 001/RW. 011, Kel. Wonosobo, Kec. Wonosobo Barat, Kec. Wonosobo, Kab. Wonosobo',
+      },
+    },
+  };
+  const phkPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: phkRequest,
+    categoryCatalog: getCatalogItem('surat-phk'),
+    companyName,
+    subtypeLabel: 'PHK Kesepakatan Bersama',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(phkPdf.bytes), true);
+  assert.equal(phkPdf.pageCount, 1);
+  assert.equal(pdfContainsAsciiText(phkPdf.bytes, 'Cambria'), true);
+  const phkText = await extractPdfText(phkPdf.bytes);
+  assert.equal(phkText.includes('058/PK/HGA.PMPI/23.12/2026'), true);
+  assert.equal(phkText.includes('No. 058/PK/HGA.PMPI/23.12/2026'), false);
+  assert.equal(phkText.includes('PKWT NO.'), false);
+
+  // 6. Surat Referensi Kerja (1 page, bilingual ID/EN)
+  const refRequest: SubmissionRequest = {
+    id: 'req-ref-1',
+    documentNumber: 'PMPI-REF-20261203-071',
+    schemaVersion: 3,
+    category: 'surat-referensi',
+    status: 'submitted-locally',
+    requestDate: '2026-12-03',
+    createdAt: '2026-12-03T08:00:00.000Z',
+    updatedAt: '2026-12-03T08:00:00.000Z',
+    employee: {
+      fullName: 'Roby Asit Effendi',
+      employeeNumber: 'PMPI-071 / 3173012708900005',
+      position: 'Finance Staff',
+      department: 'Finance',
+    },
+    details: {
+      typeCode: 'REFERENSI_PAKLARING',
+      letterNumber: '71/SK/HRGA.PMPI/03.12/2026',
+      joinDate: '2026-08-03',
+      endDate: '2026-12-03',
+      reason: 'Habis Kontrak',
+      reasonForLeavingEn: 'End Contract',
+      employeeSnapshot: {
+        nationalId: '3173012708900005',
+        ktpAddress:
+          'Perumahan Pondok Cituis Indah, B2 No. 47, RT 04 / RW 05, Kel. Surya Bahari, Kec. Paku Haji, Kab. Tangerang, Banten',
+      },
+    },
+  };
+  const refPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: refRequest,
+    categoryCatalog: getCatalogItem('surat-referensi'),
+    companyName,
+    subtypeLabel: 'Surat Referensi Kerja',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(refPdf.bytes), true);
+  assert.equal(refPdf.pageCount, 1);
+  assert.equal(pdfContainsAsciiText(refPdf.bytes, 'Cambria'), true);
+  const refText = await extractPdfText(refPdf.bytes);
+  assert.equal(refText.includes('71/SK/HRGA.PMPI/03.12/2026'), true);
+  assert.equal(refText.includes('NO : 71/SK/HRGA.PMPI/03.12/2026'), false);
+
+  // 7. Surat Keterangan Kerja (1 page, bilingual ID/EN)
+  const skRequest: SubmissionRequest = {
+    id: 'req-sk-1',
+    documentNumber: 'PMPI-SKK-20261204-072',
+    schemaVersion: 3,
+    category: 'sk-kerja',
+    status: 'submitted-locally',
+    requestDate: '2026-12-03',
+    createdAt: '2026-12-03T08:00:00.000Z',
+    updatedAt: '2026-12-03T08:00:00.000Z',
+    employee: {
+      fullName: 'Roby Asit Effendi',
+      employeeNumber: 'PMPI-072 / 3173012708900005',
+      position: 'Finance Staff',
+      department: 'Finance',
+    },
+    details: {
+      typeCode: 'SK_KERJA_AKTIF',
+      letterNumber: '072/SK/HRGA.PMPI/04.12/2026',
+      joinDate: '2026-08-03',
+      endDate: '2026-12-03',
+      reasonForLeaving: 'Habis Kontrak',
+      reasonForLeavingEn: 'End Contract',
+      purpose: 'mengurus dokumen BPJS karyawan',
+      employeeSnapshot: {
+        nationalId: '3173012708900005',
+        ktpAddress:
+          'Perumahan Pondok Cituis Indah, B2 No. 47, RT 04 / RW 05, Kel. Surya Bahari, Kec. Paku Haji, Kab. Tangerang, Banten',
+      },
+    },
+  };
+  const skPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: skRequest,
+    categoryCatalog: getCatalogItem('sk-kerja'),
+    companyName,
+    subtypeLabel: 'Surat Keterangan Kerja',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(skPdf.bytes), true);
+  assert.equal(skPdf.pageCount, 1);
+  assert.equal(pdfContainsAsciiText(skPdf.bytes, 'Cambria'), true);
+  const skText = await extractPdfText(skPdf.bytes);
+  assert.equal(skText.includes('072/SK/HRGA.PMPI/04.12/2026'), true);
+  assert.equal(skText.includes('NO: 072/SK/HRGA.PMPI/04.12/2026'), false);
+
+  // 8. Surat Perjanjian Kerahasiaan (NDA — Official 10-Pasal Template)
+  const ndaRequest: SubmissionRequest = {
+    id: 'req-nda-1',
+    documentNumber: 'PMPI-NDA-20261118-025',
+    schemaVersion: 3,
+    category: 'perjanjian-kerahasiaan',
+    status: 'submitted-locally',
+    requestDate: '2026-11-18',
+    createdAt: '2026-11-18T08:00:00.000Z',
+    updatedAt: '2026-11-18T08:00:00.000Z',
+    employee: {
+      fullName: 'BAGUS PRATAMA',
+      employeeNumber: 'PMPI-025 / 3201011205940001',
+      position: 'Finance Staff',
+      department: 'Finance',
+    },
+    details: {
+      typeCode: 'NDA_KARYAWAN',
+      letterNumber: '025/PK/HGA.PMPI/18.11/2026',
+      effectiveDate: '2026-11-18',
+      confidentialityScope: 'Laporan keuangan bulanan dan kredensial sistem ERP internal.',
+      postEmploymentYears: '3 (tiga) tahun',
+      representativeName: 'MARIA DINI PRASETIO',
+      representativeTitle: 'HRGA SPV',
+      employeeSnapshot: {
+        nationalId: '3201011205940001',
+        birthPlace: 'Bekasi',
+        birthDate: '12 Mei 1994',
+        ktpAddress: 'Jl. Melati No. 18, Bekasi Selatan',
+      },
+    },
+  };
+  const ndaPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: ndaRequest,
+    categoryCatalog: getCatalogItem('perjanjian-kerahasiaan'),
+    companyName,
+    subtypeLabel: 'Perjanjian Kerahasiaan Karyawan (NDA)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(ndaPdf.bytes), true);
+  assert.equal(ndaPdf.filename, 'PMPI-NDA-20261118-025.pdf');
+  assert.ok(ndaPdf.pageCount >= 3 && ndaPdf.pageCount <= 5);
+  assert.equal(pdfContainsAsciiText(ndaPdf.bytes, 'Cambria'), true);
+  const ndaText = await extractPdfText(ndaPdf.bytes);
+  assert.equal(ndaText.includes('PERJANJIAN KERAHASIAAN'), true);
+  assert.equal(ndaText.includes('025/PK/HGA.PMPI/18.11/2026'), true);
+  assert.equal(ndaText.includes('No. : 025/PK/HGA.PMPI/18.11/2026'), false);
+  assert.equal(ndaText.includes('Bagus Pratama'), true);
+  assert.equal(ndaText.includes('BAGUS PRATAMA'), false);
+  assert.equal(ndaText.includes('Maria Dini Prasetio'), true);
+  assert.equal(ndaText.includes('Rabu tanggal Delapan Belas bulan November tahun Dua Ribu Dua Puluh Enam'), true);
+  assert.equal(ndaText.includes('PASAL 1'), true);
+  assert.equal(ndaText.includes('PASAL 5'), true);
+  assert.equal(ndaText.includes('PASAL 10'), true);
+  assert.equal(ndaText.includes('KETERPISAHAN'), true);
+  assert.equal(ndaText.includes('PIHAK PERTAMA'), true);
+  assert.equal(ndaText.includes('PIHAK KEDUA'), true);
+  assert.equal(ndaText.includes(`Halaman 1 dari ${ndaPdf.pageCount}`), true);
+
+  // 9. Surat Teguran Karyawan (Bertempo, tanpa level ST 1/2/3, wajib konfirmasi atasan langsung & HRGA)
+  const teguranRequest: SubmissionRequest = {
+    id: 'req-stg-1',
+    documentNumber: 'PMPI-STG-20261209-004',
+    schemaVersion: 3,
+    category: 'surat-teguran',
+    status: 'submitted-locally',
+    requestDate: '2026-12-09',
+    createdAt: '2026-12-09T08:00:00.000Z',
+    updatedAt: '2026-12-09T08:00:00.000Z',
+    employee: {
+      fullName: 'DENI SAPUTRA',
+      employeeNumber: 'PMPI-088 / 3275011508920004',
+      position: 'Staff Gudang',
+      department: 'Logistik',
+    },
+    details: {
+      typeCode: 'SURAT_TEGURAN',
+      letterNumber: '004/ST/HRGA.PMPI/09.12/2026',
+      incidentDate: '2026-12-08',
+      ruleReference: 'Peraturan Perusahaan Bab IV Kedisiplinan Kerja',
+      violationSummary: 'Terlambat hadir lebih dari 45 menit tanpa pemberitahuan kepada atasan.',
+      correctiveExpectation: 'Hadir sesuai jadwal masuk pukul 08.00 WIB dan mengisi absensi tepat waktu.',
+      validityPeriod: '3 (tiga) bulan',
+      priorSpLevel: 'SP_1',
+      directSupervisor: 'Manager Logistik',
+      confirmationDeadline: '1x48 jam dari tanggal terbit surat',
+      representativeName: 'MARIA DINI PRASETIO',
+      representativeTitle: 'HRGA SPV',
+      employeeSnapshot: {
+        nationalId: '3275011508920004',
+      },
+    },
+  };
+  const teguranPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: teguranRequest,
+    categoryCatalog: getCatalogItem('surat-teguran'),
+    companyName,
+    subtypeLabel: 'Surat Teguran (Bertempo)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(teguranPdf.bytes), true);
+  assert.equal(teguranPdf.filename, 'PMPI-STG-20261209-004.pdf');
+  assert.equal(teguranPdf.pageCount, 1);
+  assert.equal(pdfContainsAsciiText(teguranPdf.bytes, 'Cambria'), true);
+  const teguranText = await extractPdfText(teguranPdf.bytes);
+  assert.equal(teguranText.includes('SURAT TEGURAN'), true);
+  assert.equal(teguranText.includes('SURAT TEGURAN PERTAMA'), false);
+  assert.equal(teguranText.includes('SURAT TEGURAN KEDUA'), false);
+  assert.equal(teguranText.includes('Tidak perlu menghadap'), false);
+  assert.equal(teguranText.includes('Konfirmasi & Tenggat'), false);
+  assert.equal(
+    teguranText.includes('Wajib konfirmasi ke Atasan Langsung (Manager Logistik) & HRGA'),
+    false,
+  );
+  assert.equal(teguranText.includes('Kewajiban Konfirmasi & Tenggat Waktu:'), false);
+  assert.equal(
+    teguranText.includes(
+      'mengisi absensi tepat waktu. Sehubungan dengan diterbitkannya Surat Teguran ini',
+    ),
+    true,
+  );
+  assert.equal(teguranText.includes('Surat Peringatan Pertama (SP 1)'), true);
+  assert.equal(teguranText.includes('Surat Peringatan Kedua (SP 2)'), true);
+  assert.equal(teguranText.includes('004/ST/HRGA.PMPI/09.12/2026'), true);
+  assert.equal(teguranText.includes('NO: 004/ST/HRGA.PMPI/09.12/2026'), false);
+  assert.equal(teguranText.includes('NO:'), false);
+  assert.equal(teguranText.includes('Deni Saputra'), true);
+  assert.equal(teguranText.includes('DENI SAPUTRA'), false);
+  assert.equal(teguranText.includes('Nama Lengkap'), true);
+  assert.equal(teguranText.includes('ID Karyawan'), true);
+  assert.equal(teguranText.includes('PMPI-088'), true);
+  assert.equal(teguranText.includes('3275011508920004'), false);
+  assert.equal(teguranText.includes('ID Karyawan / NIK'), false);
+  assert.equal(teguranText.includes('Jabatan'), true);
+  assert.equal(teguranText.includes('Departemen'), true);
+  assert.equal(teguranText.includes('Divisi / Departemen'), false);
+  assert.equal(teguranText.includes('Terlambat hadir lebih dari 45 menit'), true);
+
+  // 10a. Surat Umum HRGA (standard correspondence header without centered custom title)
+  const suratUmumStandardRequest: SubmissionRequest = {
+    id: 'req-um-1',
+    documentNumber: 'PMPI-UM-20261211-012',
+    schemaVersion: 3,
+    category: 'surat-umum',
+    status: 'submitted-locally',
+    requestDate: '2026-12-11',
+    createdAt: '2026-12-11T08:00:00.000Z',
+    updatedAt: '2026-12-11T08:00:00.000Z',
+    employee: {
+      fullName: 'Maria Dini Prasetio',
+      employeeNumber: 'PMPI-002',
+      position: 'HRGA SPV',
+      department: 'HRGA',
+    },
+    details: {
+      typeCode: 'SURAT_UMUM_EKSTERNAL',
+      letterNumber: '012/IN/HGA.PMPI/11.12/2026',
+      letterSubject: 'Permohonan Jadwal Pemeriksaan Kesehatan Karyawan',
+      attachmentLabel: '1 (satu) Lampiran Daftar Karyawan',
+      recipientName: 'Manajer Klinik Medika Sunter',
+      recipientAddress: 'Jl. Agung Perkasa VIII No. 10\nJakarta Utara',
+      salutation: 'Dengan hormat,',
+      bodyContent:
+        'Sehubungan dengan agenda pemeriksaan kesehatan tahunan PT Putra Mandiri Perkasa Indonesia, kami bermaksud mengajukan penjadwalan MCU karyawan.\n\n1. Tanggal pelaksanaan: 18 Desember 2026\n2. Estimasi peserta: 35 orang\n- Paket pemeriksaan standar kerja',
+      closingContent: 'Atas kerja sama yang baik, kami ucapkan terima kasih.',
+      ccList: 'Direktur PT PMPI\nArsip HRGA',
+      representativeName: 'MARIA DINI PRASETIO',
+      representativeTitle: 'HRGA SPV',
+    },
+  };
+  const suratUmumStdPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: suratUmumStandardRequest,
+    categoryCatalog: getCatalogItem('surat-umum'),
+    companyName,
+    subtypeLabel: 'Surat Umum Eksternal',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(suratUmumStdPdf.bytes), true);
+  assert.equal(suratUmumStdPdf.filename, 'PMPI-UM-20261211-012.pdf');
+  assert.equal(suratUmumStdPdf.pageCount, 1);
+  assert.equal(pdfContainsAsciiText(suratUmumStdPdf.bytes, 'Cambria'), true);
+  const suratUmumStdText = await extractPdfText(suratUmumStdPdf.bytes);
+  assert.equal(suratUmumStdText.includes('012/IN/HGA.PMPI/11.12/2026'), true);
+  assert.equal(suratUmumStdText.includes('Permohonan Jadwal Pemeriksaan Kesehatan Karyawan'), true);
+  assert.equal(suratUmumStdText.includes('Manajer Klinik Medika Sunter'), true);
+  assert.equal(suratUmumStdText.includes('Tanggal pelaksanaan: 18 Desember 2026'), true);
+  assert.equal(suratUmumStdText.includes('Tembusan :'), true);
+  assert.equal(suratUmumStdText.includes('Maria Dini Prasetio'), true);
+  assert.equal(suratUmumStdText.includes('MARIA DINI PRASETIO'), false);
+
+  // 10b. Surat Umum HRGA (with centered optional title)
+  const suratUmumTitledRequest: SubmissionRequest = {
+    ...suratUmumStandardRequest,
+    id: 'req-um-2',
+    documentNumber: 'PMPI-UM-20261211-013',
+    details: {
+      ...suratUmumStandardRequest.details,
+      typeCode: 'SURAT_UMUM_INTERNAL',
+      letterNumber: '013/IN/HGA.PMPI/11.12/2026',
+      letterTitle: 'SURAT EDARAN INTERNAL',
+      letterSubject: 'Penyesuaian Jam Operasional Menjelang Libur Akhir Tahun',
+      recipientName: 'Seluruh Karyawan PT PMPI',
+    },
+  };
+  const suratUmumTitledPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: suratUmumTitledRequest,
+    categoryCatalog: getCatalogItem('surat-umum'),
+    companyName,
+    subtypeLabel: 'Surat Umum Internal',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  assert.equal(isPdfMagicHeader(suratUmumTitledPdf.bytes), true);
+  const suratUmumTitledText = await extractPdfText(suratUmumTitledPdf.bytes);
+  assert.equal(suratUmumTitledText.includes('SURAT EDARAN INTERNAL'), true);
+  assert.equal(suratUmumTitledText.includes('013/IN/HGA.PMPI/11.12/2026'), true);
+  assert.equal(suratUmumTitledText.includes('NO : 013/IN/HGA.PMPI/11.12/2026'), false);
+}, 15000);
+
+test('generatePdfDocument creates valid Cambria A4 PDF binaries for Umum submission-document', () => {
+  const categoryCatalog = getCatalogItem('permohonan-cuti');
+
+  const request: SubmissionRequest = {
+    id: 'req-1',
+    documentNumber: 'PMPI/CUTI/2026/001',
+    schemaVersion: 3,
+    category: 'permohonan-cuti',
+    status: 'submitted-locally',
+    requestDate: '2026-12-10',
+    createdAt: '2026-12-10T08:00:00.000Z',
+    updatedAt: '2026-12-10T08:00:00.000Z',
+    employee: {
+      fullName: 'Budi Santoso',
+      employeeNumber: 'PMPI-010',
+      position: 'Staff Operasional',
+      department: 'Operasional',
+    },
+    details: {
+      typeCode: 'cuti-tahunan',
+      startDate: '2026-12-14',
+      endDate: '2026-12-16',
+      workingDays: 3,
+      reason: 'Keperluan keluarga di luar kota.',
+      contactDuringAbsence: '081234567890',
+      handoverTo: 'Andi Wijaya',
+      handoverNotes: 'Monitoring jadwal operasional harian.',
+    },
+  };
+
+  const pdf = generatePdfDocument({
+    kind: 'submission-document',
+    request,
+    categoryCatalog,
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+    subtypeLabel: 'Cuti Tahunan',
+    requiresAttachment: false,
+    workWeekSummary: 'Senin - Jumat',
+  });
+
+  assert.equal(pdf.mimeType, 'application/pdf');
+  assert.equal(pdf.filename, 'PMPI-CUTI-2026-001.pdf');
+  assert.ok(pdf.pageCount >= 1);
+  assert.equal(isPdfMagicHeader(pdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(pdf.bytes, 'Cambria'), true);
+});
+
+test('generatePdfDocument creates valid Cambria A4 PDF binaries for kpi-record in rating and target modes', () => {
+  const baseRecord: CreateKpiRecordInput = {
+    status: 'finalized',
+    inputMode: 'rating-scale',
+    roleCode: 'OP-STAFF',
+    roleSlug: 'staff-operasional',
+    roleTitle: 'Staff Operasional',
+    departmentCode: 'OPS',
+    departmentName: 'Operasional',
+    composition: {
+      generalSharePercent: 40,
+      roleSharePercent: 60,
+    },
+    employee: {
+      fullName: 'Siti Rahma',
+      employeeNumber: 'PMPI-025',
+      evaluatorName: 'Hendra Gunawan',
+      evaluatorTitle: 'Manajer Operasional',
+    },
+    period: {
+      periodType: 'monthly',
+      periodLabel: 'Desember 2026',
+      evaluationDate: '2026-12-10',
+    },
+    generalEntries: [
+      {
+        code: 'KPI-HRD-01',
+        title: 'Kedisiplinan Kehadiran',
+        unit: '%',
+        direction: 'higher-is-better',
+        frequency: 'monthly',
+        weight: 40,
+        dataSource: 'Rekap absensi bulanan',
+        targetValue: 100,
+        actualValue: 98,
+        ratingScore: 80,
+        notes: 'Tepat waktu',
+      },
+    ],
+    roleEntries: [
+      {
+        code: 'KPI-OPS-01',
+        title: 'Ketepatan Jadwal Pengiriman',
+        unit: '%',
+        direction: 'higher-is-better',
+        frequency: 'monthly',
+        weight: 60,
+        dataSource: 'Log pengiriman harian',
+        targetValue: 95,
+        actualValue: 97,
+        ratingScore: 100,
+        notes: 'Melampaui target',
+      },
+    ],
+    summaryNotes: 'Kinerja sangat baik dan konsisten.',
+  };
+
+  const ratingPdf = generatePdfDocument({
+    kind: 'kpi-record',
+    record: baseRecord,
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+  });
+  assert.equal(isPdfMagicHeader(ratingPdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(ratingPdf.bytes, 'Cambria'), true);
+  assert.ok(ratingPdf.filename.endsWith('.pdf'));
+
+  const targetPdf = generatePdfDocument({
+    kind: 'kpi-record',
+    record: { ...baseRecord, inputMode: 'target-actual' },
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+  });
+  assert.equal(isPdfMagicHeader(targetPdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(targetPdf.bytes, 'Cambria'), true);
+});
+
+test('generatePdfDocument creates valid Cambria A4 PDF binaries for sop-document, job-desk, and kpi-scorecard', () => {
+  const sopDoc = (sopCatalog.items as SopDocument[])[0];
+  assert.ok(sopDoc);
+  const sopPdf = generatePdfDocument({
+    kind: 'sop-document',
+    document: sopDoc,
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+  });
+  assert.equal(isPdfMagicHeader(sopPdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(sopPdf.bytes, 'Cambria'), true);
+  assert.ok(sopPdf.pageCount >= 1);
+  assert.ok(sopPdf.filename.startsWith('sop-'));
+
+  const role = (jobRoleCatalog.items as JobRole[])[0];
+  assert.ok(role);
+  const jobDeskPdf = generatePdfDocument({
+    kind: 'job-desk',
+    role,
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+    supervisorTitle: null,
+    subordinateTitles: ['Kepala HRGA'],
+  });
+  assert.equal(isPdfMagicHeader(jobDeskPdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(jobDeskPdf.bytes, 'Cambria'), true);
+  assert.ok(jobDeskPdf.pageCount >= 1);
+  assert.ok(jobDeskPdf.filename.startsWith('jobdesk-'));
+
+  const roleKpis = (kpiCatalog.items as KpiDefinition[]).filter((item) =>
+    item.roleCodes.includes(role.code),
+  );
+  const scorecardPdf = generatePdfDocument({
+    kind: 'kpi-scorecard',
+    scorecard: {
+      role,
+      items: roleKpis,
+      weightSummary: summarizeScorecardWeights(roleKpis),
+    },
+    generalConfig: kpiGeneralDefaults as KpiGeneralConfig,
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+  });
+  assert.equal(isPdfMagicHeader(scorecardPdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(scorecardPdf.bytes, 'Cambria'), true);
+  assert.ok(scorecardPdf.pageCount >= 1);
+  assert.ok(scorecardPdf.filename.startsWith('standar-kpi-'));
+
+  assert.equal(
+    derivePdfFilenameFromUrl('/assets/sop/pedoman-cuti.pdf', 'Pedoman Cuti'),
+    'pedoman-cuti.pdf',
+  );
+});
+
+async function extractPdfPages(bytes: Uint8Array): Promise<string[]> {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const doc = await pdfjs.getDocument({ data: bytes.slice(), verbosity: 0 }).promise;
+  try {
+    const pages: string[] = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i);
+      const content = await page.getTextContent();
+      pages.push(
+        content.items
+          .map((item) => ('str' in item ? item.str : ''))
+          .join(' ')
+          .replace(/\s+/g, ' '),
+      );
+    }
+    return pages;
+  } finally {
+    await doc.cleanup();
+  }
+}
+
+async function extractPdfText(bytes: Uint8Array): Promise<string> {
+  const pages = await extractPdfPages(bytes);
+  return pages.join('\n').replace(/\s+/g, ' ');
+}
+
+test('generatePdfDocument never renders uppercase person names in PKWT, Offering, PB, or Pakta PDFs', async () => {
+  const companyName = 'PT Putra Mandiri Perkasa Indonesia';
+
+  const pkwtUpper: SubmissionRequest = {
+    id: 'req-pkwt-upper',
+    documentNumber: 'PMPI-PKWT-20261207-109',
+    schemaVersion: 3,
+    category: 'surat-pkwt',
+    status: 'submitted-locally',
+    requestDate: '2026-12-07',
+    createdAt: '2026-12-07T08:00:00.000Z',
+    updatedAt: '2026-12-07T08:00:00.000Z',
+    employee: {
+      fullName: 'KEVIN PEBIE ALI',
+      employeeNumber: 'PMPI-099 / 1871051909950002',
+      position: 'IT Macro & Development Staff',
+      department: 'IT',
+    },
+    details: {
+      typeCode: 'PKWT_BARU',
+      contractNumber: '109/PKWT-PMPI/XII/2026',
+      representativeName: 'MARIA DINI PRASETIO',
+      representativeTitle: 'HRGA SPV',
+      startDate: '2026-12-07',
+      endDate: '2027-06-06',
+    },
+  };
+  const pkwtPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: pkwtUpper,
+    categoryCatalog: getCatalogItem('surat-pkwt'),
+    companyName,
+    subtypeLabel: 'PKWT Baru',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  const pkwtText = await extractPdfText(pkwtPdf.bytes);
+  assert.equal(pkwtText.includes('Kevin Pebie Ali'), true);
+  assert.equal(pkwtText.includes('Maria Dini Prasetio'), true);
+  assert.equal(pkwtText.includes('KEVIN PEBIE ALI'), false);
+  assert.equal(pkwtText.includes('MARIA DINI PRASETIO'), false);
+  assert.equal(pkwtText.includes('PT. PUTRA MANDIRI PERKASA INDONESIA'), true);
+
+  const offeringUpper: SubmissionRequest = {
+    id: 'req-off-upper',
+    documentNumber: 'PMPI-OFF-20261120-044',
+    schemaVersion: 3,
+    category: 'surat-offering',
+    status: 'submitted-locally',
+    requestDate: '2026-11-20',
+    createdAt: '2026-11-20T08:00:00.000Z',
+    updatedAt: '2026-11-20T08:00:00.000Z',
+    employee: {
+      fullName: 'ALVAREZA HILKA PRATAMA',
+      employeeNumber: 'PMPI-033',
+      position: 'HRGA Staff',
+      department: 'HRGA',
+    },
+    details: {
+      typeCode: 'OFFERING_PKWT',
+      letterNumber: '044/PK/HGA.PMPI/20.11/2026',
+      targetJoinDate: '2026-12-07',
+      signerName: 'FERRY DWICAHYA KSATRIA',
+      signerTitle: 'Direktur – PT. PMPI',
+    },
+  };
+  const offeringPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: offeringUpper,
+    categoryCatalog: getCatalogItem('surat-offering'),
+    companyName,
+    subtypeLabel: 'Offering Letter PKWT',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  const offeringText = await extractPdfText(offeringPdf.bytes);
+  assert.equal(offeringText.includes('Alvareza Hilka Pratama'), true);
+  assert.equal(offeringText.includes('Ferry Dwicahya Ksatria'), true);
+  assert.equal(offeringText.includes('ALVAREZA HILKA PRATAMA'), false);
+  assert.equal(offeringText.includes('FERRY DWICAHYA KSATRIA'), false);
+
+  const pbKompUpper: SubmissionRequest = {
+    id: 'req-pbk-upper',
+    documentNumber: 'PMPI-PBK-20261116-045',
+    schemaVersion: 3,
+    category: 'pb-kompensasi',
+    status: 'submitted-locally',
+    requestDate: '2026-11-16',
+    createdAt: '2026-11-16T08:00:00.000Z',
+    updatedAt: '2026-11-16T08:00:00.000Z',
+    employee: {
+      fullName: 'ACHMAD SYAIHU',
+      employeeNumber: 'PMPI-023 / 3175030811890003',
+      position: 'GA Staff',
+      department: 'GA',
+    },
+    details: {
+      typeCode: 'PB_KOMPENSASI_PKWT',
+      letterNumber: '045/PK/HGA.PMPI/16.11/2026',
+      effectiveDate: '2026-11-15',
+      representativeName: 'MARIA DINI PRASETIO',
+    },
+  };
+  const pbKompPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: pbKompUpper,
+    categoryCatalog: getCatalogItem('pb-kompensasi'),
+    companyName,
+    subtypeLabel: 'PB Kompensasi PKWT',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  const pbKompText = await extractPdfText(pbKompPdf.bytes);
+  assert.equal(pbKompText.includes('Achmad Syaihu'), true);
+  assert.equal(pbKompText.includes('Maria Dini Prasetio'), true);
+  assert.equal(pbKompText.includes('ACHMAD SYAIHU'), false);
+  assert.equal(pbKompText.includes('MARIA DINI PRASETIO'), false);
+});
+
+test('generatePdfDocument renders clean non-broken PDFs for empty and partial unsaved form previews across all 23 categories', async () => {
+  const {
+    buildInitialDocumentValues,
+    buildUnsavedPreviewSubmissionRequest,
+  } = await import('../pages/dokumen/document-form-helpers');
+
+  const companyName = 'PT Putra Mandiri Perkasa Indonesia';
+  const catalogItems = submissionCatalog.items as SubmissionCategoryCatalogItem[];
+  assert.equal(catalogItems.length, 23);
+
+  const inspectCategories = new Set<SubmissionCategory>([
+    'surat-pkwt',
+    'surat-offering',
+    'pakta-integritas',
+    'perjanjian-kerahasiaan',
+    'pb-kompensasi',
+    'surat-phk',
+    'sk-kerja',
+    'surat-referensi',
+    'surat-teguran',
+    'surat-umum',
+    'form-checklist',
+    'checklist-interview',
+    'permohonan-cuti',
+    'izin-masuk-terlambat',
+    'izin-keluar',
+    'izin-sakit',
+    'pengajuan-tali-asih',
+    'lupa-absen',
+    'dispensasi-karyawan',
+    'surat-perintah',
+    'permohonan-tenaga-kerja',
+    'mutasi-demosi',
+    'surat-peringatan',
+  ]);
+
+  for (const catalogItem of catalogItems) {
+    const emptyValues = buildInitialDocumentValues(catalogItem);
+    const previewRequest = buildUnsavedPreviewSubmissionRequest({
+      categoryCatalog: catalogItem,
+      values: emptyValues,
+      workingDays: 0,
+      durationMinutes: undefined,
+      autoLetterParts: {
+        seq: '001',
+        code: 'TEST-HRGA',
+        month: 'XII',
+        year: '2026',
+      },
+    });
+
+    assert.equal(previewRequest.id, 'preview-unsaved');
+    assert.equal(previewRequest.documentNumber, `${catalogItem.documentPrefix}-PRATINJAU`);
+
+    const activeSubtype = catalogItem.subtypes.find((s) => s.active) ?? catalogItem.subtypes[0];
+    const pdf = generatePdfDocument({
+      kind: 'submission-document',
+      request: previewRequest,
+      categoryCatalog: catalogItem,
+      companyName,
+      subtypeLabel: activeSubtype?.label ?? catalogItem.label,
+      requiresAttachment: activeSubtype?.requiresAttachment,
+      workWeekSummary: 'Senin - Sabtu',
+    });
+
+    assert.equal(isPdfMagicHeader(pdf.bytes), true, `${catalogItem.category} must generate valid PDF`);
+    assert.ok(pdf.pageCount >= 1, `${catalogItem.category} must have >= 1 page`);
+
+    if (inspectCategories.has(catalogItem.category)) {
+      const text = await extractPdfText(pdf.bytes);
+      assert.equal(
+        text.includes('****') || text.includes('******'),
+        false,
+        `${catalogItem.category} empty preview must not leak raw bold/italic markers`,
+      );
+      assert.equal(
+        text.includes('undefined') || text.includes('NaN'),
+        false,
+        `${catalogItem.category} empty preview must not render undefined or NaN`,
+      );
+    }
+  }
+}, 15000);
+
+test('generatePdfDocument menghasilkan PDF Form Checklist 4-kotak per 1 A4 berisi 13 dokumen, Bergabung Pada, dan keterangan', async () => {
+  const { buildDefaultFormChecklistItems } = await import(
+    '../features/documents/form-checklist'
+  );
+  const items = buildDefaultFormChecklistItems().map((item) =>
+    item.code === 'ktp'
+      ? { ...item, checked: true, note: 'Fotokopi jelas' }
+      : item.code === 'rekening_bank_mandiri'
+        ? { ...item, checked: true, note: 'Aktif' }
+        : item,
+  );
+
+  const checklistRequest: SubmissionRequest = {
+    id: 'req-checklist-1',
+    documentNumber: 'PMPI-FCL-20261211-001',
+    schemaVersion: 3,
+    category: 'form-checklist',
+    status: 'submitted-locally',
+    requestDate: '2026-12-11',
+    createdAt: '2026-12-11T08:00:00.000Z',
+    updatedAt: '2026-12-11T08:00:00.000Z',
+    employee: {
+      fullName: 'Budi Santoso',
+      employeeNumber: 'PMPI-021',
+      position: 'Operasional',
+      department: 'Logistik',
+    },
+    details: {
+      typeCode: 'FORM_CHECKLIST',
+      joinDate: '2026-01-15',
+      checklistItems: items,
+      representativeName: 'Maria Dini Prasetio',
+      representativeTitle: 'HRGA SPV',
+    },
+  };
+
+  const pdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: checklistRequest,
+    categoryCatalog: getCatalogItem('form-checklist'),
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+    subtypeLabel: 'Form Checklist Kelengkapan Dokumen',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  assert.equal(isPdfMagicHeader(pdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(pdf.bytes, 'Cambria'), true);
+  assert.equal(pdf.pageCount, 1);
+
+  const text = await extractPdfText(pdf.bytes);
+  assert.equal(text.includes('FORM CHECKLIST'), true);
+  assert.equal(text.includes('Budi Santoso'), true);
+  assert.equal(text.includes('Bergabung Pada'), true);
+  assert.equal(text.includes('15 Januari 2026'), true);
+  assert.equal(text.includes('Fotokopi jelas'), true);
+  assert.equal(text.includes('Rekening Mandiri'), true);
+  assert.equal(text.includes('Surat Pengalaman Kerja'), true);
+  assert.equal(text.includes('Karyawan,'), false);
+  assert.equal(text.includes('Diverifikasi HRGA'), false);
+  assert.equal(text.includes('Jakarta,'), false);
+});
+
+test('generatePdfDocument creates official PMPI-HRD-FRM-01-001..011 Cambria A4 PDFs for all 11 Dokumen Umum categories', async () => {
+  const companyName = 'PT Putra Mandiri Perkasa Indonesia';
+  const baseEmployee = {
+    fullName: 'BUDI SANTOSO',
+    employeeNumber: 'PMPI-010',
+    position: 'Staff Operasional',
+    department: 'Operasional',
+  };
+
+  const cases: Array<{
+    request: SubmissionRequest;
+    subtypeLabel: string;
+    expectedCode: string;
+    expectedSnippets: string[];
+    forbiddenSnippets?: string[];
+  }> = [
+    {
+      request: {
+        id: 'umum-1',
+        documentNumber: 'PMPI-CUTI-20261212-001',
+        schemaVersion: 3,
+        category: 'permohonan-cuti',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'CUTI_TAHUNAN',
+          startDate: '2026-12-14',
+          endDate: '2026-12-16',
+          workingDays: 3,
+          reason: 'Acara keluarga.',
+          contactDuringAbsence: '08123456789',
+          handoverTo: 'ANDI WIJAYA',
+          leaveEntitlementYear: '2026',
+          leaveQuotaDays: '12',
+          leaveTakenDays: '2',
+          leaveRemainingDays: '10',
+          supervisorName: 'HENDRA GUNAWAN',
+        },
+      },
+      subtypeLabel: 'Cuti Tahunan',
+      expectedCode: 'PMPI-HRD-FRM-01-001',
+      expectedSnippets: [
+        'FORM PERMOHONAN CUTI TAHUNAN',
+        'Generate by sistem Jpayroll',
+        'Hak cuti tahun 2026',
+        'Budi Santoso',
+        'Hendra Gunawan',
+      ],
+    },
+    {
+      request: {
+        id: 'umum-2',
+        documentNumber: 'PMPI-TERLAMBAT-20261212-002',
+        schemaVersion: 3,
+        category: 'izin-masuk-terlambat',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'TERLAMBAT_MACET',
+          date: '2026-12-12',
+          arrivalTime: '09:30',
+          reason: 'Kendala transportasi di jalan tol.',
+          supervisorName: 'HENDRA GUNAWAN',
+        },
+      },
+      subtypeLabel: 'Izin Masuk Terlambat',
+      expectedCode: 'PMPI-HRD-FRM-01-002',
+      expectedSnippets: ['FORM IZIN MASUK TERLAMBAT', '09:30 WIB', 'Hendra Gunawan'],
+    },
+    {
+      request: {
+        id: 'umum-3',
+        documentNumber: 'PMPI-KELUAR-20261212-003',
+        schemaVersion: 3,
+        category: 'izin-keluar',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'KELUAR_SEMENTARA',
+          date: '2026-12-12',
+          startTime: '13:00',
+          endTime: '15:00',
+          durationMinutes: 120,
+          destination: 'Kantor Pajak Sunter',
+          reason: 'Mengurus pelaporan pajak perusahaan.',
+          supervisorName: 'HENDRA GUNAWAN',
+        },
+      },
+      subtypeLabel: 'Izin Keluar Sementara',
+      expectedCode: 'PMPI-HRD-FRM-01-003',
+      expectedSnippets: ['FORM IZIN KELUAR', '13:00 WIB', '15:00 WIB', 'Kantor Pajak Sunter'],
+    },
+    {
+      request: {
+        id: 'umum-4',
+        documentNumber: 'PMPI-SAKIT-20261212-004',
+        schemaVersion: 3,
+        category: 'izin-sakit',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'SAKIT_RAWAT_INAP',
+          startDate: '2026-12-10',
+          endDate: '2026-12-11',
+          workingDays: 2,
+          hasDoctorNote: true,
+          isInpatient: true,
+          reason: 'Demam tinggi dan observasi dokter.',
+          attachmentNote: 'Surat Keterangan Dokter RS Mitra',
+        },
+      },
+      subtypeLabel: 'Rawat Inap',
+      expectedCode: 'PMPI-HRD-FRM-01-004',
+      expectedSnippets: ['FORM IZIN SAKIT', 'Surat dokter', 'Ada (Rawat Inap)'],
+    },
+    {
+      request: {
+        id: 'umum-5',
+        documentNumber: 'PMPI-TAL-20261212-005',
+        schemaVersion: 3,
+        category: 'pengajuan-tali-asih',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'TALI_ASIH_KELAHIRAN',
+          eventDate: '2026-12-05',
+          recipientRelation: 'Anak Pertama',
+          requestedAmount: '500000',
+          attachedDocs: ['KK', 'AKTA_KELAHIRAN'],
+          reason: 'Kelahiran anak pertama karyawan.',
+        },
+      },
+      subtypeLabel: 'Kelahiran Anak',
+      expectedCode: 'PMPI-HRD-FRM-01-005',
+      expectedSnippets: [
+        'PENGAJUAN TALI ASIH',
+        'Rp 500.000,-',
+        'Kartu Keluarga',
+        'Akta Kelahiran',
+      ],
+    },
+    {
+      request: {
+        id: 'umum-6',
+        documentNumber: 'PMPI-LA-20261212-006',
+        schemaVersion: 3,
+        category: 'lupa-absen',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'LUPA_ABSEN_MASUK',
+          date: '2026-12-11',
+          actualInTime: '08:00',
+          witnessName: 'SITI RAHMA',
+          reason: 'Terburu-buru menuju rapat operasional.',
+        },
+      },
+      subtypeLabel: 'Lupa Absen Masuk',
+      expectedCode: 'PMPI-HRD-FRM-01-007',
+      expectedSnippets: ['FORM DISPENSASI ABSENSI KARYAWAN', 'Siti Rahma', '08:00 WIB'],
+    },
+    {
+      request: {
+        id: 'umum-7',
+        documentNumber: 'PMPI-DISP-20261212-007',
+        schemaVersion: 3,
+        category: 'dispensasi-karyawan',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'DISPENSASI_MENIKAH',
+          startDate: '2026-12-15',
+          endDate: '2026-12-17',
+          workingDays: 3,
+          reason: 'Pernikahan karyawan sesuai peraturan perusahaan.',
+          handoverTo: 'RINA KURNIA',
+        },
+      },
+      subtypeLabel: 'Dispensasi Menikah',
+      expectedCode: 'PMPI-HRD-FRM-01-007',
+      expectedSnippets: ['FORM DISPENSASI ABSENSI KARYAWAN', 'Rina Kurnia'],
+    },
+    {
+      request: {
+        id: 'umum-8',
+        documentNumber: 'PMPI-SPK-20261212-008',
+        schemaVersion: 3,
+        category: 'surat-perintah',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'PERINTAH_TUGAS_LUAR',
+          issuerName: 'HENDRA GUNAWAN',
+          issuerTitle: 'Manajer Operasional',
+          startDate: '2026-12-14',
+          endDate: '2026-12-15',
+          startTime: '08:00',
+          endTime: '17:00',
+          workingDays: 2,
+          location: 'Gudang Cikarang',
+          reason: 'Stock opname gudang akhir tahun.',
+        },
+      },
+      subtypeLabel: 'Surat Perintah Tugas Luar',
+      expectedCode: 'PMPI-HRD-FRM-01-008',
+      expectedSnippets: ['SURAT PERINTAH TUGAS LUAR', 'Hendra Gunawan', 'Gudang Cikarang'],
+    },
+    {
+      request: {
+        id: 'umum-9',
+        documentNumber: 'PMPI-PTK-20261212-009',
+        schemaVersion: 3,
+        category: 'permohonan-tenaga-kerja',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'PTK_PENGGANTIAN',
+          requestedPosition: 'Admin Logistik',
+          targetDepartment: 'Operasional',
+          division: 'Gudang',
+          headcount: 1,
+          targetJoinDate: '2027-01-05',
+          grade: 'G02',
+          employmentType: 'KONTRAK',
+          replacedEmployeeName: 'JOKO SUSANTO',
+          isMpp: false,
+          mppNote: 'Kebutuhan mendesak operasional Q1',
+          education: 'Min. D3',
+          reason: 'Menggantikan staf yang resign.',
+        },
+      },
+      subtypeLabel: 'Penggantian Karyawan',
+      expectedCode: 'PMPI-HRD-FRM-01-009',
+      expectedSnippets: [
+        'FORM PERMOHONAN TENAGA KERJA',
+        'Admin Logistik',
+        'Joko Susanto',
+        'Kebutuhan mendesak operasional Q1',
+      ],
+    },
+    {
+      request: {
+        id: 'umum-10',
+        documentNumber: 'PMPI-MUT-20261212-010',
+        schemaVersion: 3,
+        category: 'mutasi-demosi',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'PENGAJUAN_PROMOSI',
+          employeeCategory: 'INTERNAL',
+          effectiveDate: '2027-01-01',
+          newPosition: 'Senior Staff Operasional',
+          newDepartment: 'Operasional',
+          currentSite: 'Jakarta',
+          newSite: 'Sunter',
+          currentGrade: 'G02',
+          newGrade: 'G03',
+          reason: 'Evaluasi kinerja melebihi target.',
+          evaluationResult: 'Nilai KPI rata-rata 94%',
+        },
+      },
+      subtypeLabel: 'Promosi Jabatan',
+      expectedCode: 'PMPI-HRD-FRM-01-010',
+      expectedSnippets: [
+        'Form Pengajuan Rotasi/Mutasi/Demosi',
+        'PT Putra Mandiri Perkasa Indonesia',
+        'Senior Staff Operasional',
+        'Nilai KPI rata-rata 94%',
+      ],
+      forbiddenSnippets: ['Dextone'],
+    },
+    {
+      request: {
+        id: 'umum-11',
+        documentNumber: 'PMPI-SP-20261212-011',
+        schemaVersion: 3,
+        category: 'surat-peringatan',
+        status: 'submitted-locally',
+        requestDate: '2026-12-12',
+        createdAt: '2026-12-12T08:00:00.000Z',
+        updatedAt: '2026-12-12T08:00:00.000Z',
+        employee: baseEmployee,
+        details: {
+          typeCode: 'SP_1',
+          incidentDate: '2026-12-10',
+          effectiveDate: '2026-12-12',
+          requesterName: 'HENDRA GUNAWAN',
+          reason: 'Mangkir kerja 2 hari tanpa keterangan tertulis.',
+          correctiveAction: 'Pembinaan kedisiplinan oleh atasan langsung.',
+        },
+      },
+      subtypeLabel: 'Surat Peringatan 1 (SP 1)',
+      expectedCode: 'PMPI-HRD-FRM-01-011',
+      expectedSnippets: [
+        'PERMINTAAN SURAT PERINGATAN',
+        '1 (Pertama)',
+        'Hendra Gunawan',
+      ],
+    },
+  ];
+
+  for (const item of cases) {
+    const pdf = generatePdfDocument({
+      kind: 'submission-document',
+      request: item.request,
+      categoryCatalog: getCatalogItem(item.request.category),
+      companyName,
+      subtypeLabel: item.subtypeLabel,
+      workWeekSummary: 'Senin - Sabtu',
+    });
+
+    assert.equal(isPdfMagicHeader(pdf.bytes), true, `${item.request.category} magic header`);
+    assert.equal(pdfContainsAsciiText(pdf.bytes, 'Cambria'), true, `${item.request.category} Cambria font`);
+    assert.equal(pdf.pageCount, 1, `${item.request.category} must fit 1 A4 page cleanly`);
+
+    const extracted = await extractPdfText(pdf.bytes);
+    assert.equal(
+      extracted.includes(item.expectedCode),
+      true,
+      `${item.request.category} missing form code ${item.expectedCode}`,
+    );
+    assert.equal(
+      extracted.includes('BUDI SANTOSO'),
+      false,
+      `${item.request.category} must convert uppercase employee name to Proper Case`,
+    );
+    for (const snippet of item.expectedSnippets) {
+      assert.equal(
+        extracted.includes(snippet),
+        true,
+        `${item.request.category} missing snippet "${snippet}"`,
+      );
+    }
+    for (const forbidden of item.forbiddenSnippets ?? []) {
+      assert.equal(
+        extracted.includes(forbidden),
+        false,
+        `${item.request.category} must not contain "${forbidden}"`,
+      );
+    }
+  }
+});
+
+test('generatePdfDocument Form Izin Sakit mendukung versi Dengan Tanda Tangan Atasan dan Rekap HRD Kosong (6 form per 1 lembar A4 tanpa tanda tangan & checklist kosong)', async () => {
+  const hrOnlyRequest: Extract<SubmissionRequest, { category: 'izin-sakit' }> = {
+    id: 'sakit-hr-only-1',
+    documentNumber: 'PMPI-SAKIT-20261213-001',
+    schemaVersion: 3,
+    category: 'izin-sakit',
+    status: 'submitted-locally',
+    requestDate: '2026-12-13',
+    createdAt: '2026-12-13T08:00:00.000Z',
+    updatedAt: '2026-12-13T08:00:00.000Z',
+    employee: {
+      fullName: '',
+      employeeNumber: '',
+      position: '',
+      department: '',
+    },
+    details: {
+      typeCode: 'SAKIT_SURAT_DOKTER',
+      approvalMode: 'hr-only',
+      startDate: '',
+      endDate: '',
+      workingDays: 0,
+      hasDoctorNote: false,
+      isInpatient: false,
+      reason: '',
+    },
+  };
+
+  const hrOnlyPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: hrOnlyRequest,
+    categoryCatalog: getCatalogItem('izin-sakit'),
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+    subtypeLabel: 'Sakit dengan Surat Dokter',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  assert.equal(isPdfMagicHeader(hrOnlyPdf.bytes), true);
+  assert.equal(hrOnlyPdf.pageCount, 1);
+
+  const hrText = await extractPdfText(hrOnlyPdf.bytes);
+  assert.equal(hrText.match(/FORM IZIN SAKIT/g)?.length, 6);
+  assert.equal(hrText.includes('PMPI-HRD-FRM-01-004'), true);
+  assert.equal(hrText.includes('Rekap HRD'), true);
+  assert.equal(hrText.match(/hari kerja/g)?.length, 6);
+  assert.equal(hrText.includes('Pemohon,'), false);
+  assert.equal(hrText.includes('Mengetahui,'), false);
+  assert.equal(hrText.includes('Atasan Langsung'), false);
+  assert.equal(hrText.includes('Menyetujui'), false);
+  assert.equal(hrText.includes('Jakarta,'), false);
+
+  const withSupervisorPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      ...hrOnlyRequest,
+      id: 'sakit-sup-1',
+      employee: {
+        fullName: 'BUDI SANTOSO',
+        employeeNumber: 'PMPI-010',
+        position: 'Staff Operasional',
+        department: 'Operasional',
+      },
+      details: {
+        ...hrOnlyRequest.details,
+        approvalMode: 'with-supervisor',
+        startDate: '2026-12-13',
+        endDate: '2026-12-14',
+        workingDays: 2,
+        hasDoctorNote: true,
+        reason: 'Demam tinggi dan batuk berdahak.',
+        attachmentNote: 'Surat Keterangan Dokter Klinik Sehat',
+      },
+    },
+    categoryCatalog: getCatalogItem('izin-sakit'),
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+    subtypeLabel: 'Sakit dengan Surat Dokter',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  const supText = await extractPdfText(withSupervisorPdf.bytes);
+  assert.equal(withSupervisorPdf.pageCount, 1);
+  assert.equal(supText.match(/FORM IZIN SAKIT/g)?.length, 1);
+  assert.equal(supText.includes('Budi Santoso'), true);
+  assert.equal(supText.includes('Demam tinggi dan batuk berdahak.'), true);
+  assert.equal(supText.includes('Atasan Langsung'), true);
+  assert.equal(supText.includes('Menyetujui,'), true);
+});
+
+test('generatePdfDocument Surat Teguran mewajibkan konfirmasi atasan langsung & HRGA dengan tenggat waktu, sedangkan Surat Peringatan menjaga pemanggilan HRGA opsional', async () => {
+  const companyName = 'PT Putra Mandiri Perkasa Indonesia';
+
+  const teguranConfirmationPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'stg-confirm-1',
+      documentNumber: 'PMPI-STG-20261213-010',
+      schemaVersion: 3,
+      category: 'surat-teguran',
+      status: 'submitted-locally',
+      requestDate: '2026-12-13',
+      createdAt: '2026-12-13T08:00:00.000Z',
+      updatedAt: '2026-12-13T08:00:00.000Z',
+      employee: {
+        fullName: 'Deni Saputra',
+        employeeNumber: 'PMPI-088',
+        position: 'Staff Gudang',
+        department: 'Logistik',
+      },
+      details: {
+        typeCode: 'SURAT_TEGURAN',
+        letterNumber: '010/ST/HRGA.PMPI/13.12/2026',
+        incidentDate: '2026-12-12',
+        violationSummary: 'Tidak mengikuti briefing pagi dan SOP keselamatan kerja.',
+        directSupervisor: 'Kepala Gudang',
+        confirmationDeadline: '1x24 jam sejak surat diterima',
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-teguran'),
+    companyName,
+    subtypeLabel: 'Surat Teguran (Bertempo)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  assert.equal(teguranConfirmationPdf.pageCount, 1);
+  const teguranConfirmationText = await extractPdfText(teguranConfirmationPdf.bytes);
+  assert.equal(teguranConfirmationText.includes('SURAT TEGURAN'), true);
+  assert.equal(teguranConfirmationText.includes('SURAT TEGURAN PERTAMA'), false);
+  assert.equal(teguranConfirmationText.includes('Konfirmasi & Tenggat'), false);
+  assert.equal(
+    teguranConfirmationText.includes('Wajib konfirmasi ke Atasan Langsung (Kepala Gudang) & HRGA'),
+    false,
+  );
+  assert.equal(
+    teguranConfirmationText.includes('1x24 jam sejak surat diterima'),
+    true,
+  );
+  assert.equal(
+    teguranConfirmationText.includes(
+      'diwajibkan melakukan konfirmasi dan klarifikasi kepada Atasan Langsung (Kepala Gudang) serta Bagian HRGA',
+    ),
+    true,
+  );
+  assert.equal(
+    teguranConfirmationText.includes('Kewajiban Konfirmasi & Tenggat Waktu:'),
+    false,
+  );
+  assert.equal(
+    teguranConfirmationText.includes('periode evaluasi selanjutnya (mulai cutoff bulan depan)'),
+    true,
+  );
+  assert.equal(teguranConfirmationText.includes('Tidak perlu menghadap'), false);
+
+  const spSummonPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'sp-summon-1',
+      documentNumber: 'PMPI-SP-20261213-011',
+      schemaVersion: 3,
+      category: 'surat-peringatan',
+      status: 'submitted-locally',
+      requestDate: '2026-12-13',
+      createdAt: '2026-12-13T08:00:00.000Z',
+      updatedAt: '2026-12-13T08:00:00.000Z',
+      employee: {
+        fullName: 'Budi Santoso',
+        employeeNumber: 'PMPI-010',
+        position: 'Staff Operasional',
+        department: 'Operasional',
+      },
+      details: {
+        typeCode: 'SP_2',
+        incidentDate: '2026-12-12',
+        requesterName: 'Hendra Gunawan',
+        reason: 'Mengulangi keterlambatan hadir kerja selama 3 hari berturut-turut.',
+        summonToHrga: true,
+        summonScheduleNote: 'Maksimal 2 (dua) hari sejak tanggal terbit surat',
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-peringatan'),
+    companyName,
+    subtypeLabel: 'Surat Peringatan Kedua (SP 2)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  assert.equal(spSummonPdf.pageCount, 1);
+  const spSummonText = await extractPdfText(spSummonPdf.bytes);
+  assert.equal(spSummonText.includes('Pemanggilan Menghadap HRGA di Kantor'), true);
+  assert.equal(
+    spSummonText.includes('Wajib menghadap / dipanggil ke kantor bertemu HRGA'),
+    true,
+  );
+  assert.equal(spSummonText.includes('Tidak perlu menghadap'), false);
+  assert.equal(
+    spSummonText.includes('Maksimal 2 (dua) hari sejak tanggal terbit surat'),
+    true,
+  );
+
+  // When summonToHrga is false on SP, the summon section & negative text are completely omitted
+  const spNoSummonPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'sp-nosummon-1',
+      documentNumber: 'PMPI-SP-20261213-012',
+      schemaVersion: 3,
+      category: 'surat-peringatan',
+      status: 'submitted-locally',
+      requestDate: '2026-12-13',
+      createdAt: '2026-12-13T08:00:00.000Z',
+      updatedAt: '2026-12-13T08:00:00.000Z',
+      employee: {
+        fullName: 'Budi Santoso',
+        employeeNumber: 'PMPI-010',
+        position: 'Staff Operasional',
+        department: 'Operasional',
+      },
+      details: {
+        typeCode: 'SP_1',
+        incidentDate: '2026-12-12',
+        requesterName: 'Hendra Gunawan',
+        reason: 'Terlambat hadir tanpa konfirmasi.',
+        summonToHrga: false,
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-peringatan'),
+    companyName,
+    subtypeLabel: 'Surat Peringatan Pertama (SP 1)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  const spNoSummonText = await extractPdfText(spNoSummonPdf.bytes);
+  assert.equal(spNoSummonText.includes('Pemanggilan Menghadap HRGA'), false);
+  assert.equal(spNoSummonText.includes('Tidak perlu menghadap'), false);
+});
+
+test('generatePdfDocument menghasilkan Form Checklist Hasil Interview HR bertema PT PMPI dengan font Cambria dan isi evaluasi lengkap', async () => {
+  const {
+    buildDefaultInterviewCompensationItems,
+    buildDefaultInterviewCriteriaItems,
+    buildDefaultInterviewHandoverItems,
+  } = await import('../features/documents/interview-checklist');
+
+  const criteriaItems = buildDefaultInterviewCriteriaItems().map((item, idx) =>
+    idx < 6
+      ? { ...item, score: 'A' as const, note: 'Sesuai ekspektasi HR' }
+      : idx < 10
+        ? { ...item, score: 'B' as const, note: 'Konfirmasi lebih lanjut oleh User' }
+        : item,
+  );
+  const compensationItems = buildDefaultInterviewCompensationItems().map((item) =>
+    item.code === 'comp_expected_salary'
+      ? { ...item, expectedValue: 'Rp 7.000.000', status: 'SESUAI' as const, note: 'Sesuai grade' }
+      : item,
+  );
+  const handoverItems = buildDefaultInterviewHandoverItems();
+
+  const interviewPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'int-1',
+      documentNumber: 'PMPI-INT-20261213-001',
+      schemaVersion: 3,
+      category: 'checklist-interview',
+      status: 'submitted-locally',
+      requestDate: '2026-12-13',
+      createdAt: '2026-12-13T08:00:00.000Z',
+      updatedAt: '2026-12-13T08:00:00.000Z',
+      employee: {
+        fullName: 'RINA KARTIKA PUTRI',
+        employeeNumber: '081290001122',
+        position: 'Finance & Accounting Staff',
+        department: 'Finance',
+      },
+      details: {
+        typeCode: 'INTERVIEW_HR_STAFF',
+        interviewMethod: 'Tatap Muka',
+        lastCompany: 'PT Nusantara Logistik',
+        lastPosition: 'Accounting Admin',
+        candidateEducation: 'S1 Akuntansi · Jakarta Utara',
+        interviewerName: 'RATNA DEWI PUSPITASARI',
+        interviewerTitle: 'HR Recruitment',
+        representativeName: 'MARIA DINI PRASETIO',
+        representativeTitle: 'HRGA SPV',
+        criteriaItems,
+        compensationItems,
+        handoverItems,
+        hrRecommendation: 'RECOMMENDED',
+        strengthsSummary: 'Komunikasi tertata dan kronologi pengalaman jelas.',
+        clarificationNotes: 'Gali detail pengalaman tutup buku bulanan pada tahap User.',
+        followUpNote: 'Jadwalkan Interview User minggu ini.',
+      },
+    },
+    categoryCatalog: getCatalogItem('checklist-interview'),
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+    subtypeLabel: 'Interview HR - Staff / Admin',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  assert.equal(isPdfMagicHeader(interviewPdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(interviewPdf.bytes, 'Cambria'), true);
+  assert.ok(interviewPdf.pageCount >= 2);
+
+  const text = await extractPdfText(interviewPdf.bytes);
+  assert.equal(text.includes('FORM CHECKLIST HASIL INTERVIEW HR'), true);
+  assert.equal(text.includes('PMPI-HRD-FRM-01-012'), true);
+  assert.equal(text.includes('Rina Kartika Putri'), true);
+  assert.equal(text.includes('RINA KARTIKA PUTRI'), false);
+  assert.equal(text.includes('Ratna Dewi Puspitasari'), true);
+  assert.equal(text.includes('Maria Dini Prasetio'), true);
+  assert.equal(text.includes('Finance & Accounting Staff'), true);
+  assert.equal(text.includes('Rp 7.000.000'), true);
+  assert.equal(text.includes('Komunikasi tertata dan kronologi pengalaman jelas.'), true);
+  assert.equal(text.includes('Hasil Penilaian'), true);
+  assert.equal(text.includes('Kompensasi, Handover & Rekomendasi'), true);
+  assert.equal(text.includes('Kompensasi, Benefit & Ketersediaan Bergabung'), true);
+  assert.equal(text.includes('Poin Handover HR untuk Interview User'), true);
+  assert.equal(text.includes('Ringkasan Pertimbangan & Rekomendasi Tahap HR'), true);
+  assert.equal(text.includes('Pengesahan & Konfirmasi Handover HRGA'), true);
+  assert.equal(text.includes('E. Kompensasi'), false);
+  assert.equal(text.includes('F. Poin Handover'), false);
+  assert.equal(text.includes('G. Ringkasan'), false);
+  assert.equal(text.includes('H. Pengesahan'), false);
+  assert.equal(text.includes('A = Baik / Sesuai'), true);
+  assert.equal(text.includes('Ringkasan'), true);
+  assert.equal(text.includes('A :'), true);
+  assert.equal(text.includes('Terisi'), false);
+  assert.equal(text.includes('Ringkasan Penilaian HR'), false);
+  assert.equal(text.includes('N/A'), false);
+  assert.equal(text.includes('3 = Baik / Sesuai'), false);
+  assert.equal(text.includes('undefined') || text.includes('NaN'), false);
+});
+
+test('generatePdfDocument Surat Teguran memakai TTD gambar untuk Maria Dini (HRGA SPV) dan TTD QR untuk pejabat lain', async () => {
+  const companyName = 'PT Putra Mandiri Perkasa Indonesia';
+  const defaultPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'stg-qr-default',
+      documentNumber: 'PMPI-STG-20261213-020',
+      schemaVersion: 3,
+      category: 'surat-teguran',
+      status: 'submitted-locally',
+      requestDate: '2026-12-13',
+      createdAt: '2026-12-13T08:00:00.000Z',
+      updatedAt: '2026-12-13T08:00:00.000Z',
+      employee: {
+        fullName: 'Deni Saputra',
+        employeeNumber: 'PMPI-088',
+        position: 'Staff Gudang',
+        department: 'Logistik',
+      },
+      details: {
+        typeCode: 'SURAT_TEGURAN',
+        letterNumber: '020/ST/HRGA.PMPI/13.12/2026',
+        incidentDate: '2026-12-12',
+        violationSummary: 'Terlambat hadir tanpa konfirmasi.',
+        representativeEmployeeNumber: '123456',
+        representativeName: 'Maria Dini Prasetio',
+        representativeTitle: 'HRGA SPV',
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-teguran'),
+    companyName,
+    subtypeLabel: 'Surat Teguran (Bertempo)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  assert.equal(isPdfMagicHeader(defaultPdf.bytes), true);
+  assert.equal(defaultPdf.pageCount, 1);
+  // Signature image (540x602) is embedded for Maria Dini HRGA SPV
+  assert.equal(pdfContainsAsciiText(defaultPdf.bytes, '/Width 540'), true);
+  assert.equal(pdfContainsAsciiText(defaultPdf.bytes, '/Height 602'), true);
+
+  const text = await extractPdfText(defaultPdf.bytes);
+  assert.equal(text.includes('SURAT TEGURAN'), true);
+  assert.equal(text.includes('Maria Dini Prasetio'), true);
+  assert.equal(text.includes('HRGA SPV'), true);
+  assert.equal(text.includes('Diterbitkan oleh,'), true);
+  assert.equal(text.includes('Diterima oleh Karyawan,'), false);
+
+  const otherOfficialPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'stg-qr-other',
+      documentNumber: 'PMPI-STG-20261213-021',
+      schemaVersion: 3,
+      category: 'surat-teguran',
+      status: 'submitted-locally',
+      requestDate: '2026-12-13',
+      createdAt: '2026-12-13T08:00:00.000Z',
+      updatedAt: '2026-12-13T08:00:00.000Z',
+      employee: {
+        fullName: 'Deni Saputra',
+        employeeNumber: 'PMPI-088',
+        position: 'Staff Gudang',
+        department: 'Logistik',
+      },
+      details: {
+        typeCode: 'SURAT_TEGURAN',
+        letterNumber: '021/ST/HRGA.PMPI/13.12/2026',
+        incidentDate: '2026-12-12',
+        violationSummary: 'Terlambat hadir tanpa konfirmasi.',
+        representativeEmployeeNumber: '150100002',
+        representativeName: 'Hendra Gunawan',
+        representativeTitle: 'Manajer Operasional',
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-teguran'),
+    companyName,
+    subtypeLabel: 'Surat Teguran (Bertempo)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  assert.equal(isPdfMagicHeader(otherOfficialPdf.bytes), true);
+  assert.equal(pdfContainsAsciiText(otherOfficialPdf.bytes, '/Width 540'), false);
+  const otherText = await extractPdfText(otherOfficialPdf.bytes);
+  assert.equal(otherText.includes('Hendra Gunawan'), true);
+  assert.equal(otherText.includes('Manajer Operasional'), true);
+});
+
+test('generatePdfDocument Surat Teguran multi-tanggal keterlambatan mencetak Lampiran Halaman 2 dan masa evaluasi cutoff bulan depan', async () => {
+  const companyName = 'PT Putra Mandiri Perkasa Indonesia';
+  const multiDatePdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'stg-multi-1',
+      documentNumber: 'PMPI-STG-20261215-030',
+      schemaVersion: 3,
+      category: 'surat-teguran',
+      status: 'submitted-locally',
+      requestDate: '2026-12-15',
+      createdAt: '2026-12-15T08:00:00.000Z',
+      updatedAt: '2026-12-15T08:00:00.000Z',
+      employee: {
+        fullName: 'Deni Saputra',
+        employeeNumber: 'PMPI-088',
+        position: 'Staff Gudang',
+        department: 'Logistik',
+      },
+      details: {
+        typeCode: 'SURAT_TEGURAN',
+        letterNumber: '030/ST/HRGA.PMPI/15.12/2026',
+        teguranTemplate: 'KETERLAMBATAN',
+        incidentDate: '2026-12-07',
+        includeAttachment: true,
+        incidentEntries: [
+          {
+            date: '2026-12-07',
+            scheduledTime: '08:00',
+            actualTime: '08:30',
+            lateMinutes: 30,
+          },
+          {
+            date: '2026-12-09',
+            scheduledTime: '08:00',
+            actualTime: '08:45',
+            lateMinutes: 45,
+          },
+          {
+            date: '2026-12-12',
+            scheduledTime: '08:00',
+            actualTime: '08:20',
+            lateMinutes: 20,
+          },
+        ],
+        ruleReference: 'Peraturan Perusahaan & Ketentuan Jam Masuk Kerja',
+        violationSummary:
+          'Tercatat melakukan keterlambatan hadir masuk kerja sebanyak 3 kali dengan total akumulasi keterlambatan 95 menit (rincian tanggal dan waktu keterlambatan tercantum pada Lampiran Surat Teguran).',
+        validityPeriod: 'Periode evaluasi selanjutnya (mulai cutoff bulan depan)',
+        priorSpLevel: 'NONE',
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-teguran'),
+    companyName,
+    subtypeLabel: 'Surat Teguran (Bertempo)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  assert.equal(isPdfMagicHeader(multiDatePdf.bytes), true);
+  assert.equal(multiDatePdf.pageCount, 2);
+
+  const pages = await extractPdfPages(multiDatePdf.bytes);
+  assert.equal(pages.length, 2);
+  const page1Text = pages[0];
+  const page2Text = pages[1];
+
+  assert.equal(page1Text.includes('SURAT TEGURAN'), true);
+  assert.equal(page1Text.includes('Lampiran'), true);
+  assert.equal(
+    page1Text.includes('1 (satu) berkas rincian keterlambatan masuk kerja'),
+    true,
+  );
+  assert.equal(
+    page1Text.includes('periode evaluasi selanjutnya (mulai cutoff bulan depan)'),
+    true,
+  );
+  assert.equal(page1Text.includes('Konfirmasi & Tenggat'), false);
+  assert.equal(page1Text.includes('Kewajiban Konfirmasi & Tenggat Waktu:'), false);
+
+  // Halaman 2 (Lampiran): pure "Lampiran Detail Keterlambatan", tanpa kop surat, nomor surat, identitas karyawan, maupun TTD
+  assert.equal(page2Text.includes('Lampiran Detail Keterlambatan'), true);
+  assert.equal(page2Text.includes('LAMPIRAN SURAT TEGURAN'), false);
+  assert.equal(page2Text.includes('RINCIAN KETERLAMBATAN MASUK KERJA'), false);
+  assert.equal(page2Text.includes('PT. PUTRA MANDIRI PERKASA INDONESIA'), false);
+  assert.equal(page2Text.includes('030/ST/HRGA.PMPI/15.12/2026'), false);
+  assert.equal(page2Text.includes('NO. SURAT'), false);
+  assert.equal(page2Text.includes('Deni Saputra'), false);
+  assert.equal(page2Text.includes('PMPI-088'), false);
+  assert.equal(page2Text.includes('Staff Gudang'), false);
+  assert.equal(page2Text.includes('Diterbitkan oleh'), false);
+  assert.equal(page2Text.includes('Maria Dini Prasetio'), false);
+  assert.equal(page2Text.includes('08:30'), true);
+  assert.equal(page2Text.includes('08:45'), true);
+  assert.equal(page2Text.includes('95 menit'), true);
+  assert.equal(page2Text.includes('Keterangan'), false);
+  assert.equal(page2Text.includes('Total Kejadian Tercatat: 3 kali'), true);
+  assert.equal(page2Text.includes('Total Akumulasi Keterlambatan: 95 menit'), true);
+  assert.equal(page2Text.includes('Diterima oleh Karyawan,'), false);
+  assert.equal(page2Text.includes('Paraf / Diterima Karyawan,'), false);
+
+  // Pastikan bila employeeCode kosong & hanya ada NIK, NIK KTP tidak pernah dicetak sebagai ID Karyawan
+  const nikOnlyTeguranPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'stg-no-nik-leak',
+      documentNumber: 'PMPI-STG-20261215-031',
+      schemaVersion: 3,
+      category: 'surat-teguran',
+      status: 'submitted-locally',
+      requestDate: '2026-12-15',
+      createdAt: '2026-12-15T08:00:00.000Z',
+      updatedAt: '2026-12-15T08:00:00.000Z',
+      employee: {
+        fullName: 'Budi Santoso',
+        employeeNumber: '3275011508920004',
+        position: 'Staff Gudang',
+        department: 'Logistik',
+      },
+      details: {
+        typeCode: 'SURAT_TEGURAN',
+        letterNumber: '031/ST/HRGA.PMPI/15.12/2026',
+        incidentDate: '2026-12-12',
+        violationSummary: 'Tidak masuk tanpa keterangan.',
+        employeeSnapshot: {
+          employeeCode: '',
+          nationalId: '3275011508920004',
+        },
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-teguran'),
+    companyName,
+    subtypeLabel: 'Surat Teguran (Bertempo)',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+  const nikOnlyText = await extractPdfText(nikOnlyTeguranPdf.bytes);
+  assert.equal(nikOnlyText.includes('Nama Lengkap'), true);
+  assert.equal(nikOnlyText.includes('ID Karyawan'), true);
+  assert.equal(nikOnlyText.includes('3275011508920004'), false);
+});
+
+test('generatePdfDocument Surat Perintah hanya memuat tanda tangan Pemberi Tugas, HRGA Manager, dan Director (tanpa Penerima Perintah)', async () => {
+  const perintahPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'spt-oneway-1',
+      documentNumber: 'PMPI-SPT-20261215-001',
+      schemaVersion: 3,
+      category: 'surat-perintah',
+      status: 'submitted-locally',
+      requestDate: '2026-12-15',
+      createdAt: '2026-12-15T08:00:00.000Z',
+      updatedAt: '2026-12-15T08:00:00.000Z',
+      employee: {
+        fullName: 'Rina Kurnia',
+        employeeNumber: 'PMPI-021',
+        position: 'Staff Operasional',
+        department: 'Operasional',
+      },
+      details: {
+        typeCode: 'PERINTAH_TUGAS_LUAR',
+        issuerName: 'HENDRA GUNAWAN',
+        issuerTitle: 'Manajer Operasional',
+        startDate: '2026-12-16',
+        endDate: '2026-12-16',
+        startTime: '08:00',
+        endTime: '17:00',
+        workingDays: 1,
+        location: 'Gudang Cikarang',
+        reason: 'Inspeksi aset gudang.',
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-perintah'),
+    companyName: 'PT Putra Mandiri Perkasa Indonesia',
+    subtypeLabel: 'Surat Perintah Tugas Luar',
+    workWeekSummary: 'Senin - Sabtu',
+  });
+
+  const text = await extractPdfText(perintahPdf.bytes);
+  assert.equal(text.includes('Pemberi Tugas'), true);
+  assert.equal(text.includes('HRGA Manager'), true);
+  assert.equal(text.includes('Director'), true);
+  assert.equal(text.includes('Penerima Perintah'), false);
+});
+
+test('generatePdfDocument menggunakan supervisorPosition dan supervisorName fallback saat isian atasan manual dikosongkan', async () => {
+  const companyName = 'PT Putra Mandiri Perkasa Indonesia';
+
+  const teguranPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'stg-auto-sup',
+      documentNumber: 'PMPI-STG-20261215-099',
+      schemaVersion: 3,
+      category: 'surat-teguran',
+      status: 'submitted-locally',
+      requestDate: '2026-12-15',
+      createdAt: '2026-12-15T08:00:00.000Z',
+      updatedAt: '2026-12-15T08:00:00.000Z',
+      employee: {
+        fullName: 'Dina Pratiwi',
+        employeeNumber: 'PMPI-004',
+        position: 'HR Personnel Staff',
+        department: 'HRGA',
+      },
+      details: {
+        typeCode: 'SURAT_TEGURAN',
+        letterNumber: '099/ST/HRGA.PMPI/15.12/2026',
+        incidentDate: '2026-12-14',
+        violationSummary: 'Terlambat hadir kerja tanpa konfirmasi.',
+        confirmationDeadline: '1x48 jam dari tanggal terbit surat',
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-teguran'),
+    companyName,
+    subtypeLabel: 'Surat Teguran (Bertempo)',
+    workWeekSummary: 'Senin - Sabtu',
+    supervisorPosition: 'HRGA SPV',
+  });
+  const teguranText = await extractPdfText(teguranPdf.bytes);
+  assert.equal(teguranText.includes('Atasan Langsung (HRGA SPV) serta Bagian HRGA'), true);
+
+  const cutiPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'cuti-auto-sup',
+      documentNumber: 'PMPI-CUTI-20261215-099',
+      schemaVersion: 3,
+      category: 'permohonan-cuti',
+      status: 'submitted-locally',
+      requestDate: '2026-12-15',
+      createdAt: '2026-12-15T08:00:00.000Z',
+      updatedAt: '2026-12-15T08:00:00.000Z',
+      employee: {
+        fullName: 'Dina Pratiwi',
+        employeeNumber: 'PMPI-004',
+        position: 'HR Personnel Staff',
+        department: 'HRGA',
+      },
+      details: {
+        typeCode: 'CUTI_TAHUNAN',
+        startDate: '2026-12-20',
+        endDate: '2026-12-21',
+        workingDays: 2,
+        reason: 'Keperluan keluarga.',
+      },
+    },
+    categoryCatalog: getCatalogItem('permohonan-cuti'),
+    companyName,
+    subtypeLabel: 'Cuti Tahunan',
+    workWeekSummary: 'Senin - Sabtu',
+    supervisorName: 'Maria Dini Prasetio',
+  });
+  const cutiText = await extractPdfText(cutiPdf.bytes);
+  assert.equal(cutiText.includes('Maria Dini Prasetio'), true);
+
+  const spPdf = generatePdfDocument({
+    kind: 'submission-document',
+    request: {
+      id: 'sp-auto-sup',
+      documentNumber: 'PMPI-SP-20261215-099',
+      schemaVersion: 3,
+      category: 'surat-peringatan',
+      status: 'submitted-locally',
+      requestDate: '2026-12-15',
+      createdAt: '2026-12-15T08:00:00.000Z',
+      updatedAt: '2026-12-15T08:00:00.000Z',
+      employee: {
+        fullName: 'Dina Pratiwi',
+        employeeNumber: 'PMPI-004',
+        position: 'HR Personnel Staff',
+        department: 'HRGA',
+      },
+      details: {
+        typeCode: 'SP_1',
+        incidentDate: '2026-12-14',
+        requesterName: '',
+        reason: 'Melanggar ketentuan kehadiran kerja.',
+      },
+    },
+    categoryCatalog: getCatalogItem('surat-peringatan'),
+    companyName,
+    subtypeLabel: 'Surat Peringatan Pertama (SP 1)',
+    workWeekSummary: 'Senin - Sabtu',
+    supervisorName: 'Maria Dini Prasetio',
+  });
+  const spText = await extractPdfText(spPdf.bytes);
+  assert.equal(spText.includes('Maria Dini Prasetio'), true);
+});
+
+
+
+
+
+
+
+

@@ -1,0 +1,418 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Cambria";
+  src: local("Cambria"), url("/fonts/cambria-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cambria";
+  src: local("Cambria Italic"), url("/fonts/cambria-italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cambria";
+  src: local("Cambria Bold"), url("/fonts/cambria-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cambria";
+  src: local("Cambria Bold Italic"), url("/fonts/cambria-bold-italic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --color-page: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f7fb;
+  --color-border: #e5eaf1;
+  --color-border-strong: #d5deea;
+  --color-text: #172033;
+  --color-text-secondary: #596579;
+  --color-text-muted: #647084;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-focus: #60a5fa;
+  --color-danger: #b42318;
+  --color-danger-hover: #912018;
+  --color-danger-soft: #fef3f2;
+  --color-success: #18794e;
+  --color-warning: #a15c07;
+
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-document: "Cambria", Georgia, "Times New Roman", serif;
+  --sidebar-width: 248px;
+  --sidebar-footer-height: 64px;
+  --header-height: 68px;
+  --mobile-header-height: 60px;
+  --mobile-nav-height: 60px;
+  --modal-inset-top: calc(var(--mobile-header-height) + 1.25rem);
+  --modal-inset-bottom: calc(var(--mobile-nav-height) + 1.25rem);
+}
+
+body:has([data-testid="bottom-action"]) {
+  --modal-inset-bottom: calc(var(--sidebar-footer-height) + 1rem);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --modal-inset-top: calc(var(--header-height) + 1rem);
+    --modal-inset-bottom: calc(var(--sidebar-footer-height) + 1rem);
+  }
+
+  body:has([data-testid="bottom-action"]) {
+    --modal-inset-bottom: calc(var(--sidebar-footer-height) + 1rem);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --color-page: var(--color-page);
+  --color-surface: var(--color-surface);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-border-base: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-ink: var(--color-text);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+  --color-brand: var(--color-primary);
+  --color-brand-hover: var(--color-primary-hover);
+  --color-brand-soft: var(--color-primary-soft);
+  --color-focus-ring: var(--color-focus);
+  --color-danger: var(--color-danger);
+  --color-danger-hover: var(--color-danger-hover);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-page);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-page);
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media screen {
+    html:has(.print-shell-viewport),
+    body:has(.print-shell-viewport) {
+      height: 100%;
+      overflow: hidden;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-text);
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 60;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+@keyframes pmpi-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pmpi-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.pmpi-orbit-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pmpi-orbit-cw 0.92s linear infinite;
+}
+
+.pmpi-orbit-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pmpi-orbit-ccw 1.45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media all and (display-mode: standalone),
+  all and (display-mode: fullscreen),
+  all and (display-mode: minimal-ui),
+  all and (display-mode: window-controls-overlay) {
+  [data-pwa-install-banner] {
+    display: none !important;
+  }
+}
+
+/* Minimalist scrollbar without up/down arrow buttons */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 32, 51, 0.14) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(23, 32, 51, 0.14);
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(23, 32, 51, 0.24);
+}
+
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.custom-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Minimalist internal scrollbar & hidden resize corner for standardized auto-grow TextArea */
+.textarea-scrollbar {
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(23, 32, 51, 0.16) transparent;
+}
+
+.textarea-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.textarea-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 4px;
+}
+
+.textarea-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(23, 32, 51, 0.16);
+  border-radius: 9999px;
+}
+
+.textarea-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(23, 32, 51, 0.28);
+}
+
+.textarea-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.textarea-scrollbar::-webkit-scrollbar-corner,
+.textarea-scrollbar::-webkit-resizer {
+  display: none;
+  background: transparent;
+}
+
+/* Dedicated A4 print baseline */
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .screen-only,
+  .app-header,
+  .app-sidebar,
+  .mobile-bottom-nav,
+  .print-toolbar,
+  .skip-link {
+    display: none !important;
+  }
+
+  .print-shell-viewport,
+  .print-shell-content,
+  .print-main {
+    padding-left: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  .print-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-document {
+    display: block !important;
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .print-document * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .avoid-break,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  .print-table-wrap {
+    overflow: visible !important;
+  }
+
+  .a4-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .pdf-print-pages {
+    display: block !important;
+    page: pdf-a4;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .pdf-print-page {
+    width: 210mm !important;
+    height: 296.5mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .pdf-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .pdf-print-page img {
+    display: block !important;
+    width: 210mm !important;
+    height: 296.5mm !important;
+    object-fit: contain !important;
+  }
+}
+
+@page pdf-a4 {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.a4-sheet,
+.print-document {
+  width: 100%;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: var(--font-document);
+}
