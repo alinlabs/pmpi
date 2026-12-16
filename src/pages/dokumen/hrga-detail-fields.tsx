@@ -1,0 +1,1396 @@
+import {
+  FormField,
+  NumberStepperInput,
+  TextArea,
+  TextInput,
+} from '../../components/form-field';
+import type { EmployeeRecord } from '../../data/schemas/employee-schema';
+import type { SubmissionCategory } from '../../data/schemas/submission-type-schema';
+import type { PbCompensationCalculation } from '../../features/documents/hrga-legal-helpers';
+import {
+  computeAutoLetterNumberParts,
+  resolveSegmentedLetterNumber,
+  type OfficialLetterNumberParts,
+} from '../../features/documents/hrga-letter-number';
+import { calculatePkwtDurationSummary } from '../../features/documents/pkwt-contract-data';
+import {
+  PKWT_MAX_DURATION_MONTHS,
+  PKWT_MIN_DURATION_MONTHS,
+} from '../../features/documents/pkwt-duration';
+import {
+  countCheckedFormChecklistItems,
+  mergeFormChecklistItems,
+} from '../../features/documents/form-checklist';
+import { formatDateOnlyIdShort } from '../../lib/date-only';
+import type { DocumentFieldErrors, DocumentFormValues } from './document-form-helpers';
+import { InterviewChecklistContextFields } from './interview-checklist-fields';
+import { SuratTeguranCoreFields } from './surat-teguran-sections';
+import {
+  LetterNumberSegmentedInput,
+  type LetterNumberSegmentKey,
+} from './letter-number-input';
+
+export interface HrgaDetailFieldsProps {
+  category: SubmissionCategory;
+  values: DocumentFormValues;
+  errors: DocumentFieldErrors;
+  selectedEmployeeRecord?: EmployeeRecord | null;
+  autoLetterParts?: OfficialLetterNumberParts;
+  letterFormatCustomized?: boolean;
+  onOpenLetterFormatSettings?: () => void;
+  onLetterSegmentChange?: (segment: LetterNumberSegmentKey, value: string) => void;
+  onFieldChange: <K extends keyof DocumentFormValues>(
+    key: K,
+    value: DocumentFormValues[K],
+  ) => void;
+  onStartDateChange: (nextStart: string) => void;
+  onEndDateChange?: (nextEnd: string) => void;
+  onPkwtDurationChange?: (nextDuration: string) => void;
+  pbCompensationCalc?: PbCompensationCalculation | null;
+  pbCompensationCustom?: boolean;
+  onRecalculatePbCompensation?: () => void;
+  onChecklistItemChange?: (
+    code: string,
+    patch: { checked?: boolean; note?: string },
+  ) => void;
+  onToggleAllChecklist?: (checked: boolean) => void;
+}
+
+export function HrgaDetailFields({
+  category,
+  values,
+  errors,
+  selectedEmployeeRecord = null,
+  autoLetterParts,
+  letterFormatCustomized = false,
+  onOpenLetterFormatSettings,
+  onLetterSegmentChange,
+  onFieldChange,
+  onStartDateChange,
+  onEndDateChange,
+  onPkwtDurationChange,
+  pbCompensationCalc = null,
+  pbCompensationCustom = false,
+  onRecalculatePbCompensation,
+  onChecklistItemChange,
+  onToggleAllChecklist,
+}: HrgaDetailFieldsProps) {
+  const effectiveAutoParts =
+    autoLetterParts ??
+    computeAutoLetterNumberParts({
+      category,
+      dateIso: category === 'surat-pkwt' ? values.startDate : values.requestDate,
+    });
+
+  function handleSegmentChange(segment: LetterNumberSegmentKey, nextValue: string) {
+    if (onLetterSegmentChange) {
+      onLetterSegmentChange(segment, nextValue);
+      return;
+    }
+    const keyMap: Record<LetterNumberSegmentKey, keyof DocumentFormValues> = {
+      seq: 'letterNoSeq',
+      code: 'letterNoCode',
+      day: 'letterNoDay',
+      month: 'letterNoMonth',
+      year: 'letterNoYear',
+    };
+    onFieldChange(keyMap[segment], nextValue);
+  }
+
+  if (category === 'surat-pkwt') {
+    const duration = calculatePkwtDurationSummary(values.startDate, values.endDate);
+    const resolvedPkwtNumber = resolveSegmentedLetterNumber(
+      {
+        seq: values.letterNoSeq,
+        code: values.letterNoCode,
+        day: values.letterNoDay,
+        includeDate: values.letterNoIncludeDate,
+        dateFormat: values.letterNoDateFormat || undefined,
+        separator: values.letterNoSeparator || undefined,
+        month: values.letterNoMonth,
+        year: values.letterNoYear,
+      },
+      effectiveAutoParts,
+    );
+
+    return (
+      <>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+          <FormField
+            id="doc-start-date"
+            label="Tanggal Mulai Kontrak"
+            required
+            error={errors.startDate}
+          >
+            <TextInput
+              id="doc-start-date"
+              name="startDate"
+              type="date"
+              value={values.startDate}
+              onChange={(event) => onStartDateChange(event.target.value)}
+              hasError={Boolean(errors.startDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+
+          <FormField
+            id="doc-pkwt-duration"
+            label="Durasi PKWT"
+            optionalText="otomatis"
+            helperText={
+              !values.startDate || !values.endDate
+                ? 'Standar per bulan: mulai tgl 5 berakhir tgl 4 bulan berikutnya.'
+                : !duration.valid
+                  ? duration.label
+                  : duration.isExactMonths
+                    ? `${duration.totalCalendarDays} hari kalender (evaluasi tgl berikutnya).`
+                    : `Rentang kustom: ${duration.fullMonths >= 1 ? `${duration.fullMonths} bulan ${duration.remainingDays} hari` : `${duration.totalCalendarDays} hari`}. Isi angka bulan untuk hitung otomatis.`
+            }
+            error={errors.pkwtDurationMonths}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <NumberStepperInput
+                id="doc-pkwt-duration"
+                name="pkwtDurationMonths"
+                min={PKWT_MIN_DURATION_MONTHS}
+                max={PKWT_MAX_DURATION_MONTHS}
+                step={1}
+                placeholder="Mis. 1 atau 6"
+                value={values.pkwtDurationMonths}
+                decrementLabel="Kurangi durasi kontrak 1 bulan"
+                incrementLabel="Tambah durasi kontrak 1 bulan"
+                decrementTestId="pkwt-duration-decrement"
+                incrementTestId="pkwt-duration-increment"
+                onValueChange={(nextValue) => {
+                  if (onPkwtDurationChange) {
+                    onPkwtDurationChange(nextValue);
+                  } else {
+                    onFieldChange('pkwtDurationMonths', nextValue);
+                  }
+                }}
+                hasError={Boolean(errors.pkwtDurationMonths)}
+                className="flex-1 min-w-0"
+              />
+              <span className="text-sm font-medium text-ink-muted shrink-0">bulan</span>
+            </div>
+          </FormField>
+
+          <FormField
+            id="doc-end-date"
+            label="Tanggal Berakhir Kontrak"
+            required
+            error={errors.endDate}
+          >
+            <TextInput
+              id="doc-end-date"
+              name="endDate"
+              type="date"
+              value={values.endDate}
+              onChange={(event) => {
+                if (onEndDateChange) {
+                  onEndDateChange(event.target.value);
+                } else {
+                  onFieldChange('endDate', event.target.value);
+                }
+              }}
+              hasError={Boolean(errors.endDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+        </div>
+
+        <LetterNumberSegmentedInput
+          idPrefix="doc-pkwt-letter"
+          label="Nomor Surat PKWT"
+          seq={values.letterNoSeq}
+          code={values.letterNoCode}
+          day={values.letterNoDay}
+          includeDate={values.letterNoIncludeDate}
+          dateFormat={values.letterNoDateFormat}
+          separator={values.letterNoSeparator || undefined}
+          month={values.letterNoMonth}
+          year={values.letterNoYear}
+          autoParts={effectiveAutoParts}
+          error={errors.contractNumber}
+          formatCustomized={letterFormatCustomized}
+          onOpenFormatSettings={onOpenLetterFormatSettings}
+          onSegmentChange={handleSegmentChange}
+        />
+
+        <div
+          data-testid="pkwt-auto-generated-summary"
+          className="rounded-lg border border-border-base bg-surface-subtle px-4 py-3 text-xs text-ink-secondary space-y-1.5"
+        >
+          <p className="font-medium text-ink">
+            PKWT ·{' '}
+            {!values.startDate || !values.endDate
+              ? 'Durasi dihitung otomatis setelah tanggal diisi'
+              : duration.valid
+                ? `Durasi ${duration.label}`
+                : duration.label}
+          </p>
+          <p className="leading-relaxed">
+            Nomor Surat PKWT: {resolvedPkwtNumber.previewNumber}. Tanggal perjanjian mengikuti
+            tanggal mulai kontrak. Pasal 1 sampai Pasal 8 serta format paraf dan tanda tangan
+            resmi PT Putra Mandiri Perkasa Indonesia akan disusun otomatis pada dokumen PDF.
+          </p>
+        </div>
+      </>
+    );
+  }
+
+  if (category === 'surat-offering') {
+    return (
+      <>
+        <LetterNumberSegmentedInput
+          idPrefix="doc-letter-number"
+          label="Nomor Surat Offering"
+          seq={values.letterNoSeq}
+          code={values.letterNoCode}
+          day={values.letterNoDay}
+          includeDate={values.letterNoIncludeDate}
+          dateFormat={values.letterNoDateFormat}
+          separator={values.letterNoSeparator || undefined}
+          month={values.letterNoMonth}
+          year={values.letterNoYear}
+          autoParts={effectiveAutoParts}
+          error={errors.letterNumber}
+          formatCustomized={letterFormatCustomized}
+          onOpenFormatSettings={onOpenLetterFormatSettings}
+          onSegmentChange={handleSegmentChange}
+        />
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <FormField
+            id="doc-request-date"
+            label="Tanggal Dokumen"
+            required
+            error={errors.requestDate}
+          >
+            <TextInput
+              id="doc-request-date"
+              name="requestDate"
+              type="date"
+              value={values.requestDate}
+              onChange={(event) => onFieldChange('requestDate', event.target.value)}
+              hasError={Boolean(errors.requestDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+
+          <FormField
+            id="doc-target-join-date"
+            label="Tanggal Mulai Bekerja"
+            required
+            error={errors.targetJoinDate}
+          >
+            <TextInput
+              id="doc-target-join-date"
+              type="date"
+              value={values.targetJoinDate}
+              onChange={(event) => onFieldChange('targetJoinDate', event.target.value)}
+              hasError={Boolean(errors.targetJoinDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+
+          <FormField
+            id="doc-response-deadline"
+            label="Batas Pengembalian Salinan"
+            optionalText="opsional"
+            error={errors.responseDeadline}
+          >
+            <TextInput
+              id="doc-response-deadline"
+              type="date"
+              value={values.responseDeadline}
+              onChange={(event) => onFieldChange('responseDeadline', event.target.value)}
+              hasError={Boolean(errors.responseDeadline)}
+              className="min-h-[44px]"
+            />
+          </FormField>
+        </div>
+
+        <FormField
+          id="doc-recipient-address"
+          label="Alamat Penerima (Kepada Yth)"
+          optionalText="Opsional"
+          helperText="Terisi otomatis dari alamat KTP karyawan jika tersedia."
+          error={errors.recipientAddress}
+        >
+          <TextArea
+            id="doc-recipient-address"
+            rows={2}
+            value={values.recipientAddress}
+            onChange={(event) => onFieldChange('recipientAddress', event.target.value)}
+            hasError={Boolean(errors.recipientAddress)}
+          />
+        </FormField>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-employment-status-text"
+            label="I.1 Status Kepegawaian"
+            optionalText="Opsional"
+            helperText="Bawaan: PKWT 6 bulan jika tidak diubah."
+            error={errors.employmentStatusText}
+          >
+            <TextInput
+              id="doc-employment-status-text"
+              value={values.employmentStatusText}
+              onChange={(event) => onFieldChange('employmentStatusText', event.target.value)}
+              hasError={Boolean(errors.employmentStatusText)}
+            />
+          </FormField>
+
+          <FormField
+            id="doc-grade"
+            label="I.3 Grade"
+            optionalText="Opsional"
+            error={errors.grade}
+          >
+            <TextInput
+              id="doc-grade"
+              value={values.grade}
+              onChange={(event) => onFieldChange('grade', event.target.value)}
+              hasError={Boolean(errors.grade)}
+            />
+          </FormField>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-working-days-schedule"
+            label="I.5 Hari Kerja"
+            optionalText="Opsional"
+            helperText="Bawaan: Senin – Sabtu."
+            error={errors.workingDaysSchedule}
+          >
+            <TextInput
+              id="doc-working-days-schedule"
+              value={values.workingDaysSchedule}
+              onChange={(event) => onFieldChange('workingDaysSchedule', event.target.value)}
+              hasError={Boolean(errors.workingDaysSchedule)}
+            />
+          </FormField>
+
+          <FormField
+            id="doc-resignation-notice"
+            label="I.6 Ketentuan Pengunduran Diri"
+            optionalText="Opsional"
+            helperText="Bawaan: minimum 30 hari sebelum tanggal efektif pengunduran diri."
+            error={errors.resignationNoticeDays}
+          >
+            <TextInput
+              id="doc-resignation-notice"
+              value={values.resignationNoticeDays}
+              onChange={(event) => onFieldChange('resignationNoticeDays', event.target.value)}
+              hasError={Boolean(errors.resignationNoticeDays)}
+            />
+          </FormField>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-base-salary"
+            label="II.1 Gaji Pokok"
+            optionalText="opsional"
+            error={errors.baseSalary}
+          >
+            <TextInput
+              id="doc-base-salary"
+              value={values.baseSalary}
+              onChange={(event) => onFieldChange('baseSalary', event.target.value)}
+              hasError={Boolean(errors.baseSalary)}
+              className="tabular-nums"
+            />
+          </FormField>
+
+          <FormField
+            id="doc-incentive"
+            label="II.2 Insentif"
+            optionalText="opsional"
+            error={errors.incentive}
+          >
+            <TextInput
+              id="doc-incentive"
+              value={values.incentive}
+              onChange={(event) => onFieldChange('incentive', event.target.value)}
+              hasError={Boolean(errors.incentive)}
+              className="tabular-nums"
+            />
+          </FormField>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-thr-note"
+            label="II.3 THR"
+            optionalText="Opsional"
+            helperText="Bawaan: sesuai standar ketentuan perusahaan."
+            error={errors.thrNote}
+          >
+            <TextInput
+              id="doc-thr-note"
+              value={values.thrNote}
+              onChange={(event) => onFieldChange('thrNote', event.target.value)}
+              hasError={Boolean(errors.thrNote)}
+            />
+          </FormField>
+
+          <FormField
+            id="doc-health-benefit"
+            label="II.4.a Tunjangan Kesehatan"
+            optionalText="Opsional"
+            helperText="Bawaan: BPJS Kesehatan."
+            error={errors.healthBenefit}
+          >
+            <TextInput
+              id="doc-health-benefit"
+              value={values.healthBenefit}
+              onChange={(event) => onFieldChange('healthBenefit', event.target.value)}
+              hasError={Boolean(errors.healthBenefit)}
+            />
+          </FormField>
+        </div>
+      </>
+    );
+  }
+
+  if (category === 'pakta-integritas') {
+    return (
+      <>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-effective-date"
+            label="Tanggal Tanda Tangan"
+            required
+            helperText="Tanggal ini sekaligus menjadi tanggal diterbitkannya dokumen Pakta Integritas."
+            error={errors.effectiveDate}
+          >
+            <TextInput
+              id="doc-effective-date"
+              type="date"
+              value={values.effectiveDate}
+              onChange={(event) => onFieldChange('effectiveDate', event.target.value)}
+              hasError={Boolean(errors.effectiveDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+        </div>
+
+        <div className="rounded-lg border border-border-base bg-surface-subtle px-4 py-3 text-xs text-ink-secondary leading-relaxed">
+          Dokumen Pakta Integritas akan dicetak dengan kop surat resmi PT Putra Mandiri Perkasa
+          Indonesia beserta tiga butir pernyataan Etika Usaha dan Pedoman Perilaku sesuai standar
+          perusahaan.
+        </div>
+      </>
+    );
+  }
+
+  if (category === 'pb-kompensasi') {
+    const hasDistinctJoinAndContractStart = Boolean(
+      selectedEmployeeRecord?.joinDate &&
+        selectedEmployeeRecord?.employmentStartDate &&
+        selectedEmployeeRecord.joinDate !== selectedEmployeeRecord.employmentStartDate,
+    );
+
+    const compensationHelper = pbCompensationCalc?.valid ? (
+      <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="tabular-nums">{pbCompensationCalc.formulaLabel}</span>
+        {pbCompensationCustom && onRecalculatePbCompensation ? (
+          <button
+            type="button"
+            onClick={onRecalculatePbCompensation}
+            className="text-brand font-medium hover:underline cursor-pointer"
+          >
+            Gunakan hitungan otomatis
+          </button>
+        ) : null}
+      </span>
+    ) : (
+      'Otomatis Rp 100.000 × bulan masa kontrak saat tanggal mulai & berakhir diisi.'
+    );
+
+    return (
+      <>
+        <LetterNumberSegmentedInput
+          idPrefix="doc-letter-number"
+          label="Nomor Perjanjian Bersama"
+          seq={values.letterNoSeq}
+          code={values.letterNoCode}
+          day={values.letterNoDay}
+          includeDate={values.letterNoIncludeDate}
+          dateFormat={values.letterNoDateFormat}
+          separator={values.letterNoSeparator || undefined}
+          month={values.letterNoMonth}
+          year={values.letterNoYear}
+          autoParts={effectiveAutoParts}
+          error={errors.letterNumber}
+          formatCustomized={letterFormatCustomized}
+          onOpenFormatSettings={onOpenLetterFormatSettings}
+          onSegmentChange={handleSegmentChange}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-join-date"
+            label="Tanggal Mulai Masa Kontrak / Bergabung"
+            optionalText="opsional"
+            helperText={
+              hasDistinctJoinAndContractStart && selectedEmployeeRecord ? (
+                <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span>Pilih acuan tanggal mulai:</span>
+                  {selectedEmployeeRecord.employmentStartDate ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onFieldChange(
+                          'joinDate',
+                          selectedEmployeeRecord.employmentStartDate ?? '',
+                        )
+                      }
+                      className={`hover:underline cursor-pointer ${
+                        values.joinDate === selectedEmployeeRecord.employmentStartDate
+                          ? 'text-brand font-semibold'
+                          : 'text-ink-secondary font-medium'
+                      }`}
+                    >
+                      Kontrak berjalan (
+                      {formatDateOnlyIdShort(selectedEmployeeRecord.employmentStartDate)})
+                    </button>
+                  ) : null}
+                  {selectedEmployeeRecord.joinDate ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onFieldChange('joinDate', selectedEmployeeRecord.joinDate ?? '')
+                      }
+                      className={`hover:underline cursor-pointer ${
+                        values.joinDate === selectedEmployeeRecord.joinDate
+                          ? 'text-brand font-semibold'
+                          : 'text-ink-secondary font-medium'
+                      }`}
+                    >
+                      Bergabung awal (
+                      {formatDateOnlyIdShort(selectedEmployeeRecord.joinDate)})
+                    </button>
+                  ) : null}
+                </span>
+              ) : undefined
+            }
+            error={errors.joinDate}
+          >
+            <TextInput
+              id="doc-join-date"
+              type="date"
+              value={values.joinDate}
+              onChange={(event) => onFieldChange('joinDate', event.target.value)}
+              hasError={Boolean(errors.joinDate)}
+              className="min-h-[44px] tabular-nums"
+            />
+          </FormField>
+
+          <FormField
+            id="doc-effective-date"
+            label="Tanggal Berakhir Masa Kontrak"
+            required
+            error={errors.effectiveDate}
+          >
+            <TextInput
+              id="doc-effective-date"
+              type="date"
+              value={values.effectiveDate}
+              onChange={(event) => onFieldChange('effectiveDate', event.target.value)}
+              hasError={Boolean(errors.effectiveDate)}
+              className="min-h-[44px] tabular-nums"
+              required
+            />
+          </FormField>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <FormField
+            id="doc-pkwt-number"
+            label="Nomor PKWT Acuan"
+            optionalText="Otomatis"
+            helperText="Terisi otomatis dari nomor referensi karyawan jika tersedia."
+            error={errors.pkwtNumber}
+          >
+            <TextInput
+              id="doc-pkwt-number"
+              value={values.pkwtNumber}
+              onChange={(event) => onFieldChange('pkwtNumber', event.target.value)}
+              hasError={Boolean(errors.pkwtNumber)}
+              className="tabular-nums"
+            />
+          </FormField>
+
+          <FormField
+            id="doc-pkwt-date"
+            label="Tanggal Perjanjian PKWT"
+            optionalText="Opsional"
+            error={errors.pkwtDate}
+          >
+            <TextInput
+              id="doc-pkwt-date"
+              type="date"
+              value={values.pkwtDate}
+              onChange={(event) => onFieldChange('pkwtDate', event.target.value)}
+              hasError={Boolean(errors.pkwtDate)}
+              className="tabular-nums"
+            />
+          </FormField>
+
+          <FormField
+            id="doc-compensation-amount"
+            label="Nominal Kompensasi (Rp)"
+            optionalText={pbCompensationCustom ? 'Manual' : 'Otomatis'}
+            helperText={compensationHelper}
+            error={errors.compensationAmount}
+          >
+            <TextInput
+              id="doc-compensation-amount"
+              value={values.compensationAmount}
+              onChange={(event) => onFieldChange('compensationAmount', event.target.value)}
+              hasError={Boolean(errors.compensationAmount)}
+              placeholder="Contoh: 600.000"
+              className="tabular-nums"
+            />
+          </FormField>
+        </div>
+      </>
+    );
+  }
+
+  if (category === 'surat-phk') {
+    return (
+      <>
+        <LetterNumberSegmentedInput
+          idPrefix="doc-letter-number"
+          label="Nomor Perjanjian Bersama"
+          seq={values.letterNoSeq}
+          code={values.letterNoCode}
+          day={values.letterNoDay}
+          includeDate={values.letterNoIncludeDate}
+          dateFormat={values.letterNoDateFormat}
+          separator={values.letterNoSeparator || undefined}
+          month={values.letterNoMonth}
+          year={values.letterNoYear}
+          autoParts={effectiveAutoParts}
+          error={errors.letterNumber}
+          formatCustomized={letterFormatCustomized}
+          onOpenFormatSettings={onOpenLetterFormatSettings}
+          onSegmentChange={handleSegmentChange}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-join-date"
+            label="Tanggal Mulai Bekerja"
+            optionalText="opsional"
+            error={errors.joinDate}
+          >
+            <TextInput
+              id="doc-join-date"
+              type="date"
+              value={values.joinDate}
+              onChange={(event) => onFieldChange('joinDate', event.target.value)}
+              hasError={Boolean(errors.joinDate)}
+              className="min-h-[44px]"
+            />
+          </FormField>
+
+          <FormField
+            id="doc-effective-date"
+            label="Tanggal Efektif Pengakhiran"
+            required
+            error={errors.effectiveDate}
+          >
+            <TextInput
+              id="doc-effective-date"
+              type="date"
+              value={values.effectiveDate}
+              onChange={(event) => onFieldChange('effectiveDate', event.target.value)}
+              hasError={Boolean(errors.effectiveDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-pkwt-number"
+            label="Nomor PKWT Sebelumnya"
+            optionalText="Otomatis"
+            helperText="Terisi otomatis dari nomor referensi karyawan jika tersedia."
+            error={errors.pkwtNumber}
+          >
+            <TextInput
+              id="doc-pkwt-number"
+              value={values.pkwtNumber}
+              onChange={(event) => onFieldChange('pkwtNumber', event.target.value)}
+              hasError={Boolean(errors.pkwtNumber)}
+              className="tabular-nums"
+            />
+          </FormField>
+
+          <FormField
+            id="doc-pkwt-date"
+            label="Tanggal PKWT Sebelumnya"
+            optionalText="Opsional"
+            error={errors.pkwtDate}
+          >
+            <TextInput
+              id="doc-pkwt-date"
+              type="date"
+              value={values.pkwtDate}
+              onChange={(event) => onFieldChange('pkwtDate', event.target.value)}
+              hasError={Boolean(errors.pkwtDate)}
+              className="min-h-[44px]"
+            />
+          </FormField>
+        </div>
+      </>
+    );
+  }
+
+  if (category === 'sk-kerja') {
+    return (
+      <>
+        <LetterNumberSegmentedInput
+          idPrefix="doc-letter-number"
+          label="Nomor Surat Keterangan"
+          seq={values.letterNoSeq}
+          code={values.letterNoCode}
+          day={values.letterNoDay}
+          includeDate={values.letterNoIncludeDate}
+          dateFormat={values.letterNoDateFormat}
+          separator={values.letterNoSeparator || undefined}
+          month={values.letterNoMonth}
+          year={values.letterNoYear}
+          autoParts={effectiveAutoParts}
+          error={errors.letterNumber}
+          formatCustomized={letterFormatCustomized}
+          onOpenFormatSettings={onOpenLetterFormatSettings}
+          onSegmentChange={handleSegmentChange}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-join-date"
+            label="Tanggal Mulai Bekerja"
+            required
+            error={errors.joinDate}
+          >
+            <TextInput
+              id="doc-join-date"
+              type="date"
+              value={values.joinDate}
+              onChange={(event) => onFieldChange('joinDate', event.target.value)}
+              hasError={Boolean(errors.joinDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+
+          <FormField
+            id="doc-end-date"
+            label="Sampai Dengan Tanggal"
+            optionalText="opsional"
+            error={errors.endDate}
+          >
+            <TextInput
+              id="doc-end-date"
+              type="date"
+              value={values.endDate}
+              onChange={(event) => onFieldChange('endDate', event.target.value)}
+              hasError={Boolean(errors.endDate)}
+              className="min-h-[44px]"
+            />
+          </FormField>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-reason-leaving"
+            label="Alasan Berhenti (Indonesia)"
+            optionalText="opsional"
+            error={errors.reasonForLeaving}
+          >
+            <TextInput
+              id="doc-reason-leaving"
+              value={values.reasonForLeaving}
+              onChange={(event) => onFieldChange('reasonForLeaving', event.target.value)}
+              hasError={Boolean(errors.reasonForLeaving)}
+            />
+          </FormField>
+
+          <FormField
+            id="doc-reason-leaving-en"
+            label="Reason for Leaving (Inggris)"
+            optionalText="Otomatis"
+            helperText="Diterjemahkan / diisi otomatis jika dikosongkan."
+            error={errors.reasonForLeavingEn}
+          >
+            <TextInput
+              id="doc-reason-leaving-en"
+              value={values.reasonForLeavingEn}
+              onChange={(event) => onFieldChange('reasonForLeavingEn', event.target.value)}
+              hasError={Boolean(errors.reasonForLeavingEn)}
+            />
+          </FormField>
+        </div>
+
+        <FormField
+          id="doc-purpose"
+          label="Keperluan Penerbitan Surat"
+          required
+          error={errors.purpose}
+        >
+          <TextInput
+            id="doc-purpose"
+            value={values.purpose}
+            onChange={(event) => onFieldChange('purpose', event.target.value)}
+            hasError={Boolean(errors.purpose)}
+            required
+          />
+        </FormField>
+      </>
+    );
+  }
+
+  if (category === 'surat-referensi') {
+    return (
+      <>
+        <LetterNumberSegmentedInput
+          idPrefix="doc-letter-number"
+          label="Nomor Surat Referensi"
+          seq={values.letterNoSeq}
+          code={values.letterNoCode}
+          day={values.letterNoDay}
+          includeDate={values.letterNoIncludeDate}
+          dateFormat={values.letterNoDateFormat}
+          separator={values.letterNoSeparator || undefined}
+          month={values.letterNoMonth}
+          year={values.letterNoYear}
+          autoParts={effectiveAutoParts}
+          error={errors.letterNumber}
+          formatCustomized={letterFormatCustomized}
+          onOpenFormatSettings={onOpenLetterFormatSettings}
+          onSegmentChange={handleSegmentChange}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-join-date"
+            label="Tanggal Mulai Bekerja"
+            required
+            error={errors.joinDate}
+          >
+            <TextInput
+              id="doc-join-date"
+              type="date"
+              value={values.joinDate}
+              onChange={(event) => onFieldChange('joinDate', event.target.value)}
+              hasError={Boolean(errors.joinDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+
+          <FormField
+            id="doc-end-date"
+            label="Tanggal Berakhir Bekerja"
+            required
+            error={errors.endDate}
+          >
+            <TextInput
+              id="doc-end-date"
+              type="date"
+              value={values.endDate}
+              onChange={(event) => onFieldChange('endDate', event.target.value)}
+              hasError={Boolean(errors.endDate)}
+              className="min-h-[44px]"
+              required
+            />
+          </FormField>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-reason"
+            label="Alasan Berhenti (Indonesia)"
+            required
+            error={errors.reason}
+          >
+            <TextInput
+              id="doc-reason"
+              value={values.reason}
+              onChange={(event) => onFieldChange('reason', event.target.value)}
+              hasError={Boolean(errors.reason)}
+              required
+            />
+          </FormField>
+
+          <FormField
+            id="doc-reason-leaving-en"
+            label="Reason for Leaving (Inggris)"
+            optionalText="Otomatis"
+            helperText="Diterjemahkan / diisi otomatis jika dikosongkan."
+            error={errors.reasonForLeavingEn}
+          >
+            <TextInput
+              id="doc-reason-leaving-en"
+              value={values.reasonForLeavingEn}
+              onChange={(event) => onFieldChange('reasonForLeavingEn', event.target.value)}
+              hasError={Boolean(errors.reasonForLeavingEn)}
+            />
+          </FormField>
+        </div>
+      </>
+    );
+  }
+
+  if (category === 'perjanjian-kerahasiaan') {
+    return (
+      <>
+        <LetterNumberSegmentedInput
+          idPrefix="doc-letter-number"
+          label="Nomor Perjanjian Kerahasiaan"
+          seq={values.letterNoSeq}
+          code={values.letterNoCode}
+          day={values.letterNoDay}
+          includeDate={values.letterNoIncludeDate}
+          dateFormat={values.letterNoDateFormat}
+          separator={values.letterNoSeparator || undefined}
+          month={values.letterNoMonth}
+          year={values.letterNoYear}
+          autoParts={effectiveAutoParts}
+          error={errors.letterNumber}
+          formatCustomized={letterFormatCustomized}
+          onOpenFormatSettings={onOpenLetterFormatSettings}
+          onSegmentChange={handleSegmentChange}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-effective-date"
+            label="Tanggal Mulai Berlaku Perjanjian"
+            required
+            error={errors.effectiveDate}
+          >
+            <TextInput
+              id="doc-effective-date"
+              type="date"
+              value={values.effectiveDate}
+              onChange={(event) => onFieldChange('effectiveDate', event.target.value)}
+              hasError={Boolean(errors.effectiveDate)}
+              className="tabular-nums"
+              required
+            />
+          </FormField>
+
+          <FormField
+            id="doc-post-employment-years"
+            label="Masa Berlaku Tambahan Pasca Kerja"
+            optionalText="Opsional"
+            helperText="Opsional. Secara bawaan Pasal 5 ayat 4 mengikat tetap berlaku setelah hubungan kerja berakhir."
+            error={errors.postEmploymentYears}
+          >
+            <TextInput
+              id="doc-post-employment-years"
+              value={values.postEmploymentYears}
+              onChange={(event) => onFieldChange('postEmploymentYears', event.target.value)}
+              hasError={Boolean(errors.postEmploymentYears)}
+              placeholder="Contoh: 2 (dua) tahun"
+            />
+          </FormField>
+        </div>
+
+        <FormField
+          id="doc-confidentiality-scope"
+          label="Cakupan Informasi Rahasia Tambahan"
+          optionalText="Opsional"
+          helperText="Kosongkan untuk menggunakan definisi Informasi Rahasia standar PMPI pada Pasal 2, atau tambahkan rincian khusus."
+          error={errors.confidentialityScope}
+        >
+          <TextArea
+            id="doc-confidentiality-scope"
+            rows={3}
+            value={values.confidentialityScope}
+            onChange={(event) => onFieldChange('confidentialityScope', event.target.value)}
+            hasError={Boolean(errors.confidentialityScope)}
+          />
+        </FormField>
+      </>
+    );
+  }
+
+  if (category === 'surat-teguran') {
+    return (
+      <SuratTeguranCoreFields
+        values={values}
+        errors={errors}
+        autoParts={effectiveAutoParts}
+        letterFormatCustomized={letterFormatCustomized}
+        onOpenFormatSettings={onOpenLetterFormatSettings}
+        onSegmentChange={handleSegmentChange}
+        onFieldChange={onFieldChange}
+      />
+    );
+  }
+
+  if (category === 'surat-umum') {
+    return (
+      <>
+        <LetterNumberSegmentedInput
+          idPrefix="doc-letter-number"
+          label="Nomor Surat"
+          seq={values.letterNoSeq}
+          code={values.letterNoCode}
+          day={values.letterNoDay}
+          includeDate={values.letterNoIncludeDate}
+          dateFormat={values.letterNoDateFormat}
+          separator={values.letterNoSeparator || undefined}
+          month={values.letterNoMonth}
+          year={values.letterNoYear}
+          autoParts={effectiveAutoParts}
+          error={errors.letterNumber}
+          formatCustomized={letterFormatCustomized}
+          onOpenFormatSettings={onOpenLetterFormatSettings}
+          onSegmentChange={handleSegmentChange}
+        />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-letter-title"
+            label="Judul Surat (Tengah Atas)"
+            optionalText="Opsional"
+            helperText="Kosongkan untuk format surat resmi biasa (Nomor, Lampiran, Perihal tanpa kepala judul)."
+            error={errors.letterTitle}
+          >
+            <TextInput
+              id="doc-letter-title"
+              value={values.letterTitle}
+              onChange={(event) => onFieldChange('letterTitle', event.target.value)}
+              hasError={Boolean(errors.letterTitle)}
+              placeholder="Contoh: SURAT PEMBERITAHUAN"
+            />
+          </FormField>
+
+          <FormField
+            id="doc-attachment-label"
+            label="Lampiran"
+            optionalText="Opsional"
+            helperText="Contoh: 1 (Satu) Berkas atau tanda hubung (-)."
+            error={errors.attachmentLabel}
+          >
+            <TextInput
+              id="doc-attachment-label"
+              value={values.attachmentLabel}
+              onChange={(event) => onFieldChange('attachmentLabel', event.target.value)}
+              hasError={Boolean(errors.attachmentLabel)}
+              placeholder="-"
+            />
+          </FormField>
+        </div>
+
+        <FormField
+          id="doc-letter-subject"
+          label="Perihal / Pokok Surat"
+          required
+          error={errors.letterSubject}
+        >
+          <TextInput
+            id="doc-letter-subject"
+            value={values.letterSubject}
+            onChange={(event) => onFieldChange('letterSubject', event.target.value)}
+            hasError={Boolean(errors.letterSubject)}
+            placeholder="Contoh: Pemberitahuan Penyesuaian Jadwal Operasional"
+            required
+          />
+        </FormField>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-recipient-name"
+            label="Kepada Yth. (Penerima / Pihak Tujuan)"
+            required
+            helperText={
+              values.fullName ? (
+                <button
+                  type="button"
+                  onClick={() => onFieldChange('recipientName', values.fullName)}
+                  className="text-brand font-medium hover:underline cursor-pointer text-left"
+                >
+                  Gunakan nama karyawan terpilih ({values.fullName})
+                </button>
+              ) : (
+                'Tuliskan nama orang, jabatan, departemen, atau instansi tujuan.'
+              )
+            }
+            error={errors.recipientName}
+          >
+            <TextInput
+              id="doc-recipient-name"
+              value={values.recipientName}
+              onChange={(event) => onFieldChange('recipientName', event.target.value)}
+              hasError={Boolean(errors.recipientName)}
+              placeholder="Contoh: Seluruh Karyawan PT PMPI / Bapak Ahmad"
+              required
+            />
+          </FormField>
+
+          <FormField
+            id="doc-salutation"
+            label="Salam Pembuka"
+            optionalText="Opsional"
+            helperText="Bawaan: Dengan hormat,"
+            error={errors.salutation}
+          >
+            <TextInput
+              id="doc-salutation"
+              value={values.salutation}
+              onChange={(event) => onFieldChange('salutation', event.target.value)}
+              hasError={Boolean(errors.salutation)}
+              placeholder="Dengan hormat,"
+            />
+          </FormField>
+        </div>
+
+        <FormField
+          id="doc-recipient-address"
+          label="Alamat / Instansi / Keterangan Tujuan"
+          optionalText="Opsional"
+          helperText="Kosongkan untuk mencantumkan 'Di Tempat', atau tuliskan alamat/unit tujuan lengkap."
+          error={errors.recipientAddress}
+        >
+          <TextArea
+            id="doc-recipient-address"
+            rows={2}
+            value={values.recipientAddress}
+            onChange={(event) => onFieldChange('recipientAddress', event.target.value)}
+            hasError={Boolean(errors.recipientAddress)}
+            placeholder="Di Tempat"
+          />
+        </FormField>
+
+        <FormField
+          id="doc-body-content"
+          label="Isi Surat"
+          required
+          helperText="Ketik isi surat secara manual sesuai kebutuhan. Gunakan baris kosong antar paragraf, atau awali baris dengan '1. ' / '- ' untuk poin."
+          error={errors.bodyContent}
+        >
+          <TextArea
+            id="doc-body-content"
+            rows={7}
+            value={values.bodyContent}
+            onChange={(event) => onFieldChange('bodyContent', event.target.value)}
+            hasError={Boolean(errors.bodyContent)}
+            required
+          />
+        </FormField>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <FormField
+            id="doc-closing-content"
+            label="Kalimat Penutup"
+            optionalText="Opsional"
+            helperText="Kosongkan untuk memakai kalimat penutup standar resmi perusahaan."
+            error={errors.closingContent}
+          >
+            <TextArea
+              id="doc-closing-content"
+              rows={2}
+              value={values.closingContent}
+              onChange={(event) => onFieldChange('closingContent', event.target.value)}
+              hasError={Boolean(errors.closingContent)}
+            />
+          </FormField>
+
+          <FormField
+            id="doc-cc-list"
+            label="Tembusan"
+            optionalText="Opsional"
+            helperText="Pisahkan setiap penerima tembusan dengan baris baru."
+            error={errors.ccList}
+          >
+            <TextArea
+              id="doc-cc-list"
+              rows={2}
+              value={values.ccList}
+              onChange={(event) => onFieldChange('ccList', event.target.value)}
+              hasError={Boolean(errors.ccList)}
+              placeholder="Contoh: Direktur PT PMPI (baris baru per penerima)"
+            />
+          </FormField>
+        </div>
+      </>
+    );
+  }
+
+  if (category === 'form-checklist') {
+    const items = mergeFormChecklistItems(values.checklistItems);
+    const { checkedCount, totalCount } = countCheckedFormChecklistItems(items);
+
+    return (
+      <>
+        <div className="max-w-sm">
+          <FormField
+            id="doc-join-date"
+            label="Bergabung Pada"
+            required
+            helperText="Otomatis mengikuti tanggal bergabung karyawan dari Database Karyawan, dapat disesuaikan bila perlu."
+            error={errors.joinDate}
+          >
+            <TextInput
+              id="doc-join-date"
+              name="joinDate"
+              type="date"
+              value={values.joinDate}
+              onChange={(event) => onFieldChange('joinDate', event.target.value)}
+              hasError={Boolean(errors.joinDate)}
+              className="min-h-[44px] tabular-nums"
+              required
+            />
+          </FormField>
+        </div>
+
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-medium text-ink">
+                Daftar Kelengkapan Dokumen
+              </h3>
+              <p className="text-xs text-ink-secondary tabular-nums">
+                Tercentang {checkedCount} dari {totalCount} dokumen
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onToggleAllChecklist?.(true)}
+                className="px-2.5 py-1.5 text-xs font-medium rounded-md border border-border-base bg-surface text-ink-secondary hover:text-ink hover:bg-surface-subtle transition-colors duration-150 cursor-pointer"
+              >
+                Centang Semua
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleAllChecklist?.(false)}
+                className="px-2.5 py-1.5 text-xs font-medium rounded-md border border-border-base bg-surface text-ink-secondary hover:text-ink hover:bg-surface-subtle transition-colors duration-150 cursor-pointer"
+              >
+                Kosongkan
+              </button>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto overflow-y-hidden rounded-lg border border-border-base bg-surface">
+            <table
+              className="w-full border-collapse text-sm"
+              aria-label="Tabel Form Checklist kelengkapan dokumen karyawan"
+            >
+              <thead>
+                <tr className="border-b border-[#1d4ed8] bg-[#1d4ed8] text-xs font-semibold text-white">
+                  <th scope="col" className="w-7 sm:w-10 px-1.5 sm:px-2.5 py-2.5 text-center">
+                    No
+                  </th>
+                  <th scope="col" className="px-2 sm:px-3 py-2.5 text-left">
+                    Dokumen
+                  </th>
+                  <th scope="col" className="w-14 sm:w-20 px-1 sm:px-2 py-2.5 text-center">
+                    Checklist
+                  </th>
+                  <th scope="col" className="w-[44%] sm:w-[50%] px-2 sm:px-3 py-2.5 text-left">
+                    Keterangan
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border-base">
+                {items.map((item, idx) => {
+                  const checkboxId = `checklist-check-${item.code}`;
+                  const noteId = `checklist-note-${item.code}`;
+                  return (
+                    <tr
+                      key={item.code}
+                      className="hover:bg-surface-subtle/50 transition-colors duration-150"
+                    >
+                      <td className="px-1.5 sm:px-2.5 py-2 text-center text-xs text-ink-muted tabular-nums align-middle">
+                        {idx + 1}
+                      </td>
+                      <td className="px-2 sm:px-3 py-2 align-middle">
+                        <label
+                          htmlFor={checkboxId}
+                          className="text-xs sm:text-sm text-ink font-medium cursor-pointer block leading-snug"
+                        >
+                          {item.label}
+                        </label>
+                      </td>
+                      <td className="px-1 sm:px-2 py-1 text-center align-middle">
+                        <label
+                          htmlFor={checkboxId}
+                          className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] cursor-pointer"
+                        >
+                          <input
+                            id={checkboxId}
+                            type="checkbox"
+                            checked={item.checked}
+                            aria-label={`Checklist ${item.label}`}
+                            onChange={(event) =>
+                              onChecklistItemChange?.(item.code, {
+                                checked: event.target.checked,
+                              })
+                            }
+                            className="w-4 h-4 rounded border-border-strong accent-brand cursor-pointer"
+                          />
+                        </label>
+                      </td>
+                      <td className="px-1.5 sm:px-2.5 py-1.5 align-middle">
+                        <TextInput
+                          id={noteId}
+                          value={item.note ?? ''}
+                          aria-label={`Keterangan ${item.label}`}
+                          placeholder="Catatan..."
+                          onChange={(event) =>
+                            onChecklistItemChange?.(item.code, {
+                              note: event.target.value,
+                            })
+                          }
+                          className="min-h-[38px] !px-2 sm:!px-3 text-xs sm:text-sm"
+                        />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-border-base bg-surface-subtle px-4 py-3 text-xs text-ink-secondary leading-relaxed">
+          Format PDF Form Checklist dicetak dalam tata letak kotak-kotak 4 formulir per 1 lembar
+          kertas A4 agar siap digunting atau diarsipkan per karyawan.
+        </div>
+      </>
+    );
+  }
+
+  if (category === 'checklist-interview') {
+    return (
+      <InterviewChecklistContextFields
+        values={values}
+        errors={errors}
+        onFieldChange={onFieldChange}
+      />
+    );
+  }
+
+  return null;
+}
