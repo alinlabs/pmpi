@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "sop-pengajuan-cuti",
+      "slug": "pengajuan-cuti-dan-izin",
+      "title": "Pengajuan Cuti dan Izin Karyawan",
+      "category": "SDM & Umum",
+      "scope": "general",
+      "departmentCodes": [],
+      "summary": "Ketentuan umum alur pengajuan cuti, izin tidak masuk kerja, izin pada jam kerja, tugas luar, serah terima pekerjaan, serta pencatatan persetujuan.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Memberikan acuan yang tertib dan seragam untuk setiap jenis pengajuan ketidakhadiran maupun penugasan di luar kantor agar kelancaran operasional tetap terjaga.",
+            "Dokumen ini merupakan draf usulan dan memerlukan peninjauan serta pengesahan manajemen PT Putra Mandiri Perkasa Indonesia."
+          ]
+        },
+        {
+          "heading": "2. Ruang Lingkup",
+          "paragraphs": [
+            "Berlaku bagi seluruh karyawan pada semua departemen untuk pengajuan Cuti, Izin Tidak Masuk Kerja, Izin pada Jam Kerja, dan Tugas Luar."
+          ]
+        },
+        {
+          "heading": "3. Tahapan Prosedur (Usulan)",
+          "orderedSteps": [
+            "Karyawan memilih jenis dokumen yang sesuai pada menu Dokumen (Dokumen Umum) dan melengkapi rentang tanggal atau jam, keterangan alasan, serta informasi pengalihan tugas.",
+            "Karyawan mencetak formulir dokumen ukuran A4 atau menyimpannya sebagai berkas PDF untuk diserahkan sesuai jalur persetujuan yang berlaku.",
+            "Atasan langsung meninjau kesiapan tim serta rencana serah terima pekerjaan, lalu membubuhkan persetujuan pada kolom tanda tangan.",
+            "Unit SDM & Umum menerima dokumen yang telah disetujui, memverifikasi lampiran pendukung bila disyaratkan, dan mengarsipkan berkas."
+          ]
+        },
+        {
+          "heading": "4. Catatan Verifikasi Internal",
+          "bullets": [
+            "Batas waktu pengajuan sebelum tanggal pelaksanaan perlu ditetapkan oleh manajemen perusahaan.",
+            "Ketentuan kuota cuti, izin khusus, dan bukti pendukung disesuaikan dengan peraturan perusahaan yang berlaku.",
+            "Nomor dokumen, revisi, dan tanggal berlaku diisi setelah pengesahan resmi."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-pengelolaan-dokumen",
+      "slug": "pengendalian-dokumen-internal",
+      "title": "Pengendalian Dokumen Internal",
+      "category": "Tata Kelola",
+      "scope": "general",
+      "departmentCodes": [],
+      "summary": "Ketentuan umum penyusunan, peninjauan, pengesahan, revisi, dan pengarsipan dokumen aturan umum, SOP divisi, uraian jabatan, dan KPI.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Menjaga agar seluruh dokumen internal perusahaan memiliki format seragam, riwayat perubahan yang jelas, dan versi aktif yang mudah ditelusuri.",
+            "Seluruh isi dokumen ini merupakan draf usulan dan memerlukan persetujuan internal perusahaan."
+          ]
+        },
+        {
+          "heading": "2. Struktur Minimum Dokumen",
+          "bullets": [
+            "Identitas dokumen: judul, nomor dokumen resmi, nomor revisi, tanggal berlaku, dan unit pemilik.",
+            "Tujuan dan ruang lingkup penerapan.",
+            "Urutan langkah kerja yang jelas beserta pihak pelaksana.",
+            "Catatan perubahan atau riwayat revisi dokumen."
+          ]
+        },
+        {
+          "heading": "3. Alur Penyusunan dan Revisi (Usulan)",
+          "orderedSteps": [
+            "Unit pemilik menyusun draf dokumen baru atau usulan perubahan dokumen lama.",
+            "Pihak terkait meninjau kesesuaian isi prosedur dengan proses kerja aktual.",
+            "Pejabat berwenang mengesahkan dokumen beserta nomor dokumen dan tanggal berlakunya.",
+            "Dokumen versi terbaru dipublikasikan ke portal internal, sedangkan versi lama diarsipkan agar tidak tertukar."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-tata-tertib-keselamatan-umum",
+      "slug": "tata-tertib-dan-keselamatan-kerja-umum",
+      "title": "Tata Tertib, Etika, dan Keselamatan Kerja Umum",
+      "category": "SDM & Umum",
+      "scope": "general",
+      "departmentCodes": [],
+      "summary": "Aturan umum kedisiplinan jam kerja, etika komunikasi internal maupun eksternal, kerahasiaan data, serta keselamatan lingkungan kerja.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan dan Ruang Lingkup",
+          "paragraphs": [
+            "Menetapkan standar perilaku kerja, kerapian operasional, kerahasiaan informasi perusahaan, serta kepatuhan keselamatan kerja dasar bagi seluruh karyawan tanpa terkecuali."
+          ]
+        },
+        {
+          "heading": "2. Ketentuan Kedisiplinan dan Etika Kerja (Usulan)",
+          "bullets": [
+            "Hadir dan memulai pekerjaan sesuai jadwal kerja yang ditetapkan perusahaan; keterlambatan atau keperluan mendadak wajib diberitahukan kepada atasan langsung.",
+            "Menjaga sikap profesional, sopan, dan jujur dalam berkomunikasi dengan rekan kerja, pelanggan, pemasok, maupun mitra perusahaan.",
+            "Menjaga kerahasiaan dokumen harga, data pelanggan, informasi keuangan, dan dokumen internal perusahaan."
+          ]
+        },
+        {
+          "heading": "3. Keselamatan dan Kerapian Area Kerja (Usulan)",
+          "orderedSteps": [
+            "Pastikan area kerja, perangkat elektronik, dan jalur evakuasi tetap bersih, rapi, dan bebas hambatan selama jam operasional.",
+            "Gunakan perlengkapan pelindung kerja yang dipersyaratkan saat berada di area gudang atau lapangan operasional.",
+            "Segera laporkan kondisi tidak aman, kerusakan fasilitas, atau insiden kerja kepada atasan dan unit SDM & Umum."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-ketentuan-tugas-luar-umum",
+      "slug": "ketentuan-tugas-luar-dan-perjalanan-dinas",
+      "title": "Ketentuan Umum Tugas Luar dan Perjalanan Dinas",
+      "category": "Tata Kelola",
+      "scope": "general",
+      "departmentCodes": [],
+      "summary": "Aturan umum koordinasi pelaksanaan tugas luar kantor, pelaporan hasil kegiatan, dan ketertiban dokumen pendukung perjalanan dinas.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Memberikan pedoman umum pelaksanaan penugasan karyawan di luar lokasi kantor utama agar tujuan penugasan, waktu pelaksanaan, dan pertanggungjawabannya terdokumentasi jelas."
+          ]
+        },
+        {
+          "heading": "2. Ketentuan Pelaksanaan (Usulan)",
+          "orderedSteps": [
+            "Karyawan mengajukan formulir Surat Perintah atau Izin Keluar melalui menu Dokumen dengan mencantumkan lokasi tujuan, pihak yang ditemui, agenda penugasan, dan fasilitas yang digunakan.",
+            "Atasan langsung memberikan persetujuan sebelum pelaksanaan penugasan dimulai, kecuali penugasan mendesak yang tetap wajib dikonfirmasi tertulis.",
+            "Selama bertugas di luar kantor, karyawan menjaga komunikasi yang responsif dengan tim internal dan mematuhi standar keselamatan berkendara atau kunjungan.",
+            "Setelah penugasan selesai, ringkasan hasil kunjungan atau pekerjaan dilaporkan kepada atasan langsung sesuai ketentuan unit."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-sls-penawaran-pesanan",
+      "slug": "prosedur-penawaran-dan-pesanan-pelanggan",
+      "title": "Prosedur Penawaran Harga dan Pemrosesan Pesanan",
+      "category": "Sales",
+      "scope": "department",
+      "departmentCodes": [
+        "SLS"
+      ],
+      "summary": "SOP departemen Sales untuk penerimaan permintaan pelanggan, penyusunan penawaran harga, persetujuan syarat khusus, dan penerusan pesanan.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Menjamin setiap permintaan pelanggan ditanggapi cepat dengan penawaran yang akurat, sesuai daftar harga perusahaan, dan diteruskan lengkap ke unit pemenuhan."
+          ]
+        },
+        {
+          "heading": "2. Tahapan Prosedur (Usulan)",
+          "orderedSteps": [
+            "Staf Penjualan mencatat permintaan informasi atau penawaran pelanggan lengkap dengan spesifikasi, jumlah, dan perkiraan waktu kebutuhan.",
+            "Konfirmasi ketersediaan stok atau jadwal pengerjaan dengan unit Gudang/Operasional sebelum menerbitkan penawaran.",
+            "Jika terdapat permintaan potongan harga atau syarat pembayaran di luar standar, ajukan peninjauan kepada Koordinator Penjualan atau manajemen.",
+            "Kirimkan dokumen penawaran resmi dan pantau tindak lanjut hingga memperoleh konfirmasi pesanan (PO/persetujuan tertulis) dari pelanggan.",
+            "Teruskan berkas pesanan terverifikasi ke unit Operasional, Gudang, dan Keuangan secara lengkap."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-sls-prospek-keluhan",
+      "slug": "tindak-lanjut-prospek-dan-keluhan-pelanggan",
+      "title": "Pengelolaan Prospek dan Penanganan Keluhan Pelanggan",
+      "category": "Sales",
+      "scope": "department",
+      "departmentCodes": [
+        "SLS"
+      ],
+      "summary": "SOP departemen Sales untuk pembaruan daftar prospek berkala serta pencatatan dan eskalasi keluhan pelanggan.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Pengelolaan Prospek Berkala (Usulan)",
+          "orderedSteps": [
+            "Setiap prospek baru dicatat pada daftar prospek departemen lengkap dengan kontak, kebutuhan utama, dan tanggal kontak awal.",
+            "Tindak lanjut dilakukan sesuai jadwal hingga berstatus sepakat, ditunda, atau dibatalkan.",
+            "Koordinator Penjualan meninjau daftar prospek setiap minggu bersama tim penjualan."
+          ]
+        },
+        {
+          "heading": "2. Penanganan Keluhan Pelanggan (Usulan)",
+          "orderedSteps": [
+            "Catat kronologi keluhan pelanggan, nomor pesanan terkait, serta bukti pendukung yang disampaikan pelanggan.",
+            "Koordinasikan klarifikasi penyebab bersama unit Operasional atau Gudang maksimal dalam satu hari kerja.",
+            "Sampaikan solusi perbaikan atau jadwal penyelesaian kepada pelanggan dan tutup catatan setelah pelanggan mengonfirmasi."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-ops-pelaksanaan-harian-k3",
+      "slug": "pelaksanaan-operasional-harian-dan-k3",
+      "title": "Pelaksanaan Operasional Harian dan Kepatuhan K3",
+      "category": "Operation",
+      "scope": "department",
+      "departmentCodes": [
+        "OPS"
+      ],
+      "summary": "SOP departemen Operation untuk pengecekan kesiapan kerja awal hari, pelaksanaan sesuai instruksi kerja, penerapan K3, dan pelaporan harian.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Memastikan kegiatan operasional harian berjalan tertib, aman, sesuai urutan kerja, serta terukur capaiannya setiap hari."
+          ]
+        },
+        {
+          "heading": "2. Tahapan Kerja Harian (Usulan)",
+          "orderedSteps": [
+            "Koordinator Operasional membagikan daftar target kerja harian dan pembagian peran personel sebelum pekerjaan dimulai.",
+            "Staf Operasional memeriksa kelayakan peralatan kerja, bahan pendukung, dan kepatuhan penggunaan alat pelindung diri (APD).",
+            "Pelaksanaan pekerjaan mengacu pada instruksi kerja unit dan standar mutu yang berlaku.",
+            "Catat volume hasil kerja, jam selesai, serta kendala teknis pada log harian sebelum jam kerja berakhir."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-ops-kendala-serah-terima",
+      "slug": "penanganan-kendala-dan-serah-terima-lapangan",
+      "title": "Penanganan Kendala Teknis dan Serah Terima Operasional",
+      "category": "Operation",
+      "scope": "department",
+      "departmentCodes": [
+        "OPS"
+      ],
+      "summary": "SOP departemen Operation untuk eskalasi hambatan kerja, tindakan pengamanan sementara, dan dokumentasi serah terima hasil pekerjaan.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Penanganan Kendala di Lapangan (Usulan)",
+          "orderedSteps": [
+            "Apabila ditemukan kerusakan alat, ketidaksesuaian bahan, atau risiko keselamatan, hentikan aktivitas terkait sementara dan amankan area.",
+            "Laporkan kondisi kendala kepada Koordinator Operasional beserta foto atau catatan singkat penyebabnya.",
+            "Lakukan penyesuaian rencana kerja atau permintaan perbaikan ke unit terkait setelah mendapat arahan koordinator."
+          ]
+        },
+        {
+          "heading": "2. Serah Terima Pekerjaan (Usulan)",
+          "bullets": [
+            "Periksa kesesuaian kuantitas dan kualitas hasil kerja sebelum diserahkan ke unit penerima atau pelanggan.",
+            "Lengkapi bukti serah terima atau berita acara yang ditandatangani oleh pelaksana dan pihak penerima."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-permintaan-pembelian",
+      "slug": "permintaan-dan-pembelian-barang",
+      "title": "Permintaan dan Pembelian Barang",
+      "category": "Operation",
+      "scope": "department",
+      "departmentCodes": [
+        "OPS"
+      ],
+      "summary": "SOP koordinasi Operation dan pengadaan untuk penerimaan permintaan dari unit kerja, verifikasi kebutuhan, pemesanan ke pemasok, dan pemantauan kedatangan.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Menyediakan acuan kerja agar setiap pengadaan barang dan jasa tercatat jelas, sesuai kebutuhan operasional, dan melalui verifikasi persetujuan yang semestinya."
+          ]
+        },
+        {
+          "heading": "2. Tahapan Prosedur (Usulan)",
+          "orderedSteps": [
+            "Unit pemohon mengajukan permintaan pembelian yang memuat spesifikasi, jumlah, alasan kebutuhan, dan perkiraan waktu pakai.",
+            "Staf Pembelian bersama bagian terkait memeriksa kelengkapan permintaan serta ketersediaan stok eksisting di gudang.",
+            "Mencari perbandingan penawaran dari pemasok sesuai ketentuan batas nilai perusahaan.",
+            "Pesanan pembelian diterbitkan setelah memperoleh persetujuan pejabat berwenang.",
+            "Memantau jadwal kirim pemasok hingga barang diperiksa gudang sebagai dasar penagihan dan pembayaran."
+          ]
+        },
+        {
+          "heading": "3. Hal yang Perlu Ditetapkan Perusahaan",
+          "bullets": [
+            "Batas nilai persetujuan untuk setiap jenjang jabatan.",
+            "Jumlah minimum penawaran pembanding dari pemasok.",
+            "Daftar dokumen wajib saat serah terima barang dan penagihan."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-prc-evaluasi-pemasok",
+      "slug": "evaluasi-pemasok-dan-perbandingan-penawaran",
+      "title": "Evaluasi Pemasok dan Perbandingan Penawaran",
+      "category": "Operation",
+      "scope": "department",
+      "departmentCodes": [
+        "OPS"
+      ],
+      "summary": "SOP koordinasi Operation dan pengadaan untuk seleksi pemasok baru, matriks perbandingan harga dan syarat kirim, serta penilaian berkala pemasok aktif.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Perbandingan Penawaran (Usulan)",
+          "orderedSteps": [
+            "Kumpulkan penawaran tertulis dari pemasok yang memenuhi syarat spesifikasi teknis dan legalitas dasar.",
+            "Bandingkan harga satuan, estimasi waktu kirim, garansi/retur, dan termin pembayaran dalam formulir rekap perbandingan.",
+            "Ajukan rekomendasi pemasok terpilih beserta alasan pemilihan kepada atasan berwenang."
+          ]
+        },
+        {
+          "heading": "2. Penilaian Kinerja Pemasok Berkala (Usulan)",
+          "bullets": [
+            "Evaluasi dilakukan secara triwulanan berdasarkan ketepatan waktu kirim, kesesuaian mutu/spesifikasi, dan respons penyelesaian klaim.",
+            "Pemasok dengan kinerja di bawah standar diberikan catatan peringatan atau diganti dengan pemasok cadangan."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-penerimaan-pengeluaran-gudang",
+      "slug": "penerimaan-dan-pengeluaran-gudang",
+      "title": "Penerimaan dan Pengeluaran Barang Gudang",
+      "category": "Distribution Logistic",
+      "scope": "department",
+      "departmentCodes": [
+        "LOG"
+      ],
+      "summary": "SOP departemen Distribution Logistic untuk pemeriksaan barang masuk, pencatatan mutasi persediaan, dan pengendalian pengeluaran barang.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Membantu menjaga akurasi catatan stok dan kondisi fisik barang selama proses penerimaan, penyimpanan, dan pengeluaran."
+          ]
+        },
+        {
+          "heading": "2. Prosedur Barang Masuk (Usulan)",
+          "orderedSteps": [
+            "Cocokkan surat jalan pemasok dengan dokumen pesanan pembelian yang berlaku.",
+            "Periksa jumlah, spesifikasi, dan kondisi fisik kemasan barang.",
+            "Catat selisih atau kerusakan secara tertulis sebelum menandatangani tanda terima.",
+            "Simpan barang pada lokasi yang ditentukan dan perbarui catatan persediaan."
+          ]
+        },
+        {
+          "heading": "3. Prosedur Barang Keluar (Usulan)",
+          "orderedSteps": [
+            "Pastikan setiap pengeluaran barang disertai dokumen permintaan atau surat perintah pengiriman yang sah.",
+            "Siapkan barang sesuai jumlah dan metode perputaran stok yang ditetapkan perusahaan.",
+            "Lakukan serah terima tertulis dengan penerima dan perbarui kartu atau sistem stok."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-wh-stok-opname",
+      "slug": "pelaksanaan-stok-opname-berkala",
+      "title": "Pelaksanaan Stok Opname dan Penanganan Selisih",
+      "category": "Distribution Logistic",
+      "scope": "department",
+      "departmentCodes": [
+        "LOG"
+      ],
+      "summary": "SOP departemen Distribution Logistic untuk persiapan penghitungan fisik stok berkala, rekonsiliasi catatan, dan pelaporan selisih persediaan.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Persiapan dan Penghitungan Fisik (Usulan)",
+          "orderedSteps": [
+            "Bekukan sementara mutasi barang pada rak yang sedang dihitung atau catat batas akhir transaksi masuk/keluar.",
+            "Lakukan penghitungan fisik per item dan lokasi penyimpanan, lalu catat pada lembar kerja stok opname.",
+            "Lakukan hitung ulang apabila ditemukan perbedaan angka antara catatan stok dan hasil penghitungan pertama."
+          ]
+        },
+        {
+          "heading": "2. Berita Acara dan Tindak Lanjut (Usulan)",
+          "bullets": [
+            "Susun berita acara stok opname yang memuat daftar item sesuai, selisih lebih/kurang, dan kondisi barang rusak.",
+            "Serahkan berita acara kepada atasan unit dan bagian Keuangan untuk penelusuran penyebab serta penyesuaian pembukuan yang disetujui."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-verifikasi-pembayaran",
+      "slug": "verifikasi-tagihan-dan-pembayaran",
+      "title": "Verifikasi Tagihan dan Pembayaran",
+      "category": "Finance, Accounting & Tax",
+      "scope": "department",
+      "departmentCodes": [
+        "FAT"
+      ],
+      "summary": "SOP departemen Finance, Accounting & Tax untuk pemeriksaan kelengkapan faktur pemasok, pencocokan dokumen tiga pihak, penjadwalan pembayaran, dan pengarsipan bukti bayar.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Memastikan setiap pembayaran dilakukan atas tagihan yang sah, lengkap, sesuai barang atau jasa yang diterima, serta tercatat rapi dalam pembukuan."
+          ]
+        },
+        {
+          "heading": "2. Kelengkapan Pemeriksaan (Usulan)",
+          "bullets": [
+            "Faktur atau invoice asli dari pemasok.",
+            "Salinan pesanan pembelian yang telah disetujui.",
+            "Berita acara serah terima atau bukti penerimaan barang dari gudang/unit pemohon.",
+            "Dokumen perpajakan yang dipersyaratkan sesuai ketentuan berlaku."
+          ]
+        },
+        {
+          "heading": "3. Tahapan Pembayaran (Usulan)",
+          "orderedSteps": [
+            "Tim keuangan menerima dan memeriksa kelengkapan serta keakuratan perhitungan tagihan.",
+            "Tagihan yang belum lengkap dikembalikan kepada pihak terkait disertai catatan kekurangan.",
+            "Tagihan yang lolos verifikasi dijadwalkan untuk persetujuan dan pelaksanaan pembayaran.",
+            "Bukti pembayaran diarsipkan bersama berkas tagihan dan dicatat pada buku besar."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-fin-piutang-rekonsiliasi",
+      "slug": "penagihan-piutang-dan-rekonsiliasi-kas",
+      "title": "Penagihan Piutang Pelanggan dan Rekonsiliasi Kas/Bank",
+      "category": "Finance, Accounting & Tax",
+      "scope": "department",
+      "departmentCodes": [
+        "FAT"
+      ],
+      "summary": "SOP departemen Finance, Accounting & Tax untuk penerbitan tagihan pelanggan, pemantauan jatuh tempo piutang, dan pencocokan mutasi kas/bank harian.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Penerbitan dan Penagihan Piutang (Usulan)",
+          "orderedSteps": [
+            "Terbitkan faktur penjualan sesuai bukti serah terima barang/jasa yang telah diverifikasi bersama unit Penjualan.",
+            "Pantau umur piutang dan kirimkan pengingat jatuh tempo kepada pelanggan sesuai jadwal termin.",
+            "Catat setiap pelunasan yang masuk dan lakukan konfirmasi ke unit Penjualan untuk piutang melewati batas waktu."
+          ]
+        },
+        {
+          "heading": "2. Rekonsiliasi Kas dan Bank Harian (Usulan)",
+          "orderedSteps": [
+            "Cocokkan seluruh bukti penerimaan dan pengeluaran kas kecil dengan saldo fisik kas di akhir hari kerja.",
+            "Cocokkan mutasi rekening koran bank terhadap catatan transaksi harian agar tidak ada transaksi tertinggal."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-hrga-arsip-kepegawaian",
+      "slug": "pengelolaan-arsip-kepegawaian-dan-surat",
+      "title": "Pengelolaan Arsip Kepegawaian dan Administrasi Surat",
+      "category": "HRGA",
+      "scope": "department",
+      "departmentCodes": [
+        "HRGA"
+      ],
+      "summary": "SOP departemen HRGA untuk penyimpanan berkas personel, rekap formulir cuti/izin, dan penomoran surat menyurat internal.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Menjamin keteraturan penyimpanan dokumen personel, catatan pengajuan ketidakhadiran yang telah disetujui, serta surat keterangan internal perusahaan."
+          ]
+        },
+        {
+          "heading": "2. Prosedur Pengelolaan Berkas (Usulan)",
+          "orderedSteps": [
+            "Verifikasi kelengkapan berkas pengajuan atau dokumen personel yang diterima beserta tanda tangan pejabat berwenang.",
+            "Catat pada register arsip SDM sesuai kategori, tanggal, dan nomor referensi.",
+            "Simpan arsip fisik pada folder terkunci atau folder digital terstruktur dengan kontrol akses terbatas.",
+            "Lakukan pemeriksaan kelengkapan arsip dan rekapitulasi cuti/izin secara berkala setiap bulan dan kuartal."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-hrga-fasilitas-inventaris",
+      "slug": "pemeliharaan-fasilitas-dan-inventaris-kantor",
+      "title": "Pemeliharaan Fasilitas dan Pengelolaan Inventaris Kantor",
+      "category": "HRGA",
+      "scope": "department",
+      "departmentCodes": [
+        "HRGA"
+      ],
+      "summary": "SOP departemen HRGA untuk pemeriksaan rutin fasilitas kerja, tindak lanjut perbaikan, dan pencatatan aset/inventaris umum kantor.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Pemeliharaan Fasilitas Kerja (Usulan)",
+          "orderedSteps": [
+            "Lakukan inspeksi mingguan atas kelayakan listrik, pendingin ruangan, kebersihan area kerja, serta perlengkapan keselamatan gedung.",
+            "Catat laporan permintaan perbaikan atau perlengkapan dari unit kerja dalam daftar antrean layanan umum.",
+            "Koordinasikan perbaikan dengan teknisi internal atau penyedia jasa rekanan hingga selesai dan terverifikasi."
+          ]
+        },
+        {
+          "heading": "2. Pencatatan Inventaris Umum (Usulan)",
+          "bullets": [
+            "Setiap aset kantor baru diberi label kode inventaris dan dicatat penanggung jawab serta lokasinya.",
+            "Mutasi pemakaian atau penghapusan aset yang rusak berat dilaporkan secara tertulis untuk pembaruan daftar inventaris."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-pa-agenda-disposisi-direksi",
+      "slug": "pengelolaan-agenda-notulensi-dan-disposisi-direksi",
+      "title": "Pengelolaan Agenda, Notulensi, dan Disposisi Direksi",
+      "category": "Personal Assistant",
+      "scope": "department",
+      "departmentCodes": [
+        "PA"
+      ],
+      "summary": "SOP departemen Personal Assistant untuk penjadwalan agenda Direktur, penyusunan notulensi rapat pimpinan, distribusi disposisi, dan pengarsipan korespondensi eksekutif.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Memastikan waktu dan agenda kerja Direktur terkoordinasi tertib serta seluruh arahan pimpinan terdokumentasi dan terpantau tindak lanjutnya hingga tuntas."
+          ]
+        },
+        {
+          "heading": "2. Tahapan Prosedur (Usulan)",
+          "orderedSteps": [
+            "Konfirmasi setiap permohonan rapat internal maupun eksternal terhadap jadwal utama Direktur sebelum menerbitkan undangan final.",
+            "Catat ringkasan keputusan, penanggung jawab, dan tenggat pada notulensi rapat maksimal 1×24 jam setelah pertemuan selesai.",
+            "Perbarui log pemantauan disposisi mingguan dan laporkan item mendekati tenggat kepada Direktur."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "id": "sop-it-dukungan-keamanan-sistem",
+      "slug": "layanan-dukungan-it-backup-dan-keamanan-akses",
+      "title": "Layanan Dukungan Teknis, Cadangan Data, dan Keamanan Akses IT",
+      "category": "IT",
+      "scope": "department",
+      "departmentCodes": [
+        "IT"
+      ],
+      "summary": "SOP departemen IT untuk penanganan tiket gangguan pengguna, pencadangan data berkala, pengelolaan hak akses karyawan masuk/keluar, serta kendali rilis aplikasi internal.",
+      "documentNumber": null,
+      "revision": null,
+      "effectiveDate": null,
+      "owner": null,
+      "contentSections": [
+        {
+          "heading": "1. Tujuan",
+          "paragraphs": [
+            "Menjaga kelancaran operasional perangkat kerja, jaringan, aplikasi bisnis, serta keamanan dan ketersediaan data perusahaan di seluruh departemen."
+          ]
+        },
+        {
+          "heading": "2. Tahapan Prosedur (Usulan)",
+          "orderedSteps": [
+            "Setiap permintaan perbaikan perangkat, jaringan, atau aplikasi dicatat pada tiket layanan IT berdasarkan tingkat dampak operasional.",
+            "IT Staff melaksanakan penanganan teknis harian dan eskalasi gangguan server atau aplikasi kepada IT SPV dan IT Development.",
+            "Lakukan pencadangan (backup) data inti terjadwal serta nonaktifkan seluruh akun akses sistem segera setelah menerima pemberitahuan karyawan keluar dari HRGA."
+          ]
+        }
+      ],
+      "asset": null,
+      "contentStatus": "proposed-draft"
+    }
+  ]
+}

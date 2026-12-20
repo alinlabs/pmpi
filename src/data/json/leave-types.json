@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "code": "CUTI_TAHUNAN",
+      "label": "Cuti Tahunan",
+      "description": "Pengajuan cuti tahunan sesuai sisa hak cuti pada sistem Jpayroll (satuan hari kerja / hk).",
+      "active": true,
+      "requiresAttachment": false,
+      "note": "Ketentuan hak dan batas hari mengikuti kebijakan resmi perusahaan."
+    },
+    {
+      "code": "CUTI_PENTING",
+      "label": "Izin Dibayar Perusahaan",
+      "description": "Izin tidak masuk kerja yang tetap dibayar perusahaan (satuan hari kerja / hk. atau kalender / k.).",
+      "active": true,
+      "requiresAttachment": false,
+      "note": "Kategori dan dokumen pendukung mengikuti ketentuan resmi perusahaan."
+    },
+    {
+      "code": "CUTI_KHUSUS",
+      "label": "Izin Tidak Dibayar Perusahaan",
+      "description": "Izin tidak masuk kerja yang tidak dibayar perusahaan (satuan hari kerja / hk.).",
+      "active": true,
+      "requiresAttachment": false,
+      "note": "Daftar keperluan serta persetujuan atasan mengikuti ketentuan resmi perusahaan."
+    }
+  ]
+}
