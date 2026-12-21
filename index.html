@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=overlays-content"
+    />
+    <title>HR PMPI — Portal Dokumen Internal</title>
+    <link rel="icon" type="image/x-icon" href="/gambar/logo.ico" />
+    <link rel="shortcut icon" href="/gambar/logo.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="HR PMPI" />
+    <link rel="canonical" href="https://mypmpi.vercel.app/" />
+    <meta
+      name="description"
+      content="Portal manajemen dokumen internal PT Putra Mandiri Perkasa Indonesia untuk Dokumen HRGA & Umum, Job Desk, Database Karyawan, dan Aturan Umum."
+    />
+    <link rel="preload" as="image" href="/gambar/logo-1x1.webp" />
+    <meta property="og:title" content="HR PMPI — Portal Dokumen Internal" />
+    <meta
+      property="og:description"
+      content="Portal manajemen dokumen internal PT Putra Mandiri Perkasa Indonesia untuk Dokumen HRGA & Umum, Job Desk, Database Karyawan, dan Aturan Umum."
+    />
+    <meta property="og:url" content="https://mypmpi.vercel.app/" />
+    <meta property="og:image" content="https://mypmpi.vercel.app/pwa-512x512.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      #pmpi-boot-splash {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f7f9fc;
+        padding: 24px;
+      }
+      #pmpi-boot-stage {
+        position: relative;
+        width: 84px;
+        height: 84px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+      }
+      .pmpi-boot-ring {
+        position: absolute;
+        inset: 0;
+        transform-origin: center;
+      }
+      .pmpi-boot-arc-primary {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pmpiBootSpinCw 0.92s linear infinite;
+      }
+      .pmpi-boot-arc-secondary {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pmpiBootSpinCcw 1.45s linear infinite;
+      }
+      #pmpi-boot-badge {
+        width: 70px;
+        height: 70px;
+        border-radius: 9999px;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      @keyframes pmpiBootSpinCw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pmpiBootSpinCcw {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pmpi-boot-arc-primary,
+        .pmpi-boot-arc-secondary {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="pmpi-boot-splash" role="status" aria-live="polite" aria-label="Memuat HR PMPI">
+        <div id="pmpi-boot-stage">
+          <svg class="pmpi-boot-ring" width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true">
+            <circle
+              class="pmpi-boot-arc-secondary"
+              cx="42"
+              cy="42"
+              r="38.5"
+              stroke="#dc2626"
+              stroke-opacity="0.92"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-dasharray="58 184"
+            />
+            <circle
+              class="pmpi-boot-arc-primary"
+              cx="42"
+              cy="42"
+              r="38.5"
+              stroke="#2563eb"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-dasharray="102 140"
+            />
+          </svg>
+          <div id="pmpi-boot-badge">
+            <img
+              src="/gambar/logo-1x1.webp"
+              alt="Logo PT PMPI"
+              width="46"
+              height="46"
+              style="width:46px;height:46px;object-fit:contain;"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "company": {
+    "name": "PT Putra Mandiri Perkasa Indonesia",
+    "shortName": "PMPI"
+  },
+  "locale": "id-ID",
+  "timeZone": "Asia/Jakarta",
+  "workWeek": [1, 2, 3, 4, 5],
+  "dateFormat": "dd MMMM yyyy",
+  "document": {
+    "paperSize": "A4",
+    "leaveDocumentPrefix": "PMPI-CUTI"
+  }
+}

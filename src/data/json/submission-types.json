@@ -1,0 +1,1031 @@
+{
+  "schemaVersion": 2,
+  "items": [
+    {
+      "category": "surat-pkwt",
+      "group": "hrga",
+      "label": "Surat PKWT",
+      "shortLabel": "Surat PKWT",
+      "documentPrefix": "PMPI-PKWT",
+      "printTitle": "Perjanjian Kerja Waktu Tertentu (PKWT)",
+      "description": "Pembuatan draf dan cetak dokumen hukum Perjanjian Kerja Waktu Tertentu (PKWT) Baru dengan pasal-pasal dan nomor surat otomatis.",
+      "subtypes": [
+        {
+          "code": "PKWT_BARU",
+          "label": "PKWT Baru",
+          "description": "Perjanjian Kerja Waktu Tertentu (PKWT) baru berbentuk dokumen hukum berisi pasal-pasal perjanjian.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Nomor surat, identitas lengkap karyawan, serta isi pasal perjanjian dibuat otomatis oleh sistem."
+        }
+      ]
+    },
+    {
+      "category": "surat-offering",
+      "group": "hrga",
+      "label": "Surat Offering",
+      "shortLabel": "Offering",
+      "documentPrefix": "PMPI-OFF",
+      "printTitle": "Surat Penawaran Kerja (Offering Letter)",
+      "description": "Penerbitan surat penawaran kerja resmi (Offering Letter) berisi posisi penempatan, tanggal bergabung, rincian kompensasi, dan ketentuan penerimaan.",
+      "subtypes": [
+        {
+          "code": "OFFERING_PKWT",
+          "label": "Offering Karyawan Kontrak (PKWT)",
+          "description": "Penawaran kerja resmi dengan status perjanjian kerja waktu tertentu (PKWT).",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Pastikan paket kompensasi dan tanggal mulai bekerja telah disetujui manajemen."
+        },
+        {
+          "code": "OFFERING_PKWTT",
+          "label": "Offering Karyawan Tetap (PKWTT)",
+          "description": "Penawaran kerja resmi untuk status karyawan tetap setelah masa percobaan.",
+          "active": false,
+          "requiresAttachment": false,
+          "note": "Cantumkan ketentuan masa percobaan dan tunjangan yang berlaku."
+        },
+        {
+          "code": "OFFERING_PROYEK",
+          "label": "Offering Penugasan Khusus / Proyek",
+          "description": "Penawaran kerja atau penugasan untuk kebutuhan proyek berjangka.",
+          "active": false,
+          "requiresAttachment": false,
+          "note": "Sertakan lokasi penempatan dan periode penugasan proyek."
+        }
+      ]
+    },
+    {
+      "category": "pakta-integritas",
+      "group": "hrga",
+      "label": "Pakta Integritas",
+      "shortLabel": "Pakta Integritas",
+      "documentPrefix": "PMPI-PAKTA",
+      "printTitle": "Pakta Integritas Karyawan",
+      "description": "Surat pernyataan komitmen kepatuhan etika kerja, kerahasiaan data, dan pencegahan benturan kepentingan.",
+      "subtypes": [
+        {
+          "code": "PAKTA_KARYAWAN",
+          "label": "Pakta Integritas",
+          "description": "Komitmen kepatuhan Etika Usaha dan Pedoman Perilaku PT Putra Mandiri Perkasa Indonesia dan Grup.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Ditandatangani oleh karyawan dan diketahui oleh perwakilan HRGA."
+        },
+        {
+          "code": "PAKTA_JABATAN_KHUSUS",
+          "label": "Pakta Integritas Jabatan Khusus / Pengadaan / Keuangan",
+          "description": "Pernyataan integritas tambahan bagi personel yang mengelola kas, pengadaan, atau data strategis.",
+          "active": false,
+          "requiresAttachment": false,
+          "note": "Berlaku selama menduduki posisi penugasan terkait."
+        }
+      ]
+    },
+    {
+      "category": "perjanjian-kerahasiaan",
+      "group": "hrga",
+      "label": "Perjanjian Kerahasiaan",
+      "shortLabel": "Kerahasiaan",
+      "documentPrefix": "PMPI-NDA",
+      "printTitle": "Perjanjian Kerahasiaan (Non-Disclosure Agreement)",
+      "description": "Penerbitan surat perjanjian kerahasiaan data, rahasia dagang, informasi pelanggan, dan aset strategis perusahaan bagi karyawan.",
+      "subtypes": [
+        {
+          "code": "NDA_KARYAWAN",
+          "label": "Perjanjian Kerahasiaan Karyawan (NDA)",
+          "description": "Komitmen hukum menjaga kerahasiaan data operasional, informasi usaha, dan dokumen internal perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Ditandatangani oleh perwakilan HRGA dan karyawan serta tetap berlaku setelah masa kerja berakhir."
+        },
+        {
+          "code": "NDA_JABATAN_KHUSUS",
+          "label": "Perjanjian Kerahasiaan Akses Data & Sistem Strategis",
+          "description": "Perjanjian kerahasiaan khusus bagi personel pengelola keuangan, database pelanggan, vendor, maupun sistem TI perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Berlaku untuk posisi dengan akses data sensitif atau rahasia dagang strategis."
+        }
+      ]
+    },
+    {
+      "category": "pb-kompensasi",
+      "group": "hrga",
+      "label": "PB Kompensasi",
+      "shortLabel": "PB Kompensasi",
+      "documentPrefix": "PMPI-PBK",
+      "printTitle": "Perjanjian Bersama (PB) Kompensasi",
+      "description": "Dokumen perjanjian bersama terkait penyelesaian uang kompensasi PKWT, perpanjangan kontrak, maupun hak normatif karyawan.",
+      "subtypes": [
+        {
+          "code": "PB_KOMPENSASI_PKWT",
+          "label": "PB Kompensasi Berakhirnya PKWT",
+          "description": "Penyelesaian uang kompensasi akhir masa perjanjian kerja waktu tertentu.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Pastikan perhitungan masa kerja dan komponen kompensasi telah diverifikasi HRGA."
+        },
+        {
+          "code": "PB_KOMPENSASI_PERPANJANGAN",
+          "label": "PB Kompensasi Perpanjangan Kontrak",
+          "description": "Kesepakatan pembayaran uang kompensasi atas masa kontrak sebelumnya sebelum perpanjangan PKWT.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan referensi nomor PKWT periode sebelumnya."
+        },
+        {
+          "code": "PB_KOMPENSASI_HAK",
+          "label": "PB Penyelesaian Kompensasi & Hak Lainnya",
+          "description": "Kesepakatan bersama penyelesaian uang kompensasi, sisa cuti, atau hak karyawan lainnya.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Rincian perhitungan hak harus disetujui kedua belah pihak."
+        }
+      ]
+    },
+    {
+      "category": "surat-phk",
+      "group": "hrga",
+      "label": "Surat PHK",
+      "shortLabel": "PHK",
+      "documentPrefix": "PMPI-PHK",
+      "printTitle": "Surat Pemutusan Hubungan Kerja (PHK)",
+      "description": "Dokumen pemutusan hubungan kerja atas pengunduran diri, berakhirnya masa kerja, pelanggaran disiplin, atau kesepakatan bersama.",
+      "subtypes": [
+        {
+          "code": "PHK_PENGUNDURAN_DIRI",
+          "label": "PHK Atas Permintaan Sendiri (Pengunduran Diri)",
+          "description": "Pengakhiran hubungan kerja berdasarkan surat pengunduran diri tertulis dari karyawan.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan surat pengunduran diri tertulis dan formulir clearance aset."
+        },
+        {
+          "code": "PHK_BERAKHIR_KONTRAK",
+          "label": "PHK Berakhirnya Masa Kontrak (PKWT)",
+          "description": "Penetapan pengakhiran hubungan kerja karena selesainya jangka waktu perjanjian kerja.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Pastikan berita acara serah terima aset dan pekerjaan telah selesai."
+        },
+        {
+          "code": "PHK_DISIPLIN",
+          "label": "PHK Pelanggaran Disiplin / SP 3",
+          "description": "Pemutusan hubungan kerja akibat pelanggaran tata tertib berat atau tindak lanjut SP 3.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Wajib melampirkan kronologi pelanggaran dan riwayat surat peringatan."
+        },
+        {
+          "code": "PHK_KESEPAKATAN_EFISIENSI",
+          "label": "PHK Efisiensi / Kesepakatan Bersama",
+          "description": "Pengakhiran hubungan kerja karena penyesuaian organisasi atau kesepakatan kedua belah pihak.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Sertakan rincian penyelesaian hak dan pesangon yang disepakati."
+        }
+      ]
+    },
+    {
+      "category": "sk-kerja",
+      "group": "hrga",
+      "label": "SK Kerja",
+      "shortLabel": "SK Kerja",
+      "documentPrefix": "PMPI-SKK",
+      "printTitle": "Surat Keterangan Kerja (SK Kerja)",
+      "description": "Penerbitan surat keterangan resmi bahwa karyawan berstatus aktif bekerja untuk keperluan perbankan, kependudukan, atau administrasi resmi.",
+      "subtypes": [
+        {
+          "code": "SK_AKTIF_BEKERJA",
+          "label": "Surat Keterangan Aktif Bekerja",
+          "description": "Surat keterangan resmi bahwa karyawan masih aktif bekerja di perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Digunakan untuk keperluan administrasi umum atau pengurusan dokumen resmi."
+        },
+        {
+          "code": "SK_KEPERLUAN_BANK",
+          "label": "SK Kerja Keperluan Perbankan / Kredit",
+          "description": "Surat keterangan status kepegawaian aktif untuk pengajuan fasilitas perbankan atau pembiayaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Cantumkan nama bank atau lembaga tujuan pada kolom keperluan surat."
+        },
+        {
+          "code": "SK_KEPERLUAN_INSTANSI",
+          "label": "SK Kerja Keperluan Instansi / Visa",
+          "description": "Surat keterangan kerja aktif untuk pengurusan dokumen instansi, imigrasi, atau visa.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Pastikan masa kerja dan jabatan sesuai dengan data kepegawaian terbaru."
+        }
+      ]
+    },
+    {
+      "category": "surat-referensi",
+      "group": "hrga",
+      "label": "Surat Referensi",
+      "shortLabel": "Referensi",
+      "documentPrefix": "PMPI-REF",
+      "printTitle": "Surat Referensi / Pengalaman Kerja (Paklaring)",
+      "description": "Penerbitan surat referensi pengalaman kerja (paklaring) dan keterangan riwayat jabatan bagi karyawan yang telah menyelesaikan masa kerja.",
+      "subtypes": [
+        {
+          "code": "REFERENSI_PAKLARING",
+          "label": "Surat Referensi / Pengalaman Kerja (Paklaring)",
+          "description": "Surat keterangan riwayat masa kerja dan jabatan terakhir bagi karyawan yang telah menyelesaikan hubungan kerja.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Diterbitkan setelah seluruh proses serah terima dan clearance selesai."
+        },
+        {
+          "code": "REFERENSI_REKOMENDASI",
+          "label": "Surat Referensi & Rekomendasi Kinerja",
+          "description": "Surat referensi pengalaman kerja yang memuat ringkasan kontribusi dan penilaian kinerja karyawan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Disertai penilaian kinerja dan rekomendasi dari pimpinan unit atau HRGA."
+        }
+      ]
+    },
+    {
+      "category": "surat-teguran",
+      "group": "hrga",
+      "label": "Surat Teguran",
+      "shortLabel": "Surat Teguran",
+      "documentPrefix": "PMPI-STG",
+      "printTitle": "Surat Teguran Karyawan",
+      "description": "Penerbitan surat teguran bertempo dari HRGA sebagai pembinaan kedisiplinan awal sebelum penjatuhan sanksi SP.",
+      "subtypes": [
+        {
+          "code": "SURAT_TEGURAN",
+          "label": "Surat Teguran (Bertempo)",
+          "description": "Surat teguran tertulis bertempo dari HRGA sebagai pembinaan awal sebelum penjatuhan Surat Peringatan (SP).",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Berlaku selama masa evaluasi tertentu; apabila pada periode berikutnya tidak ada perubahan, dijatuhkan SP sesuai riwayat SP sebelumnya."
+        },
+        {
+          "code": "TEGURAN_PERTAMA",
+          "label": "Surat Teguran (Arsip Lama)",
+          "description": "Format arsip surat teguran lama.",
+          "active": false,
+          "requiresAttachment": false,
+          "note": "Menjadi dasar pembinaan sebelum eskalasi ke Surat Peringatan (SP) apabila terulang."
+        },
+        {
+          "code": "TEGURAN_KEDUA",
+          "label": "Surat Teguran Lanjutan (Arsip Lama)",
+          "description": "Format arsip surat teguran lama.",
+          "active": false,
+          "requiresAttachment": false,
+          "note": "Disertai arahan perbaikan dan masa evaluasi kedisiplinan."
+        },
+        {
+          "code": "TEGURAN_LISAN_TERCATAT",
+          "label": "Teguran Tercatat (Arsip Lama)",
+          "description": "Format arsip teguran lama.",
+          "active": false,
+          "requiresAttachment": false,
+          "note": "Dicatat dalam arsip pembinaan kepegawaian."
+        }
+      ]
+    },
+    {
+      "category": "surat-peringatan-hrga",
+      "group": "hrga",
+      "label": "Surat Peringatan",
+      "shortLabel": "Surat Peringatan",
+      "documentPrefix": "PMPI-SPH",
+      "printTitle": "Surat Peringatan Karyawan",
+      "description": "Penerbitan surat peringatan resmi HRGA (SP 1, SP 2, SP 3) dengan format penomoran, kronologi, rujukan Peraturan Perusahaan, masa berlaku, dan tembusan resmi.",
+      "subtypes": [
+        {
+          "code": "SP_1",
+          "label": "Surat Peringatan Satu (SP 1)",
+          "description": "Surat Peringatan pertama atas pelanggaran atau ketidakcapaian kinerja karyawan sesuai Peraturan Perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Berlaku selama 6 (enam) bulan atau sesuai masa berlaku yang ditetapkan pada surat."
+        },
+        {
+          "code": "SP_2",
+          "label": "Surat Peringatan Kedua (SP 2)",
+          "description": "Surat Peringatan kedua atas pelanggaran berulang atau ketidaksesuaian kinerja tingkat lanjutan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Berlaku selama 6 (enam) bulan atau sesuai masa berlaku yang ditetapkan pada surat."
+        },
+        {
+          "code": "SP_3",
+          "label": "Surat Peringatan Ketiga (SP 3)",
+          "description": "Surat Peringatan ketiga/terakhir sebelum tindakan pemutusan hubungan kerja sesuai ketentuan Peraturan Perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Berlaku selama 6 (enam) bulan atau sesuai masa berlaku yang ditetapkan pada surat."
+        }
+      ]
+    },
+    {
+      "category": "surat-umum",
+      "group": "hrga",
+      "label": "Surat Umum",
+      "shortLabel": "Surat Umum",
+      "documentPrefix": "PMPI-UM",
+      "printTitle": "Surat Resmi Umum HRGA",
+      "description": "Pembuatan surat resmi umum HRGA yang isi, perihal, penerima, dan tembusannya dapat disesuaikan manual sesuai kebutuhan.",
+      "subtypes": [
+        {
+          "code": "SURAT_UMUM_INTERNAL",
+          "label": "Surat Umum Internal",
+          "description": "Surat pemberitahuan, edaran, pengantar, atau keterangan internal antar unit maupun kepada karyawan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Judul, perihal, penerima, dan isi paragraf surat dapat diisi manual sesuai keperluan."
+        },
+        {
+          "code": "SURAT_UMUM_EKSTERNAL",
+          "label": "Surat Umum Eksternal",
+          "description": "Surat resmi perusahaan yang ditujukan kepada instansi, mitra, vendor, atau pihak eksternal.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Cantumkan nama penerima/instansi serta alamat tujuan lengkap pada kolom penerima."
+        },
+        {
+          "code": "SURAT_UMUM_KHUSUS",
+          "label": "Surat Umum / Keperluan Khusus",
+          "description": "Surat resmi format bebas untuk kebutuhan administrasi HRGA atau manajemen lainnya.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Gunakan judul surat opsional bila surat memerlukan kepala judul di tengah dokumen."
+        }
+      ]
+    },
+    {
+      "category": "internal-memo",
+      "group": "hrga",
+      "label": "Surat Internal Memo",
+      "shortLabel": "Internal Memo",
+      "documentPrefix": "PMPI-MEMO",
+      "printTitle": "Internal Memo",
+      "description": "Pembuatan memo sebaran internal resmi antar departemen, cabang, unit kerja, atau kepada seluruh karyawan dengan format kepala memo (Kepada, Dari, Tanggal, Perihal) dan penomoran otomatis.",
+      "subtypes": [
+        {
+          "code": "INTERNAL_MEMO_UMUM",
+          "label": "Internal Memo Umum",
+          "description": "Sebaran informasi, arahan, pengingat, atau koordinasi resmi internal antar unit kerja dan karyawan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Ditujukan untuk distribusi internal perusahaan. Isi Kepada, Dari, Perihal, dan isi memo sesuai kebutuhan."
+        },
+        {
+          "code": "INTERNAL_MEMO_KEBIJAKAN",
+          "label": "Internal Memo Kebijakan / Prosedur",
+          "description": "Sosialisasi internal atas penyesuaian SOP, alur kerja, jadwal operasional, atau kebijakan perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Gunakan penomoran poin '1. ' atau '- ' agar ketentuan mudah dibaca oleh seluruh tim internal."
+        }
+      ]
+    },
+    {
+      "category": "surat-pemberitahuan",
+      "group": "hrga",
+      "label": "Surat Pemberitahuan",
+      "shortLabel": "Surat Pemberitahuan",
+      "documentPrefix": "PMPI-PBT",
+      "printTitle": "Surat Pemberitahuan Internal",
+      "description": "Penerbitan surat pemberitahuan sebaran internal HRGA untuk seluruh karyawan, divisi, atau cabang seperti jadwal hari libur, cuti bersama, perubahan jam kerja, dan pengumuman operasional.",
+      "subtypes": [
+        {
+          "code": "PEMBERITAHUAN_HARI_LIBUR",
+          "label": "Pemberitahuan Hari Libur / Cuti Bersama",
+          "description": "Pengumuman resmi internal mengenai jadwal hari libur nasional, cuti bersama, atau penutupan operasional kantor dan cabang.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Gunakan template cepat hari libur atau sesuaikan tanggal libur dan jadwal masuk kembali sesuai kebutuhan."
+        },
+        {
+          "code": "PEMBERITAHUAN_KEBIJAKAN",
+          "label": "Pemberitahuan Kebijakan / Jam Kerja",
+          "description": "Pemberitahuan resmi internal mengenai perubahan jam kerja, aturan operasional, atau penyesuaian prosedur kerja perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Tuliskan tanggal mulai berlaku dan ketentuan yang harus diperhatikan oleh karyawan secara jelas."
+        },
+        {
+          "code": "PEMBERITAHUAN_UMUM_INTERNAL",
+          "label": "Pemberitahuan Umum Internal",
+          "description": "Pemberitahuan resmi internal lainnya untuk seluruh karyawan, departemen, atau cabang perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Judul bawaan tercetak sebagai 'SURAT PEMBERITAHUAN' dan ditujukan untuk sebaran internal."
+        }
+      ]
+    },
+    {
+      "category": "form-checklist",
+      "group": "hrga",
+      "label": "Form Checklist",
+      "shortLabel": "Form Checklist",
+      "documentPrefix": "PMPI-FCL",
+      "printTitle": "Form Checklist Kelengkapan Dokumen Karyawan",
+      "description": "Formulir verifikasi kelengkapan berkas administrasi karyawan baru/aktif (lamaran, CV, ijazah, KTP, NPWP, KK, Bank Mandiri, BPJS, sertifikasi, dan pengalaman kerja).",
+      "subtypes": [
+        {
+          "code": "FORM_CHECKLIST",
+          "label": "Form Checklist Kelengkapan Dokumen",
+          "description": "Daftar periksa 13 dokumen kelengkapan administrasi karyawan beserta tanggal bergabung, checklist, dan keterangan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Dicetak dalam format ringkas 4 formulir per lembar A4."
+        }
+      ]
+    },
+    {
+      "category": "checklist-interview",
+      "group": "hrga",
+      "label": "Form Checklist Hasil Interview",
+      "shortLabel": "Checklist Interview",
+      "documentPrefix": "PMPI-INT",
+      "printTitle": "Form Checklist Hasil Interview HR",
+      "description": "Formulir penilaian dan evaluasi hasil interview kandidat tahap HRGA mencakup validasi pengalaman, motivasi, kompetensi perilaku, sikap kerja, keselarasan kompensasi, poin handover ke User, dan rekomendasi seleksi.",
+      "subtypes": [
+        {
+          "code": "INTERVIEW_HR_STAFF",
+          "label": "Interview HR — Staff / Operasional",
+          "description": "Evaluasi tahap HR untuk kandidat posisi staff, admin, operasional, atau pelaksana harian.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Berfokus pada kecocokan profil, sikap kerja, kedisiplinan, motivasi, dan keselarasan kompensasi."
+        },
+        {
+          "code": "INTERVIEW_HR_SUPERVISOR",
+          "label": "Interview HR — Koordinator / Supervisor",
+          "description": "Evaluasi tahap HR untuk kandidat posisi koordinator, team leader, atau supervisor.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Menilai koordinasi tim, kedewasaan komunikasi, kepemimpinan umum, dan kesiapan handover ke User."
+        }
+      ]
+    },
+    {
+      "category": "checklist-daily",
+      "group": "hrga",
+      "label": "Checklist Daily",
+      "shortLabel": "Checklist Daily",
+      "documentPrefix": "PMPI-CLD",
+      "printTitle": "Checklist Daily Operasional HRD",
+      "description": "Lembar pemantauan harian pekerjaan operasional HRD (Cek Presensi Masuk, Cek Ketidakhadiran, Cek Keterlambatan, Verifikasi Ketidaksesuaian, Pembuatan Dokumen, Rekap Notulensi, Cek Presensi Pulang, Tambahan, dan Laporan Harian).",
+      "subtypes": [
+        {
+          "code": "CHECKLIST_DAILY_HRD",
+          "label": "Checklist Daily Operasional HRD",
+          "description": "Checklist pemantauan rutinitas kerja harian HRD sesuai rentang tanggal awal hingga tanggal akhir.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Mendukung rentang tanggal awal–akhir, penambahan aktivitas khusus, dan cetak matriks A4 (otomatis Portrait/Landscape)."
+        }
+      ]
+    },
+    {
+      "category": "notulensi",
+      "group": "hrga",
+      "label": "Notulensi & Berita Acara",
+      "shortLabel": "Notulensi",
+      "documentPrefix": "PMPI-NTL",
+      "printTitle": "Notulensi & Berita Acara",
+      "description": "Catatan resmi rapat, koordinasi internal, klarifikasi, maupun berita acara atas suatu kejadian berisi daftar hadir, pokok bahasan, keputusan, serta rencana aksi.",
+      "subtypes": [
+        {
+          "code": "NOTULENSI_RAPAT",
+          "label": "Notulensi Rapat / Meeting",
+          "description": "Catatan resmi pertemuan internal atau rapat koordinasi mencakup daftar hadir, pokok bahasan, keputusan, dan tindak lanjut.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Mendukung daftar hadir dari database karyawan, kolom paraf peserta, serta tabel rencana tindak lanjut."
+        },
+        {
+          "code": "BERITA_ACARA_KEJADIAN",
+          "label": "Berita Acara Kejadian / Insiden",
+          "description": "Dokumentasi resmi kronologi suatu kejadian atau insiden beserta pihak terlibat, saksi, penanganan awal, dan kesimpulan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Label formulir otomatis menyesuaikan menjadi format Berita Acara Kejadian dengan bagian kronologi dan saksi."
+        },
+        {
+          "code": "BERITA_ACARA_KLARIFIKASI",
+          "label": "Berita Acara Klarifikasi / Pembinaan",
+          "description": "Catatan resmi sesi klarifikasi, mediasi, atau pembinaan karyawan berisi poin pembahasan, keterangan, dan kesepakatan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Cocok sebagai dokumentasi resmi sebelum atau sesudah proses pembinaan HRGA."
+        },
+        {
+          "code": "BERITA_ACARA_UMUM",
+          "label": "Berita Acara / Catatan Khusus",
+          "description": "Berita acara fleksibel untuk serah terima, pemeriksaan, atau dokumentasi catatan resmi perusahaan lainnya.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Dapat digunakan untuk berbagai kebutuhan pencatatan resmi internal maupun eksternal."
+        }
+      ]
+    },
+    {
+      "category": "daily-report",
+      "group": "hrga",
+      "label": "Daily Report",
+      "shortLabel": "Daily Report",
+      "documentPrefix": "PMPI-DLR",
+      "printTitle": "Daily Report Operasional HRD",
+      "description": "Laporan kerja harian HRD dengan penjabaran rinci, hasil pelaksanaan, hambatan, serta rencana aksi sebagai bukti dokumentasi kepada atasan langsung.",
+      "subtypes": [
+        {
+          "code": "DAILY_REPORT_HARIAN",
+          "label": "Daily Report Harian (1 Hari)",
+          "description": "Laporan kerja harian untuk 1 tanggal spesifik dengan penjabaran detail tiap aktivitas, output, kendala, dan rencana tindak lanjut.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Item dapat ditarik otomatis dari Checklist Daily tersimpan atau diisi langsung dengan 9 aktivitas standar HRD."
+        },
+        {
+          "code": "DAILY_REPORT_PERIODE",
+          "label": "Daily Report Rekap Periode",
+          "description": "Laporan rekapitulasi kerja HRD untuk rentang tanggal awal hingga akhir dengan ringkasan capaian, detail aktivitas, dan kendala.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Cocok untuk laporan mingguan atau periode tertentu yang disinkronkan langsung dari rentang Checklist Daily."
+        }
+      ]
+    },
+    {
+      "category": "permohonan-cuti",
+      "group": "umum",
+      "label": "Permohonan Cuti",
+      "shortLabel": "Cuti",
+      "documentPrefix": "PMPI-CUTI",
+      "printTitle": "Form Permohonan Cuti Tahunan dan Izin Tidak Masuk Kerja",
+      "description": "Formulir resmi PMPI-HRD-FRM-01-001 untuk pengajuan cuti tahunan, izin dibayar perusahaan, atau izin tidak dibayar perusahaan.",
+      "subtypes": [
+        {
+          "code": "CUTI_TAHUNAN",
+          "label": "Cuti Tahunan",
+          "description": "Pengajuan cuti tahunan sesuai sisa hak cuti pada sistem Jpayroll (satuan hari kerja / hk).",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Mengisi baris Jumlah cuti yang diminta, Izin dibayar perusahaan, Pelaksanaan cuti tahunan, dan Pelaksanaan izin dibayar."
+        },
+        {
+          "code": "CUTI_PENTING",
+          "label": "Izin Dibayar Perusahaan",
+          "description": "Izin tidak masuk kerja yang tetap dibayar perusahaan sesuai peraturan (satuan hari kerja / hk. atau kalender / k.).",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Mengisi baris Izin dibayar perusahaan dan Pelaksanaan izin dibayar."
+        },
+        {
+          "code": "CUTI_KHUSUS",
+          "label": "Izin Tidak Dibayar Perusahaan",
+          "description": "Izin tidak masuk kerja di luar hak cuti tahunan yang tidak dibayar perusahaan (unpaid leave / satuan hk.).",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Mengisi baris Izin tidak dibayar perusahaan dan Pelaksanaan izin tidak dibayar."
+        }
+      ]
+    },
+    {
+      "category": "izin-masuk-terlambat",
+      "group": "umum",
+      "label": "Izin Masuk Terlambat",
+      "shortLabel": "Masuk Terlambat",
+      "documentPrefix": "PMPI-IMT",
+      "printTitle": "Formulir Izin Masuk Terlambat",
+      "description": "Pemberitahuan dan persetujuan masuk kerja melewati jam mulai operasional perusahaan.",
+      "subtypes": [
+        {
+          "code": "TERLAMBAT_KEPERLUAN_PRIBADI",
+          "label": "Keperluan Pribadi / Keluarga",
+          "description": "Keterlambatan masuk kerja karena keperluan mendesak keluarga atau administrasi pribadi.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Cantumkan jam perkiraan tiba dan rencana penyelesaian tugas hari berjalan."
+        },
+        {
+          "code": "TERLAMBAT_KENDALA_PERJALANAN",
+          "label": "Kendala Perjalanan / Transportasi / Cuaca",
+          "description": "Keterlambatan akibat kendala kendaraan, lalu lintas, atau cuaca ekstrem.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Informasikan atasan langsung sebelum jam masuk kerja dimulai."
+        },
+        {
+          "code": "TERLAMBAT_KESEHATAN_PAGI",
+          "label": "Kontrol Kesehatan / Urusan Medis Pagi",
+          "description": "Masuk kerja lebih siang karena pemeriksaan kesehatan terjadwal pada pagi hari.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan bukti antrean atau keterangan pemeriksaan bila diperlukan."
+        }
+      ]
+    },
+    {
+      "category": "izin-keluar",
+      "group": "umum",
+      "label": "Izin Keluar",
+      "shortLabel": "Izin Keluar",
+      "documentPrefix": "PMPI-IKL",
+      "printTitle": "Formulir Izin Keluar Kantor",
+      "description": "Permohonan meninggalkan kantor sementara pada jam kerja, pulang lebih awal, atau keluar keperluan dinas.",
+      "subtypes": [
+        {
+          "code": "KELUAR_SEMENTARA",
+          "label": "Izin Keluar Sementara",
+          "description": "Meninggalkan kantor sementara pada jam kerja dan kembali bekerja pada hari yang sama.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Wajib mengisi jam keluar dan jam perkiraan kembali ke kantor."
+        },
+        {
+          "code": "PULANG_AWAL",
+          "label": "Izin Pulang Lebih Awal",
+          "description": "Meninggalkan tempat kerja sebelum jam operasional berakhir karena alasan penting.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Pastikan tugas mendesak hari tersebut telah diselesaikan atau dikoordinasikan."
+        },
+        {
+          "code": "KELUAR_DINAS_LAPANGAN",
+          "label": "Izin Keluar Keperluan Dinas / Lapangan",
+          "description": "Keluar kantor selama jam kerja untuk koordinasi eksternal, bank, atau kunjungan lapangan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Cantumkan lokasi tujuan serta agenda kegiatan."
+        }
+      ]
+    },
+    {
+      "category": "izin-sakit",
+      "group": "umum",
+      "label": "Izin Sakit",
+      "shortLabel": "Izin Sakit",
+      "documentPrefix": "PMPI-SKT",
+      "printTitle": "Formulir Permohonan Izin Sakit",
+      "description": "Permohonan izin tidak masuk kerja karena gangguan kesehatan, istirahat medis, atau rawat inap.",
+      "subtypes": [
+        {
+          "code": "SAKIT_SURAT_DOKTER",
+          "label": "Izin Sakit dengan Surat Dokter",
+          "description": "Ketidakhadiran karena sakit yang disertai surat keterangan istirahat dari dokter atau klinik.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan surat keterangan dokter asli atau salinan resmi saat masuk kerja."
+        },
+        {
+          "code": "SAKIT_TANPA_SURAT",
+          "label": "Izin Sakit / Istirahat di Rumah",
+          "description": "Izin istirahat singkat karena kondisi kesehatan mendadak sesuai ketentuan perusahaan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Laporkan kondisi kesehatan kepada atasan langsung sejak awal hari kerja."
+        },
+        {
+          "code": "SAKIT_RAWAT_INAP",
+          "label": "Izin Sakit Rawat Inap",
+          "description": "Ketidakhadiran karena perawatan inap di rumah sakit atau fasilitas kesehatan.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Surat keterangan rawat inap diserahkan kepada SDM sebagai dokumen pendukung."
+        }
+      ]
+    },
+    {
+      "category": "izin-tidak-masuk-kerja",
+      "group": "umum",
+      "label": "Izin Tidak Masuk Kerja",
+      "shortLabel": "Izin Tidak Masuk",
+      "documentPrefix": "PMPI-ITMK",
+      "printTitle": "Form Izin Tidak Masuk Kerja",
+      "description": "Formulir pengajuan izin tidak masuk kerja 1 hari dengan alasan manual fleksibel sesuai keperluan atau kondisi karyawan.",
+      "subtypes": [
+        {
+          "code": "IZIN_TIDAK_MASUK_MANUAL",
+          "label": "Alasan Manual (Isi Sendiri)",
+          "description": "Pengajuan izin tidak masuk kerja 1 hari dengan alasan bebas yang dituliskan secara manual sesuai kondisi karyawan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Berlaku untuk 1 hari (bersamaan dengan tanggal dokumen). Tuliskan alasan secara jelas pada kolom alasan manual."
+        },
+        {
+          "code": "IZIN_TIDAK_MASUK_KEPERLUAN_PRIBADI",
+          "label": "Keperluan Pribadi / Keluarga",
+          "description": "Ketidakhadiran karena urusan keluarga, administrasi pribadi, atau kebutuhan rumah tangga mendesak.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Informasikan rencana pengalihan tugas bila ada pekerjaan yang perlu ditindaklanjuti."
+        },
+        {
+          "code": "IZIN_TIDAK_MASUK_URUSAN_MENDADAK",
+          "label": "Keperluan Mendesak / Darurat",
+          "description": "Ketidakhadiran karena kondisi darurat, kendala transportasi, bencana, atau situasi tak terduga.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Sertakan keterangan pendukung atau informasi kontak yang dapat dihubungi."
+        },
+        {
+          "code": "IZIN_TIDAK_MASUK_LAINNYA",
+          "label": "Alasan Lainnya",
+          "description": "Ketidakhadiran untuk keperluan lain di luar kategori standar atas persetujuan atasan langsung.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Jelaskan keperluan dan alasan secara rinci pada formulir."
+        }
+      ]
+    },
+    {
+      "category": "pengajuan-tali-asih",
+      "group": "umum",
+      "label": "Pengajuan Tali Asih",
+      "shortLabel": "Tali Asih",
+      "documentPrefix": "PMPI-TLA",
+      "printTitle": "Formulir Pengajuan Tali Asih Karyawan",
+      "description": "Pengajuan bantuan atau bentuk perhatian sosial perusahaan untuk pernikahan, kelahiran, kedukaan, dan rawat inap.",
+      "subtypes": [
+        {
+          "code": "TALI_ASIH_PERNIKAHAN",
+          "label": "Tali Asih Pernikahan Karyawan",
+          "description": "Pengajuan tali asih untuk pernikahan pertama karyawan sesuai kebijakan perusahaan.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan salinan buku nikah atau surat keterangan menikah."
+        },
+        {
+          "code": "TALI_ASIH_KELAHIRAN",
+          "label": "Tali Asih Kelahiran Anak",
+          "description": "Pengajuan tali asih atas kelahiran anak kandung karyawan.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan surat keterangan lahir atau akta kelahiran."
+        },
+        {
+          "code": "TALI_ASIH_KEDUKAAN",
+          "label": "Tali Asih Kedukaan",
+          "description": "Pengajuan santunan kedukaan atas meninggalnya anggota keluarga inti karyawan.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Sertakan surat keterangan kematian yang berlaku."
+        },
+        {
+          "code": "TALI_ASIH_RAWAT_INAP",
+          "label": "Tali Asih Rawat Inap / Musibah",
+          "description": "Pengajuan perhatian perusahaan bagi karyawan yang menjalani rawat inap atau terdampak musibah.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan bukti perawatan atau keterangan kondisi terkait."
+        }
+      ]
+    },
+    {
+      "category": "lupa-absen",
+      "group": "umum",
+      "label": "Karyawan Lupa Tidak Absen",
+      "shortLabel": "Lupa Absen",
+      "documentPrefix": "PMPI-LPA",
+      "printTitle": "Karyawan Lupa/ Tidak Absen",
+      "description": "Formulir resmi PMPI-HRD-FRM-01-006 untuk laporan daftar karyawan yang lupa atau tidak melakukan absensi masuk, keluar, atau keduanya.",
+      "subtypes": [
+        {
+          "code": "LUPA_ABSEN_MASUK",
+          "label": "Lupa Absen Masuk",
+          "description": "Hadir tepat waktu atau bekerja normal namun tidak tercatat saat absensi masuk.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Isi jam masuk aktual dan konfirmasikan kepada atasan langsung."
+        },
+        {
+          "code": "LUPA_ABSEN_PULANG",
+          "label": "Lupa Absen Pulang",
+          "description": "Tidak melakukan rekam absensi saat meninggalkan kantor di akhir jam kerja.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Isi jam pulang aktual serta nama rekan atau atasan yang mengetahui."
+        },
+        {
+          "code": "LUPA_ABSEN_MASUK_PULANG",
+          "label": "Lupa Absen Masuk & Pulang",
+          "description": "Tidak tercatat pada mesin absensi saat datang maupun pulang pada hari kerja yang sama.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Wajib mencantumkan jam datang, jam pulang, dan persetujuan atasan langsung."
+        }
+      ]
+    },
+    {
+      "category": "dispensasi-karyawan",
+      "group": "umum",
+      "label": "Dispensasi Karyawan",
+      "shortLabel": "Dispensasi",
+      "documentPrefix": "PMPI-DSP",
+      "printTitle": "Form Dispensasi Absensi Karyawan",
+      "description": "Permohonan dispensasi kehadiran kurang dari 1 hari khusus untuk Terlambat Datang, Pulang Lebih Cepat, Lupa Absensi (Full / Masuk / Pulang), dan Tidak Bisa Absensi. Kosongkan isian untuk mencetak template kosong langsung.",
+      "subtypes": [
+        {
+          "code": "DISPENSASI_TERLAMBAT_DATANG",
+          "label": "Terlambat Datang",
+          "description": "Dispensasi kehadiran bagi karyawan yang datang terlambat melewati jam masuk kerja (kurang dari 1 hari).",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Isi tanggal kejadian, jam masuk aktual, dan alasan keterlambatan (kurang dari 1 hari)."
+        },
+        {
+          "code": "DISPENSASI_PULANG_CEPAT",
+          "label": "Pulang Lebih Cepat",
+          "description": "Dispensasi kehadiran bagi karyawan yang pulang lebih awal sebelum jam kerja berakhir (kurang dari 1 hari).",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Isi tanggal kejadian, jam pulang lebih cepat, dan alasan kepulangan lebih awal."
+        },
+        {
+          "code": "DISPENSASI_LUPA_ABSEN",
+          "label": "Lupa Absensi",
+          "description": "Dispensasi pencatatan kehadiran bagi karyawan yang lupa melakukan absensi masuk dan pulang secara penuh (kurang dari 1 hari).",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Untuk lupa presensi masuk dan pulang penuh; kolom jam bersifat opsional dan dapat diisi manual bila diperlukan."
+        },
+        {
+          "code": "DISPENSASI_LUPA_ABSEN_MASUK",
+          "label": "Lupa Absensi Masuk",
+          "description": "Dispensasi pencatatan kehadiran bagi karyawan yang lupa melakukan absensi masuk, dengan jam pulang tercatat yang dapat diisi manual atau dikosongkan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Isi tanggal kejadian serta jam pulang tercatat bila sudah tersedia (opsional, dapat dikosongkan atau diisi manual)."
+        },
+        {
+          "code": "DISPENSASI_LUPA_ABSEN_PULANG",
+          "label": "Lupa Absensi Pulang",
+          "description": "Dispensasi pencatatan kehadiran bagi karyawan yang lupa melakukan absensi pulang, dengan jam masuk tercatat yang dapat diisi manual atau dikosongkan.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Isi tanggal kejadian serta jam masuk tercatat bila tersedia (opsional, dapat dikosongkan atau diisi manual)."
+        },
+        {
+          "code": "DISPENSASI_TIDAK_BISA_ABSEN",
+          "label": "Tidak Bisa Absensi",
+          "description": "Dispensasi pencatatan kehadiran bagi karyawan yang tidak dapat melakukan absensi sesuai ketentuan (kurang dari 1 hari), dengan alasan diisi manual oleh pemohon.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Isi tanggal kejadian, jam masuk/pulang aktual (bila ada), serta alasan dispensasi secara manual."
+        },
+        {
+          "code": "DISPENSASI_MANUAL",
+          "label": "Template Kosong (Semua Isian Dikosongkan)",
+          "description": "Kode internal untuk mencetak template Form Dispensasi Absensi Karyawan dalam keadaan kosong.",
+          "active": false,
+          "requiresAttachment": false,
+          "note": "Kosongkan seluruh isian untuk mencetak template kosong langsung."
+        }
+      ]
+    },
+    {
+      "category": "surat-perintah",
+      "group": "umum",
+      "label": "Surat Perintah",
+      "shortLabel": "Surat Perintah",
+      "documentPrefix": "PMPI-SPT",
+      "printTitle": "Surat Perintah Tugas / Lembur",
+      "description": "Penerbitan surat perintah kerja lembur, penugasan luar kantor, perjalanan dinas, atau tugas khusus.",
+      "subtypes": [
+        {
+          "code": "PERINTAH_TUGAS_LUAR",
+          "label": "Surat Perintah Tugas Luar / Dinas",
+          "description": "Penugasan resmi di luar kantor atau perjalanan dinas luar kota.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Cantumkan lokasi penugasan, target pekerjaan, dan fasilitas yang digunakan."
+        },
+        {
+          "code": "PERINTAH_LEMBUR",
+          "label": "Surat Perintah Lembur (SPL)",
+          "description": "Instruksi melaksanakan pekerjaan di luar jam kerja reguler atau pada hari libur.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Tuliskan target penyelesaian pekerjaan dan durasi lembur yang disetujui."
+        },
+        {
+          "code": "PERINTAH_KHUSUS",
+          "label": "Surat Perintah Penugasan Khusus",
+          "description": "Penugasan sementara lintas unit, audit lapangan, atau pendampingan operasional.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Berlaku sesuai rentang tanggal pada surat perintah."
+        }
+      ]
+    },
+    {
+      "category": "permohonan-tenaga-kerja",
+      "group": "umum",
+      "label": "Permohonan Tenaga Kerja",
+      "shortLabel": "Tenaga Kerja",
+      "documentPrefix": "PMPI-PTK",
+      "printTitle": "Formulir Permohonan Tenaga Kerja (PTK)",
+      "description": "Pengajuan kebutuhan rekrutmen karyawan baru untuk penambahan formasi, penggantian personel, atau proyek.",
+      "subtypes": [
+        {
+          "code": "PTK_PENAMBAHAN",
+          "label": "Penambahan Formasi Baru",
+          "description": "Permintaan tenaga kerja baru seiring pengembangan kapasitas kerja atau unit.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Sertakan justifikasi beban kerja dan target tanggal masuk."
+        },
+        {
+          "code": "PTK_PENGGANTIAN",
+          "label": "Penggantian Karyawan",
+          "description": "Rekrutmen pengganti karyawan yang mengundurkan diri, mutasi, atau berakhir masa kontrak.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Cantumkan nama/posisi yang digantikan pada bagian keterangan."
+        },
+        {
+          "code": "PTK_KONTRAK_PROYEK",
+          "label": "Kebutuhan Proyek / Sementara",
+          "description": "Kebutuhan personel kontrak berjangka pendek untuk proyek atau lonjakan musiman.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Tentukan estimasi durasi penugasan pada uraian kualifikasi."
+        }
+      ]
+    },
+    {
+      "category": "mutasi-demosi",
+      "group": "umum",
+      "label": "Pengajuan Mutasi Demosi",
+      "shortLabel": "Mutasi & Demosi",
+      "documentPrefix": "PMPI-MTD",
+      "printTitle": "Formulir Pengajuan Mutasi, Promosi & Demosi",
+      "description": "Usulan perpindahan departemen, rotasi jabatan, promosi, maupun penyesuaian jabatan (demosi) karyawan.",
+      "subtypes": [
+        {
+          "code": "PENGAJUAN_MUTASI",
+          "label": "Mutasi / Rotasi Kerja",
+          "description": "Pemindahan penempatan unit kerja atau jabatan pada level setara.",
+          "active": true,
+          "requiresAttachment": false,
+          "note": "Pastikan atasan unit asal dan unit tujuan memberikan persetujuan."
+        },
+        {
+          "code": "PENGAJUAN_PROMOSI",
+          "label": "Promosi Jabatan",
+          "description": "Pengusulan kenaikan tingkat jabatan berdasarkan hasil evaluasi kinerja.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Sertakan ringkasan pencapaian atau nilai KPI periode terakhir."
+        },
+        {
+          "code": "PENGAJUAN_DEMOSI",
+          "label": "Demosi / Penyesuaian Jabatan",
+          "description": "Penyesuaian tingkat jabatan atau tanggung jawab karena evaluasi kinerja atau restrukturisasi.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan catatan evaluasi atau berita acara pembinaan sebelumnya."
+        }
+      ]
+    },
+    {
+      "category": "surat-peringatan",
+      "group": "umum",
+      "label": "Permintaan Surat Peringatan",
+      "shortLabel": "Surat Peringatan",
+      "documentPrefix": "PMPI-SP",
+      "printTitle": "Formulir Permintaan Penerbitan Surat Peringatan",
+      "description": "Permintaan resmi penerbitan Surat Peringatan (SP 1, SP 2, atau SP 3) atas pelanggaran tata tertib atau kinerja.",
+      "subtypes": [
+        {
+          "code": "SP_1",
+          "label": "Surat Peringatan Pertama (SP 1)",
+          "description": "Peringatan tertulis tingkat pertama untuk pembinaan pelanggaran disiplin atau SOP ringan.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Lampirkan bukti kejadian atau catatan teguran lisan sebelumnya bila ada."
+        },
+        {
+          "code": "SP_2",
+          "label": "Surat Peringatan Kedua (SP 2)",
+          "description": "Peringatan tertulis tingkat kedua atas pengulangan pelanggaran atau pelanggaran menengah.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Sertakan referensi SP 1 yang masih berlaku dan bukti kejadian terbaru."
+        },
+        {
+          "code": "SP_3",
+          "label": "Surat Peringatan Ketiga / Terakhir (SP 3)",
+          "description": "Peringatan tertulis terakhir sebelum langkah pengakhiran hubungan kerja.",
+          "active": true,
+          "requiresAttachment": true,
+          "note": "Wajib melampirkan kronologi lengkap dan bukti pendukung untuk verifikasi HRGA."
+        }
+      ]
+    }
+  ]
+}
