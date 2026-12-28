@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "code": "CUTI_TAHUNAN",
+      "label": "Cuti Tahunan",
+      "description": "Hak cuti tahunan (kode AL) untuk beristirahat atau keperluan pribadi sesuai saldo Jpayroll (satuan hari kerja / hk).",
+      "active": true,
+      "requiresAttachment": false,
+      "note": "Diberikan 12 hari setiap Januari (proporsional bagi karyawan baru < 1 tahun, contoh masuk 1 Juli = 6 hari) dengan masa berlaku 18 bulan sejak diperoleh."
+    },
+    {
+      "code": "CUTI_PENTING",
+      "label": "Izin Dibayar Perusahaan",
+      "description": "Izin khusus untuk keperluan karyawan sesuai undang-undang (kode SL001–SL012, satuan hk. atau k.).",
+      "active": true,
+      "requiresAttachment": true,
+      "note": "Info ke atasan langsung, isi form cuti, input sistem & Jpayroll, lalu lampirkan dokumen pendukung (gambar atau PDF)."
+    },
+    {
+      "code": "CUTI_KHUSUS",
+      "label": "Izin Tidak Dibayar Perusahaan",
+      "description": "Izin keperluan pribadi di luar undang-undang saat saldo cuti tahunan sudah tidak tersedia (satuan hari kerja / hk.).",
+      "active": true,
+      "requiresAttachment": false,
+      "note": "Wajib memperoleh persetujuan atasan langsung sesuai ketentuan resmi perusahaan."
+    }
+  ]
+}
