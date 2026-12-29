@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "esg-seed-001",
+      "employee_id": "151260020",
+      "document_type": "Perjanjian Kerja Waktu Tertentu (PKWT)",
+      "created_at": "2026-12-01",
+      "expires_at": "2027-11-30",
+      "description": "Tanda tangan ini ditujukan dan hanya berlaku untuk Perjanjian Kerja Waktu Tertentu (PKWT) Nomor 101/PKWT-PMPI/XII/2026 atas nama Sumiati Sulaiman.",
+      "token": "PmPi9Xk2aQ7v"
+    },
+    {
+      "id": "esg-seed-002",
+      "employee_id": "151160007",
+      "document_type": "Perjanjian Kerja Waktu Tertentu (PKWT)",
+      "created_at": "2026-11-15",
+      "expires_at": "2027-11-14",
+      "description": "Tanda tangan ini ditujukan dan hanya berlaku untuk Perjanjian Kerja Waktu Tertentu (PKWT) Nomor 102/PKWT-PMPI/XI/2026 atas nama Katoni.",
+      "token": "Fr7kL2mN8pQr"
+    },
+    {
+      "id": "esg-seed-003",
+      "employee_id": "151160001",
+      "document_type": "Perjanjian Kerja Waktu Tertentu (PKWT)",
+      "created_at": "2025-01-01",
+      "expires_at": "2025-12-31",
+      "description": "Tanda tangan ini ditujukan dan hanya berlaku untuk Perjanjian Kerja Waktu Tertentu (PKWT) Nomor 014/PKWT-PMPI/I/2025 atas nama Carsim.",
+      "token": "Sm3tU5vW9xYz"
+    }
+  ]
+}

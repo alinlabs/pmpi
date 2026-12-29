@@ -1,0 +1,1727 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "code": "DIR-DIR",
+      "slug": "direktur",
+      "title": "Direktur",
+      "departmentCode": "DIR",
+      "department": "Direksi",
+      "reportsToRoleCode": null,
+      "hierarchyOrder": 1,
+      "purpose": "Memimpin arah strategis perusahaan, menetapkan kebijakan induk lintas departemen, serta mengawasi pertumbuhan bisnis dan tata kelola operasional PT Putra Mandiri Perkasa Indonesia.",
+      "responsibilities": [
+        "Menetapkan visi, target pendapatan, rencana kerja tahunan, dan anggaran strategis perusahaan.",
+        "Mengarahkan dan mengevaluasi kinerja kepala divisi dan supervisor utama lintas departemen.",
+        "Mengesahkan kebijakan strategis, struktur organisasi, perjanjian kerja sama utama, dan belanja modal.",
+        "Menjaga keberlanjutan arus kas, kepatuhan hukum, serta manajemen risiko perusahaan."
+      ],
+      "recurringActivities": [
+        "Tinjauan kinerja penjualan, operasional, logistik, dan keuangan bulanan bersama pimpinan divisi.",
+        "Penetapan keputusan persetujuan anggaran, pengadaan strategis, dan SDM kunci.",
+        "Evaluasi capaian target kuartalan dan penyesuaian strategi bisnis."
+      ],
+      "authority": [
+        "Menyetujui atau menolak usulan anggaran, kebijakan perusahaan, kontrak strategis, dan perubahan struktur organisasi.",
+        "Menetapkan pengangkatan, mutasi, serta evaluasi pimpinan departemen."
+      ],
+      "coordination": {
+        "internal": [
+          "Personal Assistant",
+          "HRGA SPV & Legal SPV",
+          "Finance Manager",
+          "Distribution Logistic Manager",
+          "IT SPV",
+          "Operation Manager",
+          "National Sales Manager"
+        ],
+        "external": [
+          "Mitra bisnis strategis, prinsipal, perbankan, dan instansi terkait"
+        ]
+      },
+      "requirements": [
+        "Pengalaman kepemimpinan eksekutif di bidang distribusi, operasional, atau perdagangan.",
+        "Kemampuan pengambilan keputusan strategis berbasis kinerja keuangan dan operasional."
+      ],
+      "deliverables": [
+        "Rencana kerja dan target tahunan perusahaan.",
+        "Kebijakan dan keputusan strategis manajemen.",
+        "Evaluasi kinerja organisasi berkala."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "PA-PA",
+      "slug": "personal-assistant",
+      "title": "Personal Assistant",
+      "departmentCode": "PA",
+      "department": "Personal Assistant",
+      "reportsToRoleCode": "DIR-DIR",
+      "hierarchyOrder": 2,
+      "purpose": "Mendukung efektivitas kerja Direktur melalui pengelolaan jadwal, korespondensi eksekutif, notulensi rapat, dan pemantauan tindak lanjut disposisi lintas departemen.",
+      "responsibilities": [
+        "Mengatur kalender rapat, agenda perjalanan dinas, dan pertemuan eksternal Direktur secara tertib.",
+        "Menyiapkan bahan rapat pimpinan, mencatat notulensi, dan mendistribusikan daftar tindak lanjut.",
+        "Mengelola surat-menyurat eksekutif serta memantau status penyelesaian instruksi Direksi ke seluruh departemen."
+      ],
+      "recurringActivities": [
+        "Konfirmasi jadwal harian dan pengingat agenda pimpinan.",
+        "Pencatatan notulensi rapat manajemen dan pemantauan tenggat tugas antarunit.",
+        "Pengarsipan dokumen rahasia dan korespondensi Direksi."
+      ],
+      "authority": [
+        "Menjadwalkan ulang agenda non-kritis sesuai prioritas arahan Direktur.",
+        "Meminta pembaruan status tindak lanjut disposisi dari kepala unit atau supervisor terkait."
+      ],
+      "coordination": {
+        "internal": [
+          "Direktur (Atasan Langsung)",
+          "Seluruh Manager dan Supervisor Departemen"
+        ],
+        "external": [
+          "Tamu eksekutif, mitra usaha, dan penyelenggara acara bisnis"
+        ]
+      },
+      "requirements": [
+        "Komunikasi lisan dan tulisan yang rapi, menjaga kerahasiaan, serta cekatan mengatur prioritas.",
+        "Menguasai administrasi perkantoran dan penyusunan ringkasan eksekutif."
+      ],
+      "deliverables": [
+        "Jadwal harian dan mingguan Direksi yang terkoordinasi.",
+        "Notulensi rapat pimpinan dan daftar pantau disposisi.",
+        "Arsip korespondensi eksekutif."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "HRGA-SPV",
+      "slug": "hrga-spv",
+      "title": "HRGA SPV",
+      "departmentCode": "HRGA",
+      "department": "HRGA",
+      "reportsToRoleCode": "DIR-DIR",
+      "hierarchyOrder": 3,
+      "purpose": "Mengkoordinasikan seluruh operasional SDM dan urusan umum perusahaan meliputi administrasi kepegawaian, rekrutmen, layanan umum, kebersihan, transportasi, serta pembinaan tim HRGA.",
+      "responsibilities": [
+        "Menyupervisi pelaksanaan tugas HR Personnel Staff, GA Staff, Recruitment, Driver, dan Janitor Helper.",
+        "Memastikan kepatuhan kontrak PKWT, absensi, cuti/izin, disiplin kerja, dan pemenuhan kebutuhan tenaga kerja.",
+        "Mengendalikan pemeliharaan fasilitas kantor, aset umum, armada operasional, serta anggaran rutin HRGA."
+      ],
+      "recurringActivities": [
+        "Tinjauan rekap kehadiran, pengajuan dokumen HRGA, dan status lowongan kerja mingguan.",
+        "Koordinasi persetujuan kontrak kerja, mutasi, serta surat peringatan dengan Direksi dan kepala unit.",
+        "Inspeksi kondisi fasilitas, kebersihan kantor, dan kelaikan kendaraan operasional."
+      ],
+      "authority": [
+        "Menyetujui jadwal kerja, cuti/izin tim HRGA, serta verifikasi awal dokumen kepegawaian.",
+        "Mengajukan rekomendasi pengadaan perlengkapan kantor, perbaikan fasilitas, dan kandidat terpilih ke Direksi."
+      ],
+      "coordination": {
+        "internal": [
+          "Direktur (Atasan Langsung)",
+          "HR Personnel Staff, GA Staff, Driver, Janitor Helper, Recruitment",
+          "Legal SPV",
+          "Seluruh Departemen"
+        ],
+        "external": [
+          "Penyedia jasa perawatan gedung, bengkel rekanan, BPJS, dan instansi ketenagakerjaan"
+        ]
+      },
+      "requirements": [
+        "Memahami ketenagakerjaan Indonesia, administrasi HR & GA, dan kepemimpinan tim operasional.",
+        "Tegas, teliti, komunikatif, dan mampu menangani kendala personel maupun fasilitas."
+      ],
+      "deliverables": [
+        "Rekap kepatuhan SDM, absensi, dan kontrak kerja bulanan.",
+        "Laporan pemenuhan rekrutmen dan pemeliharaan fasilitas umum.",
+        "Rencana anggaran dan evaluasi kinerja tim HRGA."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "HRGA-HRP",
+      "slug": "hr-personnel-staff",
+      "title": "HR Personnel Staff",
+      "departmentCode": "HRGA",
+      "department": "HRGA",
+      "reportsToRoleCode": "HRGA-SPV",
+      "hierarchyOrder": 4,
+      "purpose": "Melaksanakan administrasi data induk karyawan, pencatatan absensi, cuti/izin, kontrak PKWT, BPJS, serta penerbitan dokumen kepegawaian secara akurat dan tepat waktu.",
+      "responsibilities": [
+        "Memelihara database karyawan, berkas PKWT, pakta integritas, mutasi, dan surat referensi kerja.",
+        "Memverifikasi pengajuan cuti, izin, lupa absen, dispensasi, dan surat peringatan harian.",
+        "Menyiapkan rekap kehadiran bulanan dan pendaftaran/pemutakhiran kepesertaan BPJS karyawan."
+      ],
+      "recurringActivities": [
+        "Verifikasi log absensi harian dan tindak lanjut formulir izin/cuti masuk.",
+        "Pembaruan masa berlaku kontrak PKWT dan pengingat perpanjangan ke HRGA SPV.",
+        "Pengarsipan berkas personel fisik maupun digital."
+      ],
+      "authority": [
+        "Memeriksa kelengkapan dokumen kepegawaian dan mengembalikan pengajuan yang belum lengkap."
+      ],
+      "coordination": {
+        "internal": [
+          "HRGA SPV (Atasan Langsung)",
+          "Recruitment",
+          "Finance, Accounting & Tax",
+          "Seluruh Karyawan"
+        ],
+        "external": [
+          "Layanan administrasi BPJS Kesehatan dan BPJS Ketenagakerjaan"
+        ]
+      },
+      "requirements": [
+        "Teliti dalam pengolahan data absensi, spreadsheet, dan pengarsipan dokumen rahasia.",
+        "Memahami alur administrasi PKWT, cuti, izin, dan BPJS."
+      ],
+      "deliverables": [
+        "Database karyawan yang mutakhir.",
+        "Rekap absensi bulanan siap hitung payroll.",
+        "Arsip dokumen HRGA & Umum yang lengkap."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "HRGA-GA",
+      "slug": "ga-staff",
+      "title": "GA Staff",
+      "departmentCode": "HRGA",
+      "department": "HRGA",
+      "reportsToRoleCode": "HRGA-SPV",
+      "hierarchyOrder": 5,
+      "purpose": "Mengelola kebutuhan fasilitas kantor, pengadaan perlengkapan umum, pencatatan inventaris aset, koordinasi perbaikan gedung, dan dukungan sarana kerja seluruh departemen.",
+      "responsibilities": [
+        "Menangani pengadaan alat tulis, perlengkapan operasional kantor, serta pemantauan stok kebutuhan umum.",
+        "Mengkoordinasikan pemeliharaan rutin listrik, AC, peralatan kerja, serta jadwal kendaraan dan kebersihan.",
+        "Mencatat label inventaris aset perusahaan beserta penanggung jawab dan kondisinya."
+      ],
+      "recurringActivities": [
+        "Pemeriksaan stok perlengkapan kantor dan kebersihan fasilitas mingguan.",
+        "Tindak lanjut permintaan perbaikan atau pengadaan barang umum dari unit kerja.",
+        "Pemutakhiran daftar aset dan inventaris kantor."
+      ],
+      "authority": [
+        "Melakukan pemeriksaan awal permintaan perlengkapan dan verifikasi serah terima barang/jasa umum."
+      ],
+      "coordination": {
+        "internal": [
+          "HRGA SPV (Atasan Langsung)",
+          "Driver",
+          "Janitor Helper",
+          "IT Staff",
+          "Finance, Accounting & Tax"
+        ],
+        "external": [
+          "Vendor pemeliharaan gedung, pemasok ATK, dan penyedia layanan umum"
+        ]
+      },
+      "requirements": [
+        "Rapi dalam pencatatan inventaris, cekatan menangani perawatan fasilitas, dan jujur dalam pengadaan."
+      ],
+      "deliverables": [
+        "Register inventaris aset dan mutasi perlengkapan kantor.",
+        "Laporan pemeliharaan fasilitas dan pengadaan umum bulanan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "HRGA-DRV",
+      "slug": "driver",
+      "title": "Driver",
+      "departmentCode": "HRGA",
+      "department": "HRGA",
+      "reportsToRoleCode": "HRGA-SPV",
+      "hierarchyOrder": 6,
+      "purpose": "Menyediakan layanan transportasi yang aman, tepat waktu, dan nyaman bagi Direksi maupun tamu serta operasional kantor, sekaligus merawat kebersihan dan kelaikan kendaraan dinas.",
+      "responsibilities": [
+        "Mengantar dan menjemput Direksi, manajemen, serta kebutuhan antar-dokumen resmi sesuai jadwal.",
+        "Memeriksa kondisi oli, ban, rem, BBM, surat kendaraan (STNK/KIR), serta menjaga kebersihan mobil setiap hari.",
+        "Mencatat log perjalanan, pemakaian BBM, tol, dan melaporkan kebutuhan servis berkala ke GA/HRGA SPV."
+      ],
+      "recurringActivities": [
+        "Pengecekan kelaikan kendaraan sebelum berangkat setiap pagi.",
+        "Pencatatan kilometer perjalanan dan bukti pengeluaran operasional kendaraan."
+      ],
+      "authority": [
+        "Menolak pengoperasian kendaraan apabila ditemukan kerusakan rem atau komponen yang membahayakan keselamatan."
+      ],
+      "coordination": {
+        "internal": [
+          "HRGA SPV (Atasan Langsung)",
+          "GA Staff",
+          "Personal Assistant",
+          "Direktur"
+        ],
+        "external": [
+          "Bengkel resmi, SPBU, dan petugas lapangan terkait perjalanan dinas"
+        ]
+      },
+      "requirements": [
+        "Memiliki SIM A aktif, memahami rute wilayah Jabodetabek/operasional, santun, dan disiplin berlalu lintas."
+      ],
+      "deliverables": [
+        "Layanan antar-jemput tepat waktu dan aman.",
+        "Buku log perjalanan dan nota biaya kendaraan lengkap."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "HRGA-JNT",
+      "slug": "janitor-helper",
+      "title": "Janitor Helper",
+      "departmentCode": "HRGA",
+      "department": "HRGA",
+      "reportsToRoleCode": "HRGA-SPV",
+      "hierarchyOrder": 7,
+      "purpose": "Menjaga kebersihan, kerapian, sanitasi seluruh area kantor serta mendukung penyiapan ruang rapat, kebutuhan pantry, dan bantuan logistik ringan kantor.",
+      "responsibilities": [
+        "Membersihkan ruang kerja, ruang rapat, lobi, toilet, dan pantry secara rutin sesuai jadwal harian.",
+        "Menyiapkan konsumsi rapat tamu/manajemen serta membantu pemindahan barang atau perlengkapan kantor ringan.",
+        "Memantau ketersediaan perlengkapan kebersihan dan melaporkan kerusakan fasilitas ke GA Staff."
+      ],
+      "recurringActivities": [
+        "Pembersihan pagi sebelum jam operasional kantor dan pengecekan sanitasi siang/sore.",
+        "Pengelolaan pembuangan sampah terpilah dan perapian ruang setelah rapat."
+      ],
+      "authority": [
+        "Mengajukan permintaan pengisian ulang bahan pembersih dan perlengkapan pantry kepada GA Staff."
+      ],
+      "coordination": {
+        "internal": [
+          "HRGA SPV (Atasan Langsung)",
+          "GA Staff",
+          "Seluruh Karyawan Kantor"
+        ],
+        "external": [
+          "Petugas kebersihan gedung atau pengelolaan sampah lingkungan"
+        ]
+      },
+      "requirements": [
+        "Rajin, cekatan, teliti terhadap kebersihan, jujur, dan sopan."
+      ],
+      "deliverables": [
+        "Lingkungan kantor, toilet, dan ruang rapat bersih serta siap pakai setiap hari.",
+        "Daftar cek kebersihan harian dan laporan kebutuhan bahan pembersih."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "HRGA-REC",
+      "slug": "recruitment",
+      "title": "Recruitment",
+      "departmentCode": "HRGA",
+      "department": "HRGA",
+      "reportsToRoleCode": "HRGA-SPV",
+      "hierarchyOrder": 8,
+      "purpose": "Melaksanakan proses pencarian kandidat, penyaringan administrasi, penjadwalan wawancara, serta seleksi awal guna memenuhi kebutuhan tenaga kerja seluruh departemen secara tepat kualifikasi dan waktu.",
+      "responsibilities": [
+        "Memproses formulir Permohonan Tenaga Kerja yang telah disetujui dan menyusun iklan lowongan kerja.",
+        "Melakukan sourcing kandidat, seleksi CV, tes awal, serta koordinasi jadwal wawancara bersama user dan HRGA SPV.",
+        "Menyusun rekap kandidat lolos, pemeriksaan referensi, serta berkoordinasi dengan HR Personnel untuk penawaran kerja."
+      ],
+      "recurringActivities": [
+        "Penyaringan kandidat aktif dan pembaruan pipeline pelamar per lowongan.",
+        "Pelaporan progres pemenuhan lowongan mingguan kepada HRGA SPV dan kepala unit pemohon."
+      ],
+      "authority": [
+        "Menyaring kandidat yang memenuhi syarat kualifikasi minimum sebelum diteruskan ke user wawancara."
+      ],
+      "coordination": {
+        "internal": [
+          "HRGA SPV (Atasan Langsung)",
+          "HR Personnel Staff",
+          "Manager / SPV Pemohon Tenaga Kerja"
+        ],
+        "external": [
+          "Kandidat pelamar, portal lowongan kerja, dan lembaga pendidikan"
+        ]
+      },
+      "requirements": [
+        "Menguasai teknik wawancara kompetensi dasar, pengelolaan kanal rekrutmen, dan komunikasi persuasif."
+      ],
+      "deliverables": [
+        "Daftar pendek (shortlist) kandidat teruji untuk setiap posisi.",
+        "Laporan progres rekrutmen mingguan dan basis data pelamar."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "HRGA-LGL",
+      "slug": "legal-spv",
+      "title": "Legal SPV",
+      "departmentCode": "HRGA",
+      "department": "HRGA",
+      "reportsToRoleCode": "DIR-DIR",
+      "hierarchyOrder": 9,
+      "purpose": "Menangani peninjauan aspek hukum perusahaan, perizinan usaha, penyusunan dan audit perjanjian kerja sama, dokumen ketenagakerjaan legal, serta mitigasi risiko hukum.",
+      "responsibilities": [
+        "Menyusun, meninjau, dan memverifikasi kontrak komersial, perjanjian sewa, NDA, PKWT, dan Perjanjian Bersama (PB).",
+        "Memantau masa berlaku seluruh izin usaha, akta, merek, dan dokumen legalitas perusahaan.",
+        "Memberikan opini hukum atas sengketa pelanggan, vendor, maupun hubungan industrial serta mendampingi penyelesaiannya."
+      ],
+      "recurringActivities": [
+        "Tinjauan draf perjanjian masuk dari unit Sales, FAT, HRGA, dan Operation.",
+        "Pemutakhiran daftar izin usaha dan jadwal perpanjangan legalitas."
+      ],
+      "authority": [
+        "Memberikan persetujuan kelayakan hukum (legal clearance) sebelum perjanjian ditandatangani Direksi.",
+        "Mewakili koordinasi resmi dengan notaris, konsultan hukum, atau instansi pemerintah atas mandat Direksi."
+      ],
+      "coordination": {
+        "internal": [
+          "Direktur (Atasan Langsung)",
+          "HRGA SPV",
+          "Finance Manager",
+          "Operation Manager",
+          "National Sales Manager"
+        ],
+        "external": [
+          "Notaris, instansi perizinan, konsultan hukum, dan mitra legal"
+        ]
+      },
+      "requirements": [
+        "Sarjana Hukum dengan pengalaman menyusun perjanjian komersial, ketenagakerjaan, dan perizinan perusahaan."
+      ],
+      "deliverables": [
+        "Draf dan hasil tinjauan kontrak komersial & ketenagakerjaan.",
+        "Register perizinan dan status kepatuhan hukum perusahaan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-MGR",
+      "slug": "finance-manager",
+      "title": "Finance, Accounting & Tax Manager",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "DIR-DIR",
+      "hierarchyOrder": 10,
+      "purpose": "Memimpin departemen Finance, Accounting & Tax, mengendalikan likuiditas kas, persetujuan keuangan, tutup buku akuntansi, kepatuhan pajak, serta mengarahkan Admin FAT dan seluruh Supervisor FAT.",
+      "responsibilities": [
+        "Menyupervisi Finance SPV, Accounting SPV, Tax SPV, dan membimbing langsung Admin FAT.",
+        "Menyusun perencanaan arus kas, memverifikasi rencana pembayaran, dan memantau posisi piutang serta utang.",
+        "Memastikan laporan keuangan bulanan dan pelaporan pajak terbit akurat tepat waktu untuk Direksi."
+      ],
+      "recurringActivities": [
+        "Tinjauan posisi kas, proyeksi arus kas mingguan, dan daftar tagihan jatuh tempo.",
+        "Penelaahan laporan keuangan bulanan dan rekonsiliasi pajak bersama tim SPV."
+      ],
+      "authority": [
+        "Menyetujui jadwal pengeluaran kas operasional dan verifikasi akhir berkas tagihan dalam batas wewenang Direksi.",
+        "Menetapkan kebijakan pengendalian internal keuangan serta persetujuan cuti dan evaluasi SPV & Admin FAT."
+      ],
+      "coordination": {
+        "internal": [
+          "Direktur (Atasan Langsung)",
+          "Admin FAT, Finance SPV, Accounting SPV, Tax SPV",
+          "Operation Manager, Distribution Logistic Manager, National Sales Manager, HRGA SPV"
+        ],
+        "external": [
+          "Bank, auditor eksternal, konsultan pajak, dan kantor pelayanan pajak"
+        ]
+      },
+      "requirements": [
+        "Sarjana Akuntansi/Keuangan dengan pengalaman memimpin fungsi Finance, Accounting, dan Tax."
+      ],
+      "deliverables": [
+        "Laporan keuangan bulanan & tahunan terverifikasi.",
+        "Proyeksi arus kas dan evaluasi anggaran departemen.",
+        "Kepatuhan pelaporan dan pembayaran pajak."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-ADM",
+      "slug": "admin-fat",
+      "title": "Admin FAT",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "FAT-MGR",
+      "hierarchyOrder": 11,
+      "purpose": "Membantu Finance Manager dalam administrasi surat-menyurat keuangan, pengarsipan dokumen bank dan audit, rekapitulasi berkas lintas unit, serta koordinasi operasional harian departemen FAT.",
+      "responsibilities": [
+        "Mencatat dan mendistribusikan dokumen tagihan, bukti transfer, serta surat konfirmasi keuangan masuk dan keluar.",
+        "Menyusun arsip terstruktur berkas kontrak pembayaran, rekening koran, dan dokumen pendukung audit untuk Finance Manager.",
+        "Mendukung rekapitulasi administrasi penggajian, klaim biaya operasional, dan penjadwalan rapat internal FAT."
+      ],
+      "recurringActivities": [
+        "Registrasi dokumen masuk ke Finance Manager dan pengecekan kelengkapan tanda tangan berkas.",
+        "Pengarsipan bukti transaksi bank dan persiapan bundel laporan bulanan FAT."
+      ],
+      "authority": [
+        "Memeriksa kelengkapan lampiran dokumen sebelum diteruskan ke Finance Manager untuk persetujuan."
+      ],
+      "coordination": {
+        "internal": [
+          "Finance Manager (Atasan Langsung)",
+          "Finance SPV",
+          "Accounting SPV",
+          "Tax SPV",
+          "HRGA & Operation"
+        ],
+        "external": [
+          "Kurir bank dan korespondensi administrasi pemasok/pelanggan"
+        ]
+      },
+      "requirements": [
+        "Teliti dalam pengarsipan dokumen keuangan, terampil spreadsheet, dan menjaga kerahasiaan data."
+      ],
+      "deliverables": [
+        "Register dokumen masuk/keluar departemen FAT.",
+        "Bundel arsip keuangan siap audit dan rekap administrasi bulanan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-FIN-SPV",
+      "slug": "finance-spv",
+      "title": "Finance SPV",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "FAT-MGR",
+      "hierarchyOrder": 12,
+      "purpose": "Mengawasi operasional perbendaharaan (treasury), arus kas harian, penagihan piutang (AR), dan pembayaran utang (AP) agar likuiditas perusahaan terjaga serta tagihan terselesaikan tepat waktu.",
+      "responsibilities": [
+        "Menyupervisi Account Receivable Staff dan Account Payable Staff dalam verifikasi tagihan dan rekonsiliasi bank.",
+        "Memeriksa daftar rencana pembayaran mingguan serta memantau eskalasi piutang jatuh tempo bersama tim Sales.",
+        "Memastikan saldo kas dan rekening bank cocok setiap hari tanpa selisih tertunda."
+      ],
+      "recurringActivities": [
+        "Pemeriksaan rekonsiliasi mutasi bank harian dan pengajuan persetujuan pembayaran ke Finance Manager.",
+        "Tinjauan daftar umur piutang (aging AR) dan jadwal jatuh tempo utang (AP) mingguan."
+      ],
+      "authority": [
+        "Memverifikasi dan menyetujui kelayakan berkas pembayaran AP dan penyesuaian catatan penerimaan AR."
+      ],
+      "coordination": {
+        "internal": [
+          "Finance Manager (Atasan Langsung)",
+          "Account Receivable Staff",
+          "Account Payable Staff",
+          "Sales",
+          "Operation"
+        ],
+        "external": [
+          "Perbankan, pemasok utama, dan pelanggan terkait konfirmasi pembayaran"
+        ]
+      },
+      "requirements": [
+        "Berpengalaman mengawasi fungsi treasury, AR/AP, rekonsiliasi bank, dan koordinasi penagihan."
+      ],
+      "deliverables": [
+        "Laporan posisi kas/bank harian dan rencana pembayaran mingguan.",
+        "Rekap umur piutang dan status penyelesaian tagihan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-AR",
+      "slug": "account-receivable-staff",
+      "title": "Account Receivable Staff",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "FAT-FIN-SPV",
+      "hierarchyOrder": 13,
+      "purpose": "Mengelola penerbitan tagihan pelanggan, pencatatan pelunasan piutang, pemantauan umur piutang, dan penagihan aktif bersama tim penjualan.",
+      "responsibilities": [
+        "Memeriksa kesesuaian faktur penjualan terhadap surat jalan bertanda tangan dan syarat termin pelanggan.",
+        "Mencatat pelunasan transfer/giro pelanggan ke mutasi bank serta memperbarui kartu piutang setiap hari.",
+        "Mengirimkan pengingat tagihan sebelum jatuh tempo dan melaporkan tunggakan ke Finance SPV serta tim Sales."
+      ],
+      "recurringActivities": [
+        "Pencocokan bukti transfer masuk pelanggan dengan faktur terbuka harian.",
+        "Pembaruan daftar umur piutang (aging AR) dan pengiriman rekening koran pelanggan."
+      ],
+      "authority": [
+        "Menunda pengajuan batas kredit pelanggan baru/tambahan apabila masih terdapat tunggakan jatuh tempo melewati batas."
+      ],
+      "coordination": {
+        "internal": [
+          "Finance SPV (Atasan Langsung)",
+          "Account Payable Staff",
+          "Accounting Staff",
+          "Sales & Operation"
+        ],
+        "external": [
+          "Bagian keuangan pelanggan untuk konfirmasi faktur, tukar faktur, dan pelunasan"
+        ]
+      },
+      "requirements": [
+        "Teliti dengan angka faktur, memahami administrasi piutang dan rekonsiliasi setoran pelanggan."
+      ],
+      "deliverables": [
+        "Daftar umur piutang harian/mingguan yang mutakhir.",
+        "Catatan pelunasan dan berita acara konfirmasi saldo piutang pelanggan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-AP",
+      "slug": "account-payable-staff",
+      "title": "Account Payable Staff",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "FAT-FIN-SPV",
+      "hierarchyOrder": 14,
+      "purpose": "Memverifikasi tagihan pemasok dan biaya operasional, menyiapkan jadwal pembayaran utang usaha, serta mengarsipkan bukti pelunasan secara lengkap.",
+      "responsibilities": [
+        "Melakukan pencocokan tiga pihak (faktur pemasok, PO, dan bukti penerimaan barang/jasa) sebelum memproses pembayaran.",
+        "Menyusun daftar utang usaha jatuh tempo dan menyiapkan draf pembayaran untuk diperiksa Finance SPV.",
+        "Mencatat pembayaran utang ke sistem keuangan serta mengirimkan bukti transfer ke pemasok terkait."
+      ],
+      "recurringActivities": [
+        "Pemeriksaan berkas tagihan masuk dari pemasok, logistik, dan unit operasional.",
+        "Pembaruan jadwal pembayaran mingguan dan pengarsipan bukti transfer bank."
+      ],
+      "authority": [
+        "Mengembalikan tagihan pemasok atau klaim internal yang tidak dilengkapi bukti penerimaan atau faktur pajak."
+      ],
+      "coordination": {
+        "internal": [
+          "Finance SPV (Atasan Langsung)",
+          "Account Receivable Staff",
+          "Tax Staff",
+          "Distribution Logistic & Operation"
+        ],
+        "external": [
+          "Pemasok barang, vendor jasa, ekspedisi, dan pihak bank"
+        ]
+      },
+      "requirements": [
+        "Cermat dalam verifikasi dokumen 3-way matching, pajak potongan dasar, dan jadwal jatuh tempo."
+      ],
+      "deliverables": [
+        "Daftar verifikasi tagihan pemasok dan jadwal pembayaran AP.",
+        "Arsip bukti pembayaran utang usaha terverifikasi."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-ACC-SPV",
+      "slug": "accounting-spv",
+      "title": "Accounting SPV",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "FAT-MGR",
+      "hierarchyOrder": 15,
+      "purpose": "Mengawasi proses pencatatan jurnal akuntansi, rekonsiliasi akun neraca, penilaian persediaan, serta penyusunan laporan keuangan bulanan dan tahunan secara akurat.",
+      "responsibilities": [
+        "Menyupervisi Accounting Staff dalam penjurnalan transaksi kas, bank, piutang, utang, aset tetap, dan persediaan.",
+        "Melakukan review buku besar, jurnal penyesuaian, penyusutan aset, serta rekonsiliasi stok gudang bersama Distribution Logistic.",
+        "Menyusun draf laporan laba rugi, neraca, dan arus kas untuk ditinjau Finance Manager."
+      ],
+      "recurringActivities": [
+        "Pemeriksaan jurnal harian dan validitas pos akun biaya maupun pendapatan.",
+        "Pelaksanaan proses tutup buku bulanan dan penyiapan jadwal audit tahunan."
+      ],
+      "authority": [
+        "Menyetujui jurnal penyesuaian rutin dan menetapkan pembakuan kode akun transaksi sesuai standar akuntansi."
+      ],
+      "coordination": {
+        "internal": [
+          "Finance Manager (Atasan Langsung)",
+          "Accounting Staff",
+          "Finance SPV",
+          "Tax SPV",
+          "Distribution Logistic SPV"
+        ],
+        "external": [
+          "Auditor eksternal dan tim verifikasi pembukuan"
+        ]
+      },
+      "requirements": [
+        "Memahami PSAK, siklus akuntansi penuh, pengendalian akun persediaan/HPP, dan penyusunan laporan keuangan."
+      ],
+      "deliverables": [
+        "Laporan neraca, laba rugi, dan rincian akun neraca bulanan.",
+        "Berita acara rekonsiliasi persediaan dan aset tetap."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-ACC",
+      "slug": "accounting-staff",
+      "title": "Accounting Staff",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "FAT-ACC-SPV",
+      "hierarchyOrder": 16,
+      "purpose": "Melaksanakan penjurnalan transaksi keuangan harian, pencatatan mutasi persediaan dan aset tetap, serta penyusunan kertas kerja pendukung laporan keuangan bulanan.",
+      "responsibilities": [
+        "Membukukan jurnal kas/bank, pembelian, penjualan, biaya operasional, dan penyusutan aset tetap setiap hari.",
+        "Membantu rekonsiliasi kartu utang, kartu piutang, stok barang, dan uang muka operasional.",
+        "Menyiapkan lampiran rincian pos akun untuk keperluan tutup buku Accounting SPV."
+      ],
+      "recurringActivities": [
+        "Input dan verifikasi bukti jurnal transaksi harian.",
+        "Pencocokan mutasi persediaan dari logistik terhadap pencatatan biaya pokok penjualan."
+      ],
+      "authority": [
+        "Meminta klarifikasi bukti transaksi yang pos biayanya belum jelas sebelum dijurnal."
+      ],
+      "coordination": {
+        "internal": [
+          "Accounting SPV (Atasan Langsung)",
+          "Account Receivable Staff",
+          "Account Payable Staff",
+          "Tax Staff",
+          "Distribution Logistic Staff"
+        ],
+        "external": [
+          "Auditor (saat permintaan dokumen pendukung di bawah arahan SPV)"
+        ]
+      },
+      "requirements": [
+        "Menguasai dasar pembukuan debit-kredit, rekonsiliasi akun, dan pengoperasian software akuntansi/spreadsheet."
+      ],
+      "deliverables": [
+        "Buku jurnal harian yang lengkap dan terverifikasi.",
+        "Kertas kerja rincian aset tetap, biaya dibayar di muka, dan rekonsiliasi akun."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-TAX-SPV",
+      "slug": "tax-spv",
+      "title": "Tax SPV",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "FAT-MGR",
+      "hierarchyOrder": 17,
+      "purpose": "Memastikan kepatuhan perpajakan perusahaan melalui perencanaan pajak yang sesuai regulasi, verifikasi perhitungan PPN/PPh, rekonsiliasi pajak, serta pengawasan pelaporan SPT tepat waktu.",
+      "responsibilities": [
+        "Menyupervisi Tax Staff dalam penerbitan faktur pajak keluaran, pengkreditan pajak masukan, dan pembuatan bukti potong PPh.",
+        "Melakukan rekonsiliasi bulanan antara omzet penjualan/biaya di pembukuan akuntansi dengan laporan SPT PPN dan PPh.",
+        "Menangani klarifikasi atau korespondensi resmi perpajakan (SP2DK/pemeriksaan) bersama Finance Manager."
+      ],
+      "recurringActivities": [
+        "Review perhitungan PPN dan PPh Masa sebelum penyetoran dan pelaporan e-Filing/Coretax.",
+        "Pemutakhiran pemahaman perubahan peraturan perpajakan terkini."
+      ],
+      "authority": [
+        "Menyetujui finalisasi perhitungan dan penyampaian SPT Masa setelah peninjauan bersama Finance Manager."
+      ],
+      "coordination": {
+        "internal": [
+          "Finance Manager (Atasan Langsung)",
+          "Tax Staff",
+          "Accounting SPV",
+          "Finance SPV",
+          "Legal SPV"
+        ],
+        "external": [
+          "Kantor Pelayanan Pajak (KPP) dan konsultan pajak resmi"
+        ]
+      },
+      "requirements": [
+        "Memiliki sertifikat Brevet A/B dan pengalaman menyupervisi kepatuhan PPN, PPh 21/23/4(2)/25/29."
+      ],
+      "deliverables": [
+        "Laporan rekonsiliasi fiskal dan SPT Masa PPN & PPh tervalidasi.",
+        "Evaluasi kepatuhan pajak dan tindak lanjut surat imbauan pajak."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "FAT-TAX",
+      "slug": "tax-staff",
+      "title": "Tax Staff",
+      "departmentCode": "FAT",
+      "department": "Finance, Accounting & Tax",
+      "reportsToRoleCode": "FAT-MGR",
+      "hierarchyOrder": 18,
+      "purpose": "Melaksanakan administrasi faktur pajak keluaran/masukan, perhitungan potongan PPh, penyiapan ID Billing, dan pengarsipan dokumen perpajakan harian dan bulanan.",
+      "responsibilities": [
+        "Menerbitkan faktur pajak keluaran atas transaksi penjualan secara akurat sesuai data NPWP dan DPP.",
+        "Memeriksa kelengkapan faktur pajak masukan dari pemasok serta membuat bukti potong PPh 21, 23, dan 4(2).",
+        "Menyiapkan kode billing pembayaran pajak dan mengarsipkan bukti setor (NTPN) serta bukti lapor (BPE)."
+      ],
+      "recurringActivities": [
+        "Unggah dan validasi faktur pajak keluaran harian serta verifikasi faktur masukan.",
+        "Kompilasi daftar pemotongan PPh bulanan untuk ditinjau Tax SPV."
+      ],
+      "authority": [
+        "Menahan penerbitan faktur pajak atau berkas tagihan apabila data identitas NPWP lawan transaksi belum valid."
+      ],
+      "coordination": {
+        "internal": [
+          "Finance, Accounting & Tax Manager (Atasan Langsung sementara)",
+          "Account Receivable Staff",
+          "Account Payable Staff",
+          "Accounting Staff"
+        ],
+        "external": [
+          "Lawan transaksi (pelanggan & pemasok) terkait pertukaran faktur pajak dan bukti potong"
+        ]
+      },
+      "requirements": [
+        "Memahami aplikasi perpajakan (e-Faktur/Coretax, e-Bupot), teliti data NPWP/nominal, dan disiplin tenggat."
+      ],
+      "deliverables": [
+        "Faktur pajak keluaran dan bukti potong PPh terbit tepat waktu.",
+        "Arsip digital dan fisik faktur pajak, NTPN, serta BPE bulanan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "LOG-MGR",
+      "slug": "distribution-logistic-manager",
+      "title": "Distribution Logistic Manager",
+      "departmentCode": "LOG",
+      "department": "Distribution Logistic",
+      "reportsToRoleCode": "DIR-DIR",
+      "hierarchyOrder": 19,
+      "purpose": "Memimpin strategi dan operasional gudang serta distribusi barang perusahaan, memastikan akurasi persediaan, efisiensi rute armada, biaya logistik terkendali, dan ketepatan pengiriman.",
+      "responsibilities": [
+        "Menyupervisi Distribution Logistic SPV serta mengevaluasi kapasitas gudang dan armada pengiriman.",
+        "Menetapkan kebijakan tata letak gudang, prosedur FEFO/FIFO, stok opname berkala, dan SLA pengiriman.",
+        "Mengendalikan biaya operasional logistik (BBM, perawatan truk, ekspedisi mitra) serta koordinasi lintas divisi."
+      ],
+      "recurringActivities": [
+        "Tinjauan laporan ketepatan pengiriman (OTIF), produktivitas armada, dan selisih stok mingguan.",
+        "Evaluasi biaya logistik dan kesiapan distribusi untuk proyeksi permintaan Sales & Operation."
+      ],
+      "authority": [
+        "Menyetujui jadwal pengiriman prioritas, penyesuaian kapasitas armada, serta berita acara selisih stok sebelum ke FAT."
+      ],
+      "coordination": {
+        "internal": [
+          "Direktur (Atasan Langsung)",
+          "Distribution Logistic SPV",
+          "Operation Manager",
+          "National Sales Manager",
+          "Finance Manager"
+        ],
+        "external": [
+          "Ekspedisi rekanan, karoseri/bengkel armada truk, dan prinsipal"
+        ]
+      },
+      "requirements": [
+        "Pengalaman manajerial gudang distribusi FMCG/ritel, manajemen armada, dan pengendalian biaya logistik."
+      ],
+      "deliverables": [
+        "Laporan kinerja distribusi (OTIF), akurasi stok, dan efisiensi biaya logistik bulanan.",
+        "Rencana kapasitas gudang dan armada."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "LOG-SPV",
+      "slug": "distribution-logistic-spv",
+      "title": "Distribution Logistic SPV",
+      "departmentCode": "LOG",
+      "department": "Distribution Logistic",
+      "reportsToRoleCode": "LOG-MGR",
+      "hierarchyOrder": 20,
+      "purpose": "Mengkoordinasikan pelaksanaan operasional harian gudang dan armada meliputi penerimaan barang, penyiapan pesanan, pemeriksaan Checker, muat barang Helper, dan rute pengiriman Truck Driver.",
+      "responsibilities": [
+        "Menyupervisi Distribution Logistic Staff, Truck Driver, Helper, dan Checker dalam shift harian.",
+        "Mengatur pembagian rute pengiriman harian, jadwal bongkar muat, dan verifikasi surat jalan.",
+        "Memimpin pelaksanaan cycle count dan stok opname serta memastikan area gudang aman dan rapi."
+      ],
+      "recurringActivities": [
+        "Briefing pagi rute kirim dan daftar prioritas pesanan bersama Checker, Helper, dan Driver.",
+        "Rekonsiliasi surat jalan kembali dan catatan selisih atau retur bersama Operation."
+      ],
+      "authority": [
+        "Menentukan penugasan rute armada harian dan menolak keluar masuk barang tanpa dokumen surat jalan sah."
+      ],
+      "coordination": {
+        "internal": [
+          "Distribution Logistic Manager (Atasan Langsung)",
+          "Distribution Logistic Staff, Truck Driver, Helper, Checker",
+          "Operation SPV",
+          "Accounting SPV"
+        ],
+        "external": [
+          "Sopir ekspedisi mitra, gudang penerima pelanggan, dan pihak bengkel armada"
+        ]
+      },
+      "requirements": [
+        "Memahami tata kelola gudang FIFO/FEFO, penjadwalan armada, serta kepemimpinan tim lapangan."
+      ],
+      "deliverables": [
+        "Jadwal pengiriman harian dan daftar penugasan tim gudang/armada.",
+        "Rekap pengiriman harian, hasil cycle count, dan berita acara opname."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "LOG-STF",
+      "slug": "distribution-logistic-staff",
+      "title": "Distribution Logistic Staff",
+      "departmentCode": "LOG",
+      "department": "Distribution Logistic",
+      "reportsToRoleCode": "LOG-SPV",
+      "hierarchyOrder": 21,
+      "purpose": "Melaksanakan administrasi persediaan gudang, penerbitan surat jalan dan dokumen mutasi stok, pencatatan barang masuk/keluar, serta pelaporan administrasi distribusi harian.",
+      "responsibilities": [
+        "Memproses pencatatan penerimaan barang dari pemasok dan pengeluaran barang sesuai order dari Operation.",
+        "Menerbitkan surat jalan, picking list, dan memperbarui mutasi kartu/sistem stok secara real-time.",
+        "Merekap surat jalan yang kembali bertanda tangan pelanggan serta menyiapkan laporan stok harian."
+      ],
+      "recurringActivities": [
+        "Input transaksi masuk/keluar gudang dan rekonsiliasi data picking vs stok.",
+        "Pengarsipan surat jalan kembali, berita acara selisih, dan dokumen klaim logistik."
+      ],
+      "authority": [
+        "Menahan penerbitan surat jalan apabila order belum divalidasi Operation atau stok fisik belum terkonfirmasi Checker."
+      ],
+      "coordination": {
+        "internal": [
+          "Distribution Logistic SPV (Atasan Langsung)",
+          "Checker",
+          "Truck Driver",
+          "Admin Operation",
+          "Accounting Staff"
+        ],
+        "external": [
+          "Administrasi ekspedisi rekanan dan bagian penerimaan pelanggan saat konfirmasi surat jalan"
+        ]
+      },
+      "requirements": [
+        "Menguasai administrasi gudang, spreadsheet/sistem persediaan, dan teliti terhadap nomor batch/kuantitas."
+      ],
+      "deliverables": [
+        "Surat jalan, picking list, dan mutasi stok harian yang akurat.",
+        "Arsip surat jalan bertanda tangan pelanggan untuk penagihan AR."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "LOG-TRK",
+      "slug": "truck-driver",
+      "title": "Truck Driver",
+      "departmentCode": "LOG",
+      "department": "Distribution Logistic",
+      "reportsToRoleCode": "LOG-SPV",
+      "hierarchyOrder": 22,
+      "purpose": "Mengemudikan armada truk distribusi untuk mengantarkan barang ke pelanggan atau gerai secara aman, utuh, tepat waktu, serta membawa kembali surat jalan bertanda tangan sah.",
+      "responsibilities": [
+        "Memeriksa kelaikan truk (rem, ban, oli, lampu, surat kendaraan, muatan terikat aman) sebelum berangkat.",
+        "Mengirim barang sesuai daftar rute dan urutan bongkar bersama Helper hingga diterima sah oleh pelanggan.",
+        "Menjaga keutuhan dokumen surat jalan bertanda tangan/stempel pelanggan serta melaporkan kendala rute ke SPV."
+      ],
+      "recurringActivities": [
+        "Inspeksi kendaraan harian dan konfirmasi serah terima muatan dengan Checker sebelum berangkat.",
+        "Penyerahan surat jalan kembali, barang retur (bila ada), dan bukti pengeluaran jalan ke staf logistik."
+      ],
+      "authority": [
+        "Menolak mengemudikan truk yang mengalami gangguan teknis berisiko kecelakaan atau kelebihan muatan tidak aman."
+      ],
+      "coordination": {
+        "internal": [
+          "Distribution Logistic SPV (Atasan Langsung)",
+          "Helper",
+          "Checker",
+          "Distribution Logistic Staff",
+          "GA Staff"
+        ],
+        "external": [
+          "Petugas gudang/toko penerima barang pelanggan dan pihak berwenang lalu lintas"
+        ]
+      },
+      "requirements": [
+        "Memiliki SIM B1/B2 aktif sesuai jenis truk, menguasai rute distribusi, jujur, dan mengutamakan keselamatan."
+      ],
+      "deliverables": [
+        "Pengiriman barang utuh sesuai rute dan jadwal.",
+        "Surat jalan bertanda tangan pelanggan serta laporan BBM/tol lengkap."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "LOG-HLP",
+      "slug": "helper",
+      "title": "Helper",
+      "departmentCode": "LOG",
+      "department": "Distribution Logistic",
+      "reportsToRoleCode": "LOG-SPV",
+      "hierarchyOrder": 23,
+      "purpose": "Membantu proses pengambilan, penyusunan, bongkar muat barang di gudang maupun di lokasi pelanggan bersama Truck Driver agar barang tertangani aman dan rapi.",
+      "responsibilities": [
+        "Melakukan picking barang dari rak gudang sesuai daftar permintaan dan membantu penataan muatan di bak truk.",
+        "Membantu bongkar muat dan penurunan barang di lokasi pelanggan secara hati-hati serta menghitung ulang bersama penerima.",
+        "Menjaga kerapian palet, kebersihan area muat gudang, dan kepatuhan penggunaan alat keselamatan kerja."
+      ],
+      "recurringActivities": [
+        "Penyiapan dan pemuatan barang pagi sesuai urutan rute pengiriman.",
+        "Bantuan penghitungan stok fisik saat cycle count atau bongkar barang pemasok masuk."
+      ],
+      "authority": [
+        "Melaporkan barang kemasan rusak, penyok, atau jumlah kurang sebelum dimuat ke truk agar tidak salah kirim."
+      ],
+      "coordination": {
+        "internal": [
+          "Distribution Logistic SPV (Atasan Langsung)",
+          "Truck Driver",
+          "Checker",
+          "Distribution Logistic Staff"
+        ],
+        "external": [
+          "Petugas penerimaan barang di gudang atau toko pelanggan saat serah terima fisik"
+        ]
+      },
+      "requirements": [
+        "Fisik prima, cekatan, teliti menghitung karton/dus, jujur, dan mampu bekerja sama tim."
+      ],
+      "deliverables": [
+        "Bongkar muat barang di gudang dan pelanggan berjalan aman tanpa kerusakan.",
+        "Penataan barang di rak dan armada yang rapi sesuai prinsip FIFO/FEFO."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "LOG-CHK",
+      "slug": "checker",
+      "title": "Checker",
+      "departmentCode": "LOG",
+      "department": "Distribution Logistic",
+      "reportsToRoleCode": "LOG-SPV",
+      "hierarchyOrder": 24,
+      "purpose": "Melakukan pemeriksaan fisik jumlah, jenis, kondisi kemasan, dan tanggal kedaluwarsa setiap barang masuk, barang siap muat pengiriman, serta barang retur sebelum serah terima.",
+      "responsibilities": [
+        "Memverifikasi barang datang dari pemasok maupun retur pelanggan terhadap surat jalan dan standar kualitas.",
+        "Memeriksa 100% barang hasil picking sebelum dimuat ke truk agar tepat SKU, kuantitas, dan batch FEFO.",
+        "Melakukan penghitungan fisik cycle count harian dan berpartisipasi pada stok opname menyeluruh."
+      ],
+      "recurringActivities": [
+        "Pemeriksaan barang siap muat pagi sebelum penandatanganan serah terima ke Truck Driver.",
+        "Pencatatan daftar selisih, barang rusak, atau barang mendekati kedaluwarsa untuk ditindaklanjuti LOG Staff."
+      ],
+      "authority": [
+        "Menahan pemuatan armada apabila ditemukan perbedaan kuantitas, salah item, atau kemasan rusak antara fisik dan surat jalan."
+      ],
+      "coordination": {
+        "internal": [
+          "Distribution Logistic SPV (Atasan Langsung)",
+          "Distribution Logistic Staff",
+          "Helper",
+          "Truck Driver",
+          "Admin Return"
+        ],
+        "external": [
+          "Pengemudi pemasok/ekspedisi saat verifikasi serah terima barang datang"
+        ]
+      },
+      "requirements": [
+        "Sangat teliti dalam penghitungan fisik, memahami standar FEFO/FIFO, dan tegas terhadap selisih barang."
+      ],
+      "deliverables": [
+        "Checklist verifikasi barang masuk, muat keluar, dan barang retur.",
+        "Lembar hasil penghitungan cycle count dan stok opname."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "IT-SPV",
+      "slug": "it-spv",
+      "title": "IT SPV",
+      "departmentCode": "IT",
+      "department": "IT",
+      "reportsToRoleCode": "DIR-DIR",
+      "hierarchyOrder": 25,
+      "purpose": "Mengawasi keandalan infrastruktur jaringan, perangkat keras, sistem aplikasi bisnis, keamanan data perusahaan, serta mengarahkan IT Staff dan IT Development dalam dukungan operasional dan proyek digitalisasi.",
+      "responsibilities": [
+        "Menyupervisi IT Staff dan IT Development dalam penanganan tiket dukungan pengguna dan pengembangan aplikasi.",
+        "Memastikan ketersediaan jaringan internet, server, backup data berkala, dan keamanan akses sistem perusahaan.",
+        "Merencanakan kebutuhan pembaruan perangkat IT, lisensi perangkat lunak, dan peta jalan pengembangan sistem."
+      ],
+      "recurringActivities": [
+        "Pemantauan uptime sistem, status backup harian/mingguan, dan prioritas tiket gangguan IT.",
+        "Peninjauan progres pengembangan fitur/sistem internal bersama IT Development dan kepala departemen terkait."
+      ],
+      "authority": [
+        "Menetapkan kebijakan hak akses sistem, prosedur keamanan kata sandi, serta menyetujui spesifikasi pengadaan perangkat IT."
+      ],
+      "coordination": {
+        "internal": [
+          "Direktur (Atasan Langsung)",
+          "IT Staff",
+          "IT Development",
+          "Seluruh Manager & Supervisor Departemen"
+        ],
+        "external": [
+          "Penyedia layanan internet (ISP), vendor perangkat keras, cloud/hosting, dan vendor software"
+        ]
+      },
+      "requirements": [
+        "Pengalaman mengelola infrastruktur IT, keamanan sistem, manajemen tiket dukungan, dan pengawasan pengembangan software."
+      ],
+      "deliverables": [
+        "Laporan uptime sistem, verifikasi backup, dan penyelesaian tiket IT bulanan.",
+        "Rencana kerja pengembangan sistem dan pemeliharaan aset IT."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "IT-STF",
+      "slug": "it-staff",
+      "title": "IT Staff",
+      "departmentCode": "IT",
+      "department": "IT",
+      "reportsToRoleCode": "IT-SPV",
+      "hierarchyOrder": 26,
+      "purpose": "Memberikan dukungan teknis operasional harian (helpdesk), pemeliharaan komputer, printer, jaringan lokal, serta pengelolaan inventaris perangkat keras dan akun pengguna.",
+      "responsibilities": [
+        "Menangani troubleshooting komputer, printer, aplikasi kerja, email, dan koneksi jaringan pengguna kantor maupun gudang.",
+        "Melakukan instalasi perangkat baru untuk karyawan masuk, perawatan berkala hardware, dan pemantauan antivirus.",
+        "Memelihara pencatatan aset perangkat IT beserta status perbaikan dan pemakaiannya."
+      ],
+      "recurringActivities": [
+        "Penanganan tiket bantuan teknis harian dan pengecekan konektivitas jaringan pagi.",
+        "Pembersihan/pemeriksaan berkala perangkat printer barcode/operasional dan PC pengguna."
+      ],
+      "authority": [
+        "Mengisolasi perangkat pengguna yang terindikasi terinfeksi malware atau mengganggu stabilitas jaringan kantor."
+      ],
+      "coordination": {
+        "internal": [
+          "IT SPV (Atasan Langsung)",
+          "IT Development",
+          "GA Staff",
+          "HR Personnel Staff",
+          "Seluruh Pengguna Internal"
+        ],
+        "external": [
+          "Teknisi ISP dan pusat servis perangkat keras resmi"
+        ]
+      },
+      "requirements": [
+        "Menguasai troubleshooting Windows/jaringan LAN-WiFi, instalasi hardware/printer, serta komunikatif melayani pengguna."
+      ],
+      "deliverables": [
+        "Log penyelesaian tiket bantuan teknis harian.",
+        "Daftar inventaris aset IT dan laporan pemeliharaan preventif."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "IT-DEV",
+      "slug": "it-development",
+      "title": "IT Development",
+      "departmentCode": "IT",
+      "department": "IT",
+      "reportsToRoleCode": "IT-SPV",
+      "hierarchyOrder": 27,
+      "purpose": "Merancang, membangun, menguji, dan memelihara aplikasi internal, integrasi data operasional, serta otomatisasi laporan perusahaan agar proses bisnis berjalan lebih cepat dan akurat.",
+      "responsibilities": [
+        "Mengembangkan fitur baru dan memperbaiki bug pada aplikasi web/sistem internal sesuai kebutuhan departemen.",
+        "Menyusun skema basis data yang terstruktur, API/integrasi antar-sistem, serta memastikan kualitas kode melalui pengujian.",
+        "Menyusun dokumentasi teknis, panduan pengguna singkat, dan dukungan rilis bersama IT SPV."
+      ],
+      "recurringActivities": [
+        "Implementasi backlog pengembangan sprint, perbaikan bug, dan tinjauan kode/kualitas sistem.",
+        "Diskusi kebutuhan alur kerja bersama unit Operation, Sales, FAT, Logistik, dan HRGA."
+      ],
+      "authority": [
+        "Menetapkan standar arsitektur kode, validasi input, dan keamanan aplikasi sebelum rilis ke lingkungan produksi."
+      ],
+      "coordination": {
+        "internal": [
+          "IT SPV (Atasan Langsung)",
+          "IT Staff",
+          "Operation, Sales, FAT, Distribution Logistic, HRGA"
+        ],
+        "external": [
+          "Penyedia API pihak ketiga atau layanan infrastruktur cloud bila digunakan"
+        ]
+      },
+      "requirements": [
+        "Menguasai pemrograman web modern (TypeScript/React/Node.js atau setara), perancangan database, dan pengujian aplikasi."
+      ],
+      "deliverables": [
+        "Rilis fitur dan pembaruan aplikasi internal yang teruji.",
+        "Dokumentasi teknis sistem, skema data, dan catatan rilis."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "OPS-MGR",
+      "slug": "operation-manager",
+      "title": "Operation Manager",
+      "departmentCode": "OPS",
+      "department": "Operation",
+      "reportsToRoleCode": "DIR-DIR",
+      "hierarchyOrder": 28,
+      "purpose": "Memimpin seluruh kendali operasional pemrosesan pesanan (Modern Outlet, Taking Order, E-Commerce), administrasi retur, kesiapan dukungan operasional, dan mengawasi Admin Operation, E-Commerce Helper, serta Operation SPV.",
+      "responsibilities": [
+        "Menyupervisi Operation SPV, Admin Operation, dan E-Commerce Helper agar alur pesanan hingga serah terima berjalan lancar.",
+        "Menetapkan standar SLA pemrosesan order antar-kanal, pengendalian rasio retur, dan sinkronisasi stok bersama Logistik.",
+        "Mengevaluasi kapasitas layanan operasional harian serta memberikan laporan kinerja operasional kepada Direktur."
+      ],
+      "recurringActivities": [
+        "Tinjauan laporan order tertunda (pending order), tren retur, dan performa kanal e-commerce.",
+        "Koordinasi lintas fungsi bersama National Sales Manager, Distribution Logistic Manager, dan Finance Manager."
+      ],
+      "authority": [
+        "Menyetujui penyesuaian SLA pemrosesan pesanan mendesak, kebijakan penanganan retur operasional, dan evaluasi tim Operation."
+      ],
+      "coordination": {
+        "internal": [
+          "Direktur (Atasan Langsung)",
+          "Admin Operation, E-Commerce Helper, Operation SPV",
+          "Distribution Logistic Manager",
+          "National Sales Manager",
+          "Finance Manager"
+        ],
+        "external": [
+          "Mitra platform e-commerce, prinsipal, serta eskalasi layanan akun Modern Outlet"
+        ]
+      },
+      "requirements": [
+        "Pengalaman memimpin operasional distribusi dan pemrosesan pesanan multi-kanal (TO, Modern Outlet, E-Commerce)."
+      ],
+      "deliverables": [
+        "Laporan kinerja SLA pemrosesan order, retur, dan produktivitas tim Operation bulanan.",
+        "SOP operasional multi-kanal dan rencana perbaikan kapasitas."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "OPS-ADM",
+      "slug": "admin-operation",
+      "title": "Admin Operation",
+      "departmentCode": "OPS",
+      "department": "Operation",
+      "reportsToRoleCode": "OPS-MGR",
+      "hierarchyOrder": 29,
+      "purpose": "Membantu Operation Manager dalam administrasi pelaporan kinerja operasional harian/bulanan, pengarsipan berita acara lintas kanal, pencatatan kendala operasional, dan dukungan koordinasi tim Operation.",
+      "responsibilities": [
+        "Mengkompilasi laporan harian pemrosesan pesanan, backlog, tingkat pemenuhan, dan rekap retur untuk Operation Manager.",
+        "Mengelola surat-menyurat operasional, dokumentasi SOP internal Operation, serta notulensi koordinasi Operation.",
+        "Membantu pengecekan administrasi klaim operasional dan distribusi pengumuman kerja kepada seluruh admin kanal."
+      ],
+      "recurringActivities": [
+        "Kompilasi dasbor/rekap angka order harian seluruh kanal sebelum tutup jam operasional.",
+        "Pemeliharaan arsip persetujuan harga khusus, order batal, dan koordinasi jadwal Operation Manager."
+      ],
+      "authority": [
+        "Meminta kelengkapan data rekap harian dari admin kanal dan menyaring dokumen operasional sebelum diteruskan ke Operation Manager."
+      ],
+      "coordination": {
+        "internal": [
+          "Operation Manager (Atasan Langsung)",
+          "Operation SPV",
+          "E-Commerce Helper",
+          "Admin FAT",
+          "Distribution Logistic Staff"
+        ],
+        "external": [
+          "Korespondensi administrasi dengan mitra layanan operasional bila ditugaskan Operation Manager"
+        ]
+      },
+      "requirements": [
+        "Terampil mengolah spreadsheet rekapitulasi data pesanan, teliti administrasi, dan cekatan berkomunikasi lintas unit."
+      ],
+      "deliverables": [
+        "Rekap kinerja pesanan, pending order, dan retur harian/bulanan Operation.",
+        "Arsip berita acara, notulensi rapat, dan dokumen persetujuan Operation Manager."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "OPS-ECH",
+      "slug": "e-commerce-helper",
+      "title": "E-Commerce Helper",
+      "departmentCode": "OPS",
+      "department": "Operation",
+      "reportsToRoleCode": "OPS-MGR",
+      "hierarchyOrder": 30,
+      "purpose": "Melaksanakan penyiapan fisik paket pesanan e-commerce (picking, pengecekan barang, pengemasan aman sesuai standar marketplace, pelabelan resi), serta serah terima paket ke kurir ekspedisi.",
+      "responsibilities": [
+        "Mengambil barang pesanan marketplace dari area stok sesuai daftar resi dan memastikan kesesuaian varian serta jumlah.",
+        "Mengemas paket rapi menggunakan pelindung yang sesuai untuk mencegah kerusakan selama pengiriman ekspedisi.",
+        "Menempelkan label resi tepat, memisahkan paket per ekspedisi, dan mendokumentasikan serah terima ke kurir."
+      ],
+      "recurringActivities": [
+        "Pengepakan pesanan harian mengikuti batas cut-off pickup masing-masing jasa kirim.",
+        "Pengecekan ketersediaan bahan kemas (kardus, bubble wrap, lakban) dan pelaporan ke Operation/GA."
+      ],
+      "authority": [
+        "Menunda pengepakan dan segera melaporkan ke Admin E-Commerce/Operation Manager jika menemukan barang rusak atau varian tidak cocok."
+      ],
+      "coordination": {
+        "internal": [
+          "Operation Manager (Atasan Langsung)",
+          "Admin E-Commerce",
+          "Admin Operation",
+          "Distribution Logistic Staff"
+        ],
+        "external": [
+          "Kurir penjemputan paket (pickup) dari berbagai jasa ekspedisi marketplace"
+        ]
+      },
+      "requirements": [
+        "Cekatan dalam pengepakan paket, sangat teliti mencocokkan SKU/varian resi, dan disiplin mengejar jam pickup kurir."
+      ],
+      "deliverables": [
+        "Paket pesanan e-commerce terkemas aman, berlabel benar, dan terserahkan ke kurir sebelum cut-off.",
+        "Daftar serah terima paket ke ekspedisi dan stok bahan kemas."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "OPS-SPV",
+      "slug": "operation-spv",
+      "title": "Operation SPV",
+      "departmentCode": "OPS",
+      "department": "Operation",
+      "reportsToRoleCode": "OPS-MGR",
+      "hierarchyOrder": 31,
+      "purpose": "Mengawasi kelancaran operasional harian tim admin kanal dan retur meliputi Admin Return, Admin E-Commerce, Admin Sales Modern Outlet, dan Admin Sales Taking Order agar pesanan terproses akurat dan tepat SLA.",
+      "responsibilities": [
+        "Menyupervisi beban kerja dan ketelitian Admin Return, Admin E-Commerce, Admin Sales Modern Outlet, serta Admin Sales Taking Order.",
+        "Memantau antrean verifikasi pesanan harian, batas cut-off penerusan order ke Logistik, dan penyelesaian dokumen retur.",
+        "Melakukan rekonsiliasi harian kendala stok, pembatalan order, dan perbedaan harga antar sistem Sales, Operation, dan FAT."
+      ],
+      "recurringActivities": [
+        "Koordinasi harian batas jam penerusan SO/DO ke Distribution Logistic SPV.",
+        "Pemeriksaan mingguan antrean retur belum selesai dan keakuratan status transaksi marketplace/outlet."
+      ],
+      "authority": [
+        "Menyetujui pembatalan order administratif, pengalihan antrean admin saat lonjakan order, dan eskalasi selisih harga ke Sales/Manager."
+      ],
+      "coordination": {
+        "internal": [
+          "Operation Manager (Atasan Langsung)",
+          "Admin Return, Admin E-Commerce, Admin Sales Modern Outlet, Admin Sales Taking Order",
+          "Distribution Logistic SPV",
+          "Sales Supervisor",
+          "Finance SPV"
+        ],
+        "external": [
+          "Tim admin portal PO Modern Outlet dan layanan dukungan marketplace saat eskalasi"
+        ]
+      },
+      "requirements": [
+        "Memahami alur order-to-cash, manajemen admin penjualan & e-commerce, pengendalian retur, dan supervisi tim admin."
+      ],
+      "deliverables": [
+        "Monitoring harian ketepatan proses SO/DO seluruh kanal ke gudang.",
+        "Rekap mingguan penyelesaian retur dan evaluasi kinerja tim admin Operation."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "OPS-RET",
+      "slug": "admin-return",
+      "title": "Admin Return",
+      "departmentCode": "OPS",
+      "department": "Operation",
+      "reportsToRoleCode": "OPS-SPV",
+      "hierarchyOrder": 32,
+      "purpose": "Mengelola administrasi pengajuan dan penerimaan barang retur pelanggan (reguler, Modern Outlet, maupun E-Commerce), verifikasi bukti retur bersama Checker, hingga penerbitan nota retur/kredit secara akurat.",
+      "responsibilities": [
+        "Mencatat setiap pengajuan retur beserta alasan, nomor faktur asal, foto bukti, dan persetujuan Sales/Operation.",
+        "Mencocokkan berita acara pemeriksaan fisik barang retur dari Checker dengan dokumen klaim pelanggan.",
+        "Memproses input transaksi retur dan meneruskan nota retur/kredit ke bagian Finance (AR) dan Accounting."
+      ],
+      "recurringActivities": [
+        "Pemutakhiran buku register retur harian dan penelusuran barang retur yang belum kembali dari armada.",
+        "Rekonsiliasi mingguan nilai nota retur bersama AR Staff dan laporan tren alasan retur ke Operation SPV."
+      ],
+      "authority": [
+        "Menahan pemrosesan nota kredit retur apabila fisik barang belum diverifikasi Checker atau tidak sesuai syarat retur."
+      ],
+      "coordination": {
+        "internal": [
+          "Operation SPV (Atasan Langsung)",
+          "Checker",
+          "Distribution Logistic Staff",
+          "Account Receivable Staff",
+          "Sales"
+        ],
+        "external": [
+          "Bagian administrasi pelanggan terkait konfirmasi dokumen retur atau penukaran barang"
+        ]
+      },
+      "requirements": [
+        "Teliti mencocokkan nomor faktur, SKU, dan jumlah fisik; paham administrasi retur dan nota kredit."
+      ],
+      "deliverables": [
+        "Register pemantauan retur harian dan nota retur terverifikasi.",
+        "Laporan analisis penyebab retur bulanan untuk perbaikan operasional."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "OPS-ECM",
+      "slug": "admin-e-commerce",
+      "title": "Admin E-Commerce",
+      "departmentCode": "OPS",
+      "department": "Operation",
+      "reportsToRoleCode": "OPS-SPV",
+      "hierarchyOrder": 33,
+      "purpose": "Mengelola operasional toko online di seluruh platform marketplace meliputi pembaruan stok dan harga, pemrosesan pesanan masuk, pencetakan resi untuk E-Commerce Helper, respons chat pelanggan, dan rekonsiliasi pencairan dana.",
+      "responsibilities": [
+        "Memantau pesanan masuk di seluruh akun marketplace, mencetak daftar resi dan picking list untuk E-Commerce Helper.",
+        "Menjaga sinkronisasi jumlah stok, varian produk, harga promosi, dan deskripsi produk agar sesuai stok gudang.",
+        "Menangani chat pelanggan, komplain pesanan/pengembalian dana di aplikasi, serta mencocokkan laporan pencairan dana marketplace ke FAT."
+      ],
+      "recurringActivities": [
+        "Konfirmasi pesanan pagi dan siang sebelum batas cut-off pengiriman masing-masing marketplace.",
+        "Pemutakhiran stok harian dan rekap penarikan dana/potongan admin platform mingguan."
+      ],
+      "authority": [
+        "Mengajukan penyesuaian stok atau penonaktifan sementara SKU yang stok fisiknya menipis agar terhindar pembatalan pesanan."
+      ],
+      "coordination": {
+        "internal": [
+          "Operation SPV (Atasan Langsung)",
+          "E-Commerce Helper",
+          "Distribution Logistic Staff",
+          "Account Receivable Staff",
+          "Operation Manager"
+        ],
+        "external": [
+          "Pembeli marketplace, tim dukungan penjual platform, dan kurir ekspedisi terkait kendala resi"
+        ]
+      },
+      "requirements": [
+        "Menguasai seller center marketplace utama, cekatan merespons chat pembeli, dan teliti mencocokkan stok & pencairan dana."
+      ],
+      "deliverables": [
+        "Daftar pesanan & resi harian siap kemas tepat waktu.",
+        "Rekap penjualan, biaya admin, retur, dan pencairan saldo marketplace."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "OPS-AMO",
+      "slug": "admin-sales-modern-outlet",
+      "title": "Admin Sales Modern Outlet",
+      "departmentCode": "OPS",
+      "department": "Operation",
+      "reportsToRoleCode": "OPS-SPV",
+      "hierarchyOrder": 34,
+      "purpose": "Mengelola pemrosesan Purchase Order (PO) dari jaringan Modern Outlet (minimarket/supermarket/retail modern), validasi kesesuaian harga kontrak & listing SKU, penerbitan DO/faktur, serta pemantauan masa berlaku PO.",
+      "responsibilities": [
+        "Mengunduh dan memverifikasi PO masuk dari portal B2B/email Modern Outlet meliputi harga kontrak, diskon listing, dan batas tanggal kirim (expiry PO).",
+        "Menginput Sales Order dan meneruskan dokumen pengiriman lengkap (surat jalan/barcode/dokumen pendukung outlet) ke Logistik.",
+        "Berkoordinasi dengan Sales Modern Outlet SPV bila terdapat ketidaksesuaian harga PO, stok kurang, atau permintaan perpanjangan PO."
+      ],
+      "recurringActivities": [
+        "Pemantauan portal B2B Modern Outlet setiap pagi dan pengecekan jadwal pengiriman per cabang/DC gerai.",
+        "Pembuatan laporan tingkat pemenuhan PO (Service Level / Fill Rate) dan dokumen tukar faktur gerai."
+      ],
+      "authority": [
+        "Menahan penerbitan SO/faktur apabila harga pada PO berbeda dengan master kontrak perusahaan sebelum ada persetujuan Sales/Manager."
+      ],
+      "coordination": {
+        "internal": [
+          "Operation SPV (Atasan Langsung)",
+          "Sales Modern Outlet SPV",
+          "Sales Modern Outlet",
+          "Distribution Logistic Staff",
+          "Account Receivable Staff"
+        ],
+        "external": [
+          "Tim administrasi pembelian / pusat distribusi jaringan Modern Outlet"
+        ]
+      },
+      "requirements": [
+        "Menguasai portal pemesanan ritel modern, teliti terhadap kode barcode/PLU, syarat pengiriman DC, dan masa berlaku PO."
+      ],
+      "deliverables": [
+        "Sales Order Modern Outlet terverifikasi beserta kelengkapan dokumen pengiriman DC.",
+        "Laporan pemantauan status PO dan Fill Rate Modern Outlet."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "OPS-ATO",
+      "slug": "admin-sales-taking-order",
+      "title": "Admin Sales Taking Order",
+      "departmentCode": "OPS",
+      "department": "Operation",
+      "reportsToRoleCode": "OPS-SPV",
+      "hierarchyOrder": 35,
+      "purpose": "Memverifikasi dan menginput pesanan penjualan reguler (Taking Order) dari tim Sales di lapangan, memeriksa ketersediaan stok, batas kredit pelanggan, serta meneruskan order siap kirim ke gudang tepat waktu.",
+      "responsibilities": [
+        "Menerima order harian dari Sales/Sales Supervisor dan memeriksa validitas harga, program promo, serta syarat pembayaran pelanggan.",
+        "Berkoordinasi dengan Account Receivable Staff untuk persetujuan order pelanggan yang mendekati batas kredit atau masih memiliki tunggakan.",
+        "Menerbitkan Sales Order dan meneruskannya ke Distribution Logistic sebelum batas waktu rute pengiriman esok hari."
+      ],
+      "recurringActivities": [
+        "Pemrosesan order masuk berkala sepanjang hari dan penutupan batch order sore sebelum cut-off Logistik.",
+        "Pembaruan info stok kosong/terbatas dan status pending order ke tim Sales di lapangan."
+      ],
+      "authority": [
+        "Menunda penerusan Sales Order yang melebihi batas kredit atau mencantumkan potongan harga di luar ketentuan promo aktif."
+      ],
+      "coordination": {
+        "internal": [
+          "Operation SPV (Atasan Langsung)",
+          "Sales",
+          "Sales Supervisor",
+          "Account Receivable Staff",
+          "Distribution Logistic Staff"
+        ],
+        "external": [
+          "Pelanggan reguler untuk konfirmasi ulang alamat/jam buka penerimaan bila diperlukan"
+        ]
+      },
+      "requirements": [
+        "Cepat dan akurat dalam entry data pesanan, memahami aturan kredit & promo penjualan reguler."
+      ],
+      "deliverables": [
+        "Sales Order Taking Order harian yang terverifikasi kredit, harga, dan stok.",
+        "Laporan rekap order harian, pending order, dan alasan pembatalan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "SLS-NSM",
+      "slug": "national-sales-manager",
+      "title": "National Sales Manager",
+      "departmentCode": "SLS",
+      "department": "Sales",
+      "reportsToRoleCode": "DIR-DIR",
+      "hierarchyOrder": 36,
+      "purpose": "Merumuskan strategi penjualan nasional, memimpin saluran penjualan reguler (melalui Sales Manager) dan saluran Modern Outlet (melalui Sales Modern Outlet SPV), serta memastikan pencapaian target pendapatan dan ekspansi pasar perusahaan.",
+      "responsibilities": [
+        "Menetapkan target penjualan nasional, strategi distribusi produk, dan kebijakan program promosi tahunan/kuartalan.",
+        "Menyupervisi langsung Sales Manager dan Sales Modern Outlet SPV dalam eksekusi target wilayah dan kemitraan ritel modern.",
+        "Membangun kerja sama strategis dengan prinsipal dan pelanggan/jaringan kunci serta menjaga kesehatan piutang penjualan."
+      ],
+      "recurringActivities": [
+        "Tinjauan pencapaian omzet, distribusi produk baru, margin penjualan, dan efektivitas program promo bulanan.",
+        "Negosiasi kontrak perdagangan (trading terms) dengan jaringan Modern Outlet atau pelanggan skala besar."
+      ],
+      "authority": [
+        "Menetapkan pembagian kuota target per saluran, menyetujui usulan program diskon dalam batas anggaran Direksi, dan menilai kinerja pimpinan tim Sales."
+      ],
+      "coordination": {
+        "internal": [
+          "Direktur (Atasan Langsung)",
+          "Sales Manager",
+          "Sales Modern Outlet SPV",
+          "Operation Manager",
+          "Distribution Logistic Manager",
+          "Finance Manager"
+        ],
+        "external": [
+          "Prinsipal, manajemen jaringan Modern Outlet nasional, dan distributor/pelanggan besar"
+        ]
+      },
+      "requirements": [
+        "Pengalaman kepemimpinan penjualan nasional multi-kanal (General Trade & Modern Trade), negosiasi kontrak dagang, dan analisis pasar."
+      ],
+      "deliverables": [
+        "Rencana strategis penjualan nasional dan alokasi kuota target.",
+        "Laporan kinerja omzet, pertumbuhan outlet aktif, dan efektivitas biaya promosi."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "SLS-MGR",
+      "slug": "sales-manager",
+      "title": "Sales Manager",
+      "departmentCode": "SLS",
+      "department": "Sales",
+      "reportsToRoleCode": "SLS-NSM",
+      "hierarchyOrder": 37,
+      "purpose": "Mengelola operasional penjualan saluran reguler/distributor, mengarahkan Sales Supervisor dalam pencapaian target omzet per area, perluasan pelanggan aktif, serta efektivitas kunjungan tim Sales.",
+      "responsibilities": [
+        "Menurunkan target kuota penjualan ke Sales Supervisor per wilayah dan memantau pencapaian mingguan.",
+        "Melakukan pendampingan lapangan bersama Sales Supervisor, mengevaluasi kinerja area, dan mengelola pelanggan kunci reguler.",
+        "Berkoordinasi dengan Operation dan FAT terkait kuota stok barang laris, program diskon wilayah, dan pengendalian piutang macet."
+      ],
+      "recurringActivities": [
+        "Rapat tinjauan penjualan mingguan per supervisor dan analisis produk lambat gerak/stok fokus.",
+        "Kunjungan pasar rutin (joint visit) untuk memantau kondisi kompetitor dan kepuasan pelanggan."
+      ],
+      "authority": [
+        "Mengalokasikan target antar-area reguler dan mengajukan rekomendasi persetujuan batas kredit/promo area ke National Sales Manager."
+      ],
+      "coordination": {
+        "internal": [
+          "National Sales Manager (Atasan Langsung)",
+          "Sales Supervisor",
+          "Operation SPV",
+          "Finance SPV",
+          "Distribution Logistic SPV"
+        ],
+        "external": [
+          "Pemilik toko/grosir utama, mitra sub-distributor, dan pelanggan proyek wilayah"
+        ]
+      },
+      "requirements": [
+        "Pengalaman sebagai Sales Manager kanal General Trade/distribusi, kuat dalam coaching tim dan analisis area."
+      ],
+      "deliverables": [
+        "Laporan pencapaian target penjualan area, efektivitas call, dan pelanggan baru bulanan.",
+        "Rencana aktivitas taktis area dan usulan program dorong penjualan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "SLS-SPV",
+      "slug": "sales-supervisor",
+      "title": "Sales Supervisor",
+      "departmentCode": "SLS",
+      "department": "Sales",
+      "reportsToRoleCode": "SLS-MGR",
+      "hierarchyOrder": 38,
+      "purpose": "Mengawasi aktivitas harian tim Sales di lapangan meliputi perencanaan rute kunjungan (call plan), pendampingan penjualan, pencapaian target omzet tim, penagihan piutang, serta pembinaan keterampilan menjual tim Sales.",
+      "responsibilities": [
+        "Menyupervisi jadwal kunjungan harian, efektivitas order (effective call), dan pencapaian target masing-masing Sales.",
+        "Melakukan pendampingan lapangan (coaching & ride-along) ke toko-toko untuk membantu negosiasi dan menjaga hubungan pelanggan.",
+        "Memantau ketepatan pengumpulan order sebelum jam cut-off admin serta membantu eskalasi penagihan faktur jatuh tempo."
+      ],
+      "recurringActivities": [
+        "Morning briefing pengecekan rencana kunjungan, fokus produk, dan tagihan jatuh tempo harian.",
+        "Afternoon debriefing evaluasi hasil kunjungan, order masuk, dan hambatan tim Sales."
+      ],
+      "authority": [
+        "Mengatur ulang wilayah/rute kunjungan anggota Sales dan memberikan verifikasi awal pengajuan pembukaan pelanggan kredit baru."
+      ],
+      "coordination": {
+        "internal": [
+          "Sales Manager (Atasan Langsung)",
+          "Sales",
+          "Admin Sales Taking Order",
+          "Account Receivable Staff",
+          "Distribution Logistic SPV"
+        ],
+        "external": [
+          "Pelanggan toko/grosir di wilayah kerja untuk pembinaan hubungan dan penyelesaian keluhan"
+        ]
+      },
+      "requirements": [
+        "Berpengalaman sebagai Sales Supervisor distribusi, menguasai rute pasar, teknik negosiasi, dan manajemen tim lapangan."
+      ],
+      "deliverables": [
+        "Rencana kunjungan (call plan) dan rekap pencapaian harian tim Sales.",
+        "Laporan pendampingan lapangan dan perkembangan kinerja tiap Sales."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "SLS-SLS",
+      "slug": "sales",
+      "title": "Sales",
+      "departmentCode": "SLS",
+      "department": "Sales",
+      "reportsToRoleCode": "SLS-SPV",
+      "hierarchyOrder": 39,
+      "purpose": "Melaksanakan kunjungan harian ke pelanggan sesuai rute, menawarkan produk dan program promo perusahaan, mencapai target penjualan dan pembukaan pelanggan baru, serta memantau ketertiban pembayaran pelanggan.",
+      "responsibilities": [
+        "Mengunjungi daftar toko sesuai jadwal rute (PJP/call plan), memeriksa stok di toko, dan mencatat pesanan pelanggan.",
+        "Menjaga hubungan baik, menawarkan produk baru/SKU fokus, serta memantau kondisi pajangan atau keluhan pelanggan.",
+        "Mengirimkan pesanan secara lengkap ke Admin Sales Taking Order dan membantu tindak lanjut pengingat tagihan jatuh tempo."
+      ],
+      "recurringActivities": [
+        "Kunjungan pelanggan harian beserta pencatatan order, foto kunjungan, dan laporan hasil akhir hari.",
+        "Prospek toko potensial baru di sepanjang rute untuk memperluas jaringan pelanggan."
+      ],
+      "authority": [
+        "Menawarkan harga dan diskon sesuai daftar harga serta ketentuan program promosi resmi perusahaan."
+      ],
+      "coordination": {
+        "internal": [
+          "Sales Supervisor (Atasan Langsung)",
+          "Admin Sales Taking Order",
+          "Account Receivable Staff",
+          "Admin Return"
+        ],
+        "external": [
+          "Pemilik/penjaga toko, grosir, dan calon pelanggan baru di wilayah rute"
+        ]
+      },
+      "requirements": [
+        "Komunikatif, ulet mencapai target, menguasai area rute dengan kendaraan pribadi/SIM C aktif, dan jujur."
+      ],
+      "deliverables": [
+        "Pesanan penjualan harian yang akurat beserta data prospek pelanggan baru.",
+        "Laporan kunjungan harian dan konfirmasi tindak lanjut piutang pelanggan."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "SLS-MO-SPV",
+      "slug": "sales-modern-outlet-spv",
+      "title": "Sales Modern Outlet SPV",
+      "departmentCode": "SLS",
+      "department": "Sales",
+      "reportsToRoleCode": "SLS-NSM",
+      "hierarchyOrder": 40,
+      "purpose": "Memimpin kanal penjualan Modern Outlet (minimarket, supermarket, toko ritel modern), menegosiasikan aktivitas promosi dan listing produk, memastikan pemenuhan PO bersama Operation, serta membina tim Sales Modern Outlet.",
+      "responsibilities": [
+        "Menyupervisi Sales Modern Outlet dalam pencapaian target omzet per jaringan ritel modern dan kunjungan gerai.",
+        "Berkoordinasi dengan buyer/tim merchandising jaringan Modern Outlet terkait listing produk baru, harga, dan jadwal promosi.",
+        "Memantau Fill Rate pemenuhan PO bersama Admin Sales Modern Outlet dan mengendalikan potongan biaya promosi serta piutang gerai."
+      ],
+      "recurringActivities": [
+        "Tinjauan laporan sell-out, ketersediaan produk di rak gerai (OSA), dan status PO masing-masing akun Modern Outlet.",
+        "Koordinasi jadwal promosi katalog/event dan penagihan invoice jatuh tempo jaringan ritel modern."
+      ],
+      "authority": [
+        "Mengatur pembagian akun/area kerja Sales Modern Outlet dan menyetujui usulan aktivitas display/promo gerai dalam anggaran NSM."
+      ],
+      "coordination": {
+        "internal": [
+          "National Sales Manager (Atasan Langsung)",
+          "Sales Modern Outlet",
+          "Admin Sales Modern Outlet",
+          "Operation SPV",
+          "Account Receivable Staff"
+        ],
+        "external": [
+          "Buyer, merchandiser, dan kepala toko/area jaringan Modern Outlet"
+        ]
+      },
+      "requirements": [
+        "Berpengalaman menangani akun Modern Trade / key account ritel modern, memahami mekanisme PO-DC, listing fee, dan promosi."
+      ],
+      "deliverables": [
+        "Laporan penjualan, fill rate PO, dan hasil aktivitas promosi jaringan Modern Outlet.",
+        "Rencana kunjungan gerai dan evaluasi kinerja Sales Modern Outlet."
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "SLS-MO",
+      "slug": "sales-modern-outlet",
+      "title": "Sales Modern Outlet",
+      "departmentCode": "SLS",
+      "department": "Sales",
+      "reportsToRoleCode": "SLS-MO-SPV",
+      "hierarchyOrder": 41,
+      "purpose": "Melaksanakan kunjungan rutin ke gerai Modern Outlet, memantau stok rak dan masa kedaluwarsa produk, mendorong penerbitan pesanan ulang (RO/PO), merapikan pajangan produk, serta menjaga hubungan dengan tim toko.",
+      "responsibilities": [
+        "Mengunjungi gerai Modern Outlet sesuai jadwal rute, mengecek ketersediaan stok di rak maupun gudang toko, serta mencegah kekosongan barang.",
+        "Merapikan penataan produk (merchandising/facing), memeriksa label harga, serta memastikan produk mengikuti rotasi FEFO.",
+        "Mendorong kepala toko/bagian pemesanan membuat PO baru dan melaporkan temuan kompetitor atau barang rusak ke Sales Modern Outlet SPV."
+      ],
+      "recurringActivities": [
+        "Kunjungan gerai harian beserta foto pajangan sebelum/sesudah perapian dan catatan status stok.",
+        "Koordinasi dengan Admin Sales Modern Outlet terkait PO terbit atau kebutuhan pengiriman ulang."
+      ],
+      "authority": [
+        "Melakukan penarikan atau penataan ulang barang di rak sesuai prosedur gerai dan melaporkan kebutuhan retur produk mendekati kedaluwarsa."
+      ],
+      "coordination": {
+        "internal": [
+          "Sales Modern Outlet SPV (Atasan Langsung)",
+          "Admin Sales Modern Outlet",
+          "Admin Return",
+          "Distribution Logistic Staff"
+        ],
+        "external": [
+          "Kepala toko, bagian penerimaan, dan staf pramuniaga/pemesanan gerai Modern Outlet"
+        ]
+      },
+      "requirements": [
+        "Rapi dalam merchandising gerai, komunikatif dengan pengelola toko modern, teliti mengecek stok & tanggal kedaluwarsa."
+      ],
+      "deliverables": [
+        "Laporan kunjungan gerai Modern Outlet lengkap dengan dokumentasi pajangan & status stok.",
+        "Catatan pesanan ulang (RO/PO) gerai dan laporan kondisi produk di lapangan."
+      ],
+      "contentStatus": "proposed-draft"
+    }
+  ]
+}
