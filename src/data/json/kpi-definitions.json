@@ -1,0 +1,4884 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "code": "KPI-DIRDIR-01",
+      "title": "Pencapaian Target Pendapatan Perusahaan",
+      "outcome": "Pertumbuhan omzet tahunan sesuai rencana bisnis.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Realisasi pendapatan / Target pendapatan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Laporan keuangan manajemen",
+      "roleCodes": [
+        "DIR-DIR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-DIRDIR-02",
+      "title": "Realisasi Margin Laba Bersih Perusahaan",
+      "outcome": "Profitabilitas operasional terjaga sesuai target.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Margin bersih aktual / Target margin bersih) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Laporan laba rugi bulanan",
+      "roleCodes": [
+        "DIR-DIR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-DIRDIR-03",
+      "title": "Ketercapaian Rencana Kerja Lintas Divisi",
+      "outcome": "Program kerja strategis seluruh divisi berjalan tepat waktu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Program selesai sesuai jadwal / Total program strategis) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 9,
+      "dataSource": "Notulen tinjauan manajemen",
+      "roleCodes": [
+        "DIR-DIR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-DIRDIR-04",
+      "title": "Tingkat Kepatuhan Anggaran Operasional",
+      "outcome": "Pengeluaran perusahaan terkendali dalam batas anggaran.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(1 - |Realisasi - Anggaran| / Anggaran) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Rekap realisasi anggaran FAT",
+      "roleCodes": [
+        "DIR-DIR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-DIRDIR-05",
+      "title": "Tingkat Retensi Pelanggan & Prinsipal Utama",
+      "outcome": "Kemitraan kunci terjaga berkelanjutan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Mitra utama bertahan / Total mitra utama) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Laporan Sales & Manajemen",
+      "roleCodes": [
+        "DIR-DIR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-DIRDIR-06",
+      "title": "Penyelesaian Keputusan & Disposisi Strategis Tepat Waktu",
+      "outcome": "Usulan lintas unit ditindaklanjuti sesuai jadwal rapat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Disposisi selesai tepat waktu / Total usulan masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Log disposisi Direksi",
+      "roleCodes": [
+        "DIR-DIR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-DIRDIR-07",
+      "title": "Temuan Ketidakpatuhan Tata Kelola atau Legal Kritis",
+      "outcome": "Risiko kepatuhan utama tetap nihil.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah temuan kepatuhan kritis pada periode berjalan",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "quarterly",
+      "weight": 3,
+      "dataSource": "Laporan audit internal & Legal",
+      "roleCodes": [
+        "DIR-DIR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-PAPA-01",
+      "title": "Ketepatan Pengelolaan Jadwal & Agenda Direksi",
+      "outcome": "Tidak ada bentrok jadwal atau agenda terlewat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Agenda terlaksana tanpa konflik jadwal / Total agenda) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Kalender agenda Direksi",
+      "roleCodes": [
+        "PA-PA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-PAPA-02",
+      "title": "Ketepatan Waktu Distribusi Notulensi Rapat Pimpinan",
+      "outcome": "Ringkasan rapat diterima peserta maksimal 1×24 jam.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Notulensi terbit tepat waktu / Total rapat pimpinan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Arsip notulensi PA",
+      "roleCodes": [
+        "PA-PA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-PAPA-03",
+      "title": "Tingkat Tindak Lanjut Disposisi Direksi Tepat Waktu",
+      "outcome": "Instruksi pimpinan ke unit kerja terpantau selesai sesuai tenggat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Disposisi selesai tepat waktu / Total disposisi tercatat) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Log pantau disposisi",
+      "roleCodes": [
+        "PA-PA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-PAPA-04",
+      "title": "Kesiapan Dokumen & Materi Presentasi Sebelum Rapat",
+      "outcome": "Bahan rapat tersedia lengkap sebelum pertemuan dimulai.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Rapat dengan materi siap tepat waktu / Total rapat) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Daftar periksa persiapan rapat",
+      "roleCodes": [
+        "PA-PA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-PAPA-05",
+      "title": "Kelengkapan Pengarsipan Korespondensi Eksekutif",
+      "outcome": "Dokumen masuk/keluar Direksi mudah ditelusuri.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Dokumen terarsip lengkap / Total dokumen eksekutif) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Register arsip PA",
+      "roleCodes": [
+        "PA-PA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-PAPA-06",
+      "title": "Kecepatan Respons Koordinasi Jadwal Tamu & Mitra",
+      "outcome": "Permintaan pertemuan eksternal terkonfirmasi cepat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Permintaan ditanggapi sesuai SLA / Total permintaan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Log komunikasi PA",
+      "roleCodes": [
+        "PA-PA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-PAPA-07",
+      "title": "Insiden Kebocoran Informasi atau Kesalahan Jadwal Kritis",
+      "outcome": "Kerahasiaan dan akurasi jadwal pimpinan terjaga.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah insiden kesalahan jadwal kritis atau kebocoran dokumen",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan evaluasi Direksi",
+      "roleCodes": [
+        "PA-PA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGASPV-01",
+      "title": "Kepatuhan Administrasi Kontrak & Arsip Kepegawaian Tim",
+      "outcome": "Seluruh berkas personel aktif dan PKWT terkelola tertib.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Berkas lengkap tanpa temuan / Total berkas personel) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Audit internal arsip HRGA",
+      "roleCodes": [
+        "HRGA-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGASPV-02",
+      "title": "Ketepatan Waktu Pemenuhan Kebutuhan Tenaga Kerja",
+      "outcome": "Posisi kosong terisi sesuai SLA perekrutan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Posisi terisi tepat SLA / Total permintaan tenaga kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 12,
+      "dataSource": "Laporan status rekrutmen",
+      "roleCodes": [
+        "HRGA-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGASPV-03",
+      "title": "Ketepatan Penyerahan Rekap Absensi ke FAT untuk Penggajian",
+      "outcome": "Data kehadiran dan lembur diserahkan akurat sebelum cut-off.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Periode rekap tepat waktu tanpa koreksi / Total bulan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Berita acara serah terima ke FAT",
+      "roleCodes": [
+        "HRGA-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGASPV-04",
+      "title": "Penyelesaian Layanan & Perbaikan Fasilitas Umum Tepat SLA",
+      "outcome": "Kendala sarana kerja ditangani cepat oleh tim GA.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Permintaan fasilitas selesai tepat SLA / Total permintaan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Log tiket GA",
+      "roleCodes": [
+        "HRGA-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGASPV-05",
+      "title": "Kesiapan Operasional Armada & Kebersihan Lingkungan Kerja",
+      "outcome": "Kendaraan dinas dan kebersihan kantor memenuhi standar inspeksi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Inspeksi memenuhi standar / Total inspeksi mingguan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Daftar cek GA & Driver",
+      "roleCodes": [
+        "HRGA-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGASPV-06",
+      "title": "Kepatuhan Pembinaan & Penilaian Kinerja Tim HRGA",
+      "outcome": "Seluruh anggota tim HRGA dievaluasi berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Anggota terevaluasi tepat waktu / Total anggota tim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Rekap Record KPI HRGA",
+      "roleCodes": [
+        "HRGA-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGASPV-07",
+      "title": "Pelanggaran Keselamatan Fasilitas atau Keterlambatan Kontrak Kritis",
+      "outcome": "Nihil kontrak kedaluwarsa tanpa tindak lanjut atau insiden fasilitas.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus kontrak terlewat atau insiden fasilitas",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log audit HRGA",
+      "roleCodes": [
+        "HRGA-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAHRP-01",
+      "title": "Akurasi Pemutakhiran Database Induk Karyawan",
+      "outcome": "Data NIK, alamat, jabatan, dan status selalu mutakhir.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Data terverifikasi akurat / Total data diperiksa) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Audit database karyawan",
+      "roleCodes": [
+        "HRGA-HRP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAHRP-02",
+      "title": "Kecepatan Pemrosesan Dokumen Cuti, Izin, & Surat HRGA",
+      "outcome": "Formulir terverifikasi dalam batas waktu standar.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Dokumen diproses sesuai SLA / Total dokumen masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Register dokumen HRGA",
+      "roleCodes": [
+        "HRGA-HRP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAHRP-03",
+      "title": "Akurasi Rekapitulasi Absensi Bulanan Karyawan",
+      "outcome": "Rekap absensi bebas selisih saat diserahkan ke FAT.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Periode tanpa revisi kesalahan hitung / Total bulan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Log rekonsiliasi absensi",
+      "roleCodes": [
+        "HRGA-HRP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAHRP-04",
+      "title": "Ketepatan Pemantauan Kontrak PKWT Sebelum Jatuh Tempo",
+      "outcome": "Daftar kontrak berakhir dilaporkan minimal H-30.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kontrak diproses sebelum jatuh tempo / Total kontrak berakhir) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Kalender pemantauan PKWT",
+      "roleCodes": [
+        "HRGA-HRP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAHRP-05",
+      "title": "Ketepatan Waktu Pelaporan Mutasi Kepesertaan BPJS",
+      "outcome": "Karyawan baru dan keluar terdaftar tepat bulan berjalan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Perubahan peserta dilaporkan tepat waktu / Total mutasi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Berita acara mutasi BPJS",
+      "roleCodes": [
+        "HRGA-HRP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAHRP-06",
+      "title": "Kelengkapan Berkas Onboarding Karyawan Baru",
+      "outcome": "Pakta integritas, PKWT, dan biodata lengkap pada minggu pertama.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Karyawan baru lengkap berkas / Total karyawan baru) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Daftar cek onboarding",
+      "roleCodes": [
+        "HRGA-HRP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAHRP-07",
+      "title": "Kesalahan Administrasi Surat atau Keterlambatan Rekap Absen",
+      "outcome": "Menjaga akurasi dokumen personalia.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah temuan revisi dokumen atau keterlambatan rekap",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Log evaluasi HRGA SPV",
+      "roleCodes": [
+        "HRGA-HRP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAGA-01",
+      "title": "Ketepatan Pemenuhan Permintaan Perlengkapan & Layanan Umum",
+      "outcome": "Kebutuhan alat kerja unit terpenuhi sesuai jadwal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Permintaan selesai tepat SLA / Total permintaan masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Log permintaan layanan GA",
+      "roleCodes": [
+        "HRGA-GA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAGA-02",
+      "title": "Kepatuhan Jadwal Pemeliharaan Rutin Fasilitas Kantor",
+      "outcome": "AC, kelistrikan, dan sarana kerja dirawat berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jadwal perawatan terlaksana / Total jadwal bulanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Kartu perawatan fasilitas",
+      "roleCodes": [
+        "HRGA-GA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAGA-03",
+      "title": "Akurasi Pencatatan & Pelabelan Inventaris Aset Perusahaan",
+      "outcome": "Data fisik aset sesuai dengan register inventaris.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Aset sesuai register fisik / Total aset diperiksa) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 9,
+      "dataSource": "Berita acara cek aset",
+      "roleCodes": [
+        "HRGA-GA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAGA-04",
+      "title": "Ketersediaan Stok Minimum Perlengkapan Umum (ATK & Pantry)",
+      "outcome": "Tidak terjadi kekosongan kebutuhan harian kantor.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari tanpa kehabisan item kritis / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Kartu stok perlengkapan GA",
+      "roleCodes": [
+        "HRGA-GA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAGA-05",
+      "title": "Kelengkapan Dokumen Pengadaan & Serah Terima Vendor GA",
+      "outcome": "Setiap tagihan umum disertai PO dan bukti serah terima.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Berkas pengadaan lengkap / Total transaksi GA) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Arsip tagihan GA",
+      "roleCodes": [
+        "HRGA-GA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAGA-06",
+      "title": "Efisiensi Biaya Pengadaan & Perawatan Umum vs Harga Acuan",
+      "outcome": "Pengeluaran layanan umum terkendali wajar.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Transaksi sesuai pagu acuan / Total transaksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Laporan biaya umum GA",
+      "roleCodes": [
+        "HRGA-GA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAGA-07",
+      "title": "Keluhan Gangguan Fasilitas Berulang akibat Keterlambatan Tindak Lanjut",
+      "outcome": "Mencegah gangguan kerja akibat sarana rusak.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah keluhan berulang fasilitas kantor",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log keluhan internal",
+      "roleCodes": [
+        "HRGA-GA"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGADRV-01",
+      "title": "Ketepatan Waktu Penjemputan & Keberangkatan Tugas",
+      "outcome": "Hadir siap sebelum jam penugasan yang dijadwalkan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Penugasan tiba tepat waktu / Total penugasan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Log jadwal perjalanan Driver",
+      "roleCodes": [
+        "HRGA-DRV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGADRV-02",
+      "title": "Kepatuhan Pemeriksaan Harian & Kebersihan Kendaraan",
+      "outcome": "Kendaraan selalu bersih dan layak jalan setiap hari.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari pemeriksaan lengkap / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 12,
+      "dataSource": "Daftar cek harian kendaraan",
+      "roleCodes": [
+        "HRGA-DRV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGADRV-03",
+      "title": "Ketertiban Laporan Pemakaian BBM, Tol, & Parkir",
+      "outcome": "Bukti pengeluaran kendaraan diserahkan lengkap sesuai aturan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Perjalanan berbukti lengkap / Total perjalanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Rekap klaim BBM & tol",
+      "roleCodes": [
+        "HRGA-DRV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGADRV-04",
+      "title": "Kepatuhan Jadwal Servis Berkala & Masa Berlaku Dokumen",
+      "outcome": "Servis rutin dan pajak/STNK dilaporkan sebelum jatuh tempo.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jadwal servis & dokumen tepat waktu / Total jadwal) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Buku servis kendaraan",
+      "roleCodes": [
+        "HRGA-DRV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGADRV-05",
+      "title": "Kepatuhan Rute & Etika Pelayanan Penumpang",
+      "outcome": "Berkendara aman, ramah, dan tanpa keluhan penumpang.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Perjalanan tanpa keluhan layanan / Total perjalanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Umpan balik Direksi / HRGA",
+      "roleCodes": [
+        "HRGA-DRV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGADRV-06",
+      "title": "Pelanggaran Lalu Lintas atau Tilang selama Tugas",
+      "outcome": "Mematuhi peraturan lalu lintas di setiap rute.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah pelanggaran lalu lintas atau surat tilang",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Catatan kendaraan HRGA",
+      "roleCodes": [
+        "HRGA-DRV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGADRV-07",
+      "title": "Insiden Kecelakaan atau Kerusakan akibat Kelalaian Berkendara",
+      "outcome": "Mengutamakan keselamatan berkendara defensif.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah insiden kecelakaan atau kerusakan kelalaian",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan insiden HRGA",
+      "roleCodes": [
+        "HRGA-DRV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAJNT-01",
+      "title": "Kepatuhan Daftar Periksa Kebersihan Harian Area Kantor",
+      "outcome": "Seluruh area kerja dan toilet dibersihkan sesuai jadwal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari kerja memenuhi daftar cek / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 15,
+      "dataSource": "Kartu cek kebersihan harian",
+      "roleCodes": [
+        "HRGA-JNT"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAJNT-02",
+      "title": "Kesiapan & Kebersihan Ruang Rapat Sebelum Digunakan",
+      "outcome": "Ruang rapat bersih dan konsumsi tertata sebelum acara.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Rapat siap tepat waktu / Total jadwal rapat) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Jadwal pemakaian ruang rapat",
+      "roleCodes": [
+        "HRGA-JNT"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAJNT-03",
+      "title": "Tingkat Kebersihan Toilet, Pantry, & Area Bersama",
+      "outcome": "Tidak ditemukan keluhan bau, sampah menumpuk, atau lantai kotor.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Inspeksi lulus standar / Total inspeksi mingguan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Inspeksi GA & HRGA SPV",
+      "roleCodes": [
+        "HRGA-JNT"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAJNT-04",
+      "title": "Ketepatan Pelaporan Stok Bahan Pembersih & Pantry",
+      "outcome": "Kebutuhan sabun, tisu, dan air minum selalu tersedia.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Periode tanpa kehabisan bahan kritis / Total minggu) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log permintaan bahan GA",
+      "roleCodes": [
+        "HRGA-JNT"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAJNT-05",
+      "title": "Kecepatan Tindak Lanjut Bantuan Kebersihan atau Pemindahan Ringan",
+      "outcome": "Permintaan mendadak tim kantor ditangani cepat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Permintaan selesai tepat waktu / Total permintaan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Catatan koordinasi GA",
+      "roleCodes": [
+        "HRGA-JNT"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAJNT-06",
+      "title": "Kepatuhan Penggunaan & Penyimpanan Alat Kebersihan",
+      "outcome": "Peralatan tertata rapi di gudang kebersihan seusai pakai.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Inspeksi kerapian alat sesuai standar / Total inspeksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Daftar cek inspeksi GA",
+      "roleCodes": [
+        "HRGA-JNT"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAJNT-07",
+      "title": "Keluhan Resmi Kebersihan atau Kehilangan Perlengkapan Pantry",
+      "outcome": "Menjaga kualitas layanan dan kejujuran kerja.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah keluhan kebersihan berulang dari unit kerja",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Catatan evaluasi HRGA SPV",
+      "roleCodes": [
+        "HRGA-JNT"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAREC-01",
+      "title": "Ketepatan Waktu Pemenuhan Posisi Kosong (Time-to-Fill)",
+      "outcome": "Posisi terisi dalam batas hari SLA yang disepakati.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Posisi terisi tepat SLA / Total lowongan dibuka) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Pelacak rekrutmen bulanan",
+      "roleCodes": [
+        "HRGA-REC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAREC-02",
+      "title": "Tingkat Kesesuaian Kandidat yang Lolos ke Wawancara User",
+      "outcome": "Kandidat hasil penyaringan dinilai relevan oleh kepala unit.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kandidat dinilai sesuai user / Total kandidat wawancara) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Formulir penilaian wawancara user",
+      "roleCodes": [
+        "HRGA-REC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAREC-03",
+      "title": "Tingkat Retensi Karyawan Baru Masa Percobaan 3 Bulan",
+      "outcome": "Kandidat yang direkrut bertahan dan beradaptasi baik.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Karyawan baru lolos 3 bulan / Total karyawan masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 9,
+      "dataSource": "Rekap evaluasi percobaan HRGA",
+      "roleCodes": [
+        "HRGA-REC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAREC-04",
+      "title": "Kecepatan Respons & Penjadwalan Pelamar Masuk",
+      "outcome": "Pelamar potensial dihubungi maksimal 3 hari kerja.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pelamar dihubungi tepat waktu / Total pelamar terseleksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log kanal rekrutmen",
+      "roleCodes": [
+        "HRGA-REC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAREC-05",
+      "title": "Tingkat Penerimaan Penawaran Kerja (Offer Acceptance Rate)",
+      "outcome": "Kandidat terpilih menerima tawaran kerja yang diajukan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Penawaran diterima / Total penawaran resmi dikirim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Catatan offering HRGA",
+      "roleCodes": [
+        "HRGA-REC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAREC-06",
+      "title": "Kelengkapan Berkas Hasil Wawancara & Referensi Kandidat",
+      "outcome": "Setiap kandidat terpilih memiliki catatan seleksi lengkap.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Berkas seleksi lengkap / Total kandidat diterima) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Arsip rekrutmen",
+      "roleCodes": [
+        "HRGA-REC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGAREC-07",
+      "title": "Keluhan Proses Rekrutmen atau Penundaan Wawancara akibat Miskomunikasi",
+      "outcome": "Menjaga citra profesional perusahaan bagi pelamar dan user.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah keluhan atau pembatalan mendadak akibat kelalaian",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Catatan evaluasi HRGA SPV",
+      "roleCodes": [
+        "HRGA-REC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGALGL-01",
+      "title": "Ketepatan Waktu Tinjauan Perjanjian & Kontrak Masuk",
+      "outcome": "Draf perjanjian ditinjau sesuai SLA tanpa menahan bisnis.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kontrak ditinjau tepat SLA / Total kontrak masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Log permintaan tinjauan legal",
+      "roleCodes": [
+        "HRGA-LGL"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGALGL-02",
+      "title": "Keterkinian Izin Usaha & Dokumen Legalitas Perusahaan",
+      "outcome": "Seluruh izin operasional aktif dan diperpanjang sebelum jatuh tempo.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Izin aktif tepat waktu / Total izin wajib perusahaan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 12,
+      "dataSource": "Daftar induk perizinan legal",
+      "roleCodes": [
+        "HRGA-LGL"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGALGL-03",
+      "title": "Kepatuhan Kelengkapan Dokumen Perjanjian Bertanda Tangan",
+      "outcome": "Kontrak aktif tersimpan asli lengkap dengan lampiran sah.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kontrak aktif terarsip lengkap / Total kontrak berjalan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Register arsip kontrak legal",
+      "roleCodes": [
+        "HRGA-LGL"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGALGL-04",
+      "title": "Penyelesaian Masalah Hukum atau Somasi Sesuai Rencana Aksi",
+      "outcome": "Tindak lanjut kasus piutang macet/sengketa berjalan terukur.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kasus tertangani sesuai tenggat / Total kasus aktif) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Laporan status perkara legal",
+      "roleCodes": [
+        "HRGA-LGL"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGALGL-05",
+      "title": "Kualitas Standarisasi Template PKWT, PB, & Perjanjian Kerja Sama",
+      "outcome": "Template diperbarui sesuai regulasi terbaru.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Template terverifikasi mutakhir / Total template aktif) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Daftar dokumen standar legal",
+      "roleCodes": [
+        "HRGA-LGL"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGALGL-06",
+      "title": "Kepatuhan Pendampingan Hukum Hubungan Industrial HRGA",
+      "outcome": "Kasus kedisiplinan atau PHK diproses sesuai ketentuan UU.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kasus sesuai prosedur legal / Total kasus HRGA) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Berita acara konsultasi HRGA-Legal",
+      "roleCodes": [
+        "HRGA-LGL"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-HRGALGL-07",
+      "title": "Denda atau Sanksi Keterlambatan Izin dan Kelalaian Klausul Kontrak",
+      "outcome": "Mencegah kerugian akibat izin kedaluwarsa atau cacat hukum.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah sanksi/izin kedaluwarsa atau sengketa klausul kritis",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "quarterly",
+      "weight": 3,
+      "dataSource": "Laporan audit Direksi",
+      "roleCodes": [
+        "HRGA-LGL"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATMGR-01",
+      "title": "Ketepatan Waktu Penerbitan Laporan Keuangan Bulanan",
+      "outcome": "Laporan tutup buku diterima Direksi sesuai batas tanggal.",
+      "unit": "hari",
+      "direction": "lower-is-better",
+      "formulaDescription": "Selisih hari keterlambatan dari tenggat laporan bulanan (0 = tepat waktu)",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Kalender tutup buku FAT",
+      "roleCodes": [
+        "FAT-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATMGR-02",
+      "title": "Akurasi Proyeksi Arus Kas Mingguan & Bulanan",
+      "outcome": "Ketersediaan dana operasional dan pembayaran terjadwal terjaga.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(1 - |Aktual - Proyeksi| / Proyeksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Laporan kas dan proyeksi FAT",
+      "roleCodes": [
+        "FAT-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATMGR-03",
+      "title": "Kepatuhan Pelaporan & Penyetoran Pajak Tanpa Denda",
+      "outcome": "Seluruh kewajiban SPT masa dan tahunan tepat waktu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kewajiban pajak lapor tepat waktu / Total kewajiban pajak) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Bukti penerimaan elektronik pajak",
+      "roleCodes": [
+        "FAT-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATMGR-04",
+      "title": "Pengendalian Umur Piutang Melebihi Jatuh Tempo (>30 Hari)",
+      "outcome": "Kolektibilitas piutang pelanggan terjaga sehat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Piutang lancar / Total piutang aktif) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Laporan umur piutang FAT",
+      "roleCodes": [
+        "FAT-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATMGR-05",
+      "title": "Ketepatan Verifikasi & Jadwal Pembayaran Kewajiban Usaha",
+      "outcome": "Tidak ada keterlambatan pembayaran vendor yang lolos verifikasi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pembayaran tepat jatuh tempo / Total tagihan terverifikasi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Jadwal AP dan mutasi bank",
+      "roleCodes": [
+        "FAT-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATMGR-06",
+      "title": "Penyelesaian Penilaian Kinerja & Pembinaan Tim FAT",
+      "outcome": "Seluruh SPV dan Admin FAT dievaluasi berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Anggota terevaluasi tepat waktu / Total tim langsung) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Rekap Record KPI FAT",
+      "roleCodes": [
+        "FAT-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATMGR-07",
+      "title": "Temuan Audit Material atau Denda Pajak Perusahaan",
+      "outcome": "Integritas pembukuan dan kepatuhan fiskal terjaga.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah temuan salah saji material atau surat denda pajak",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "quarterly",
+      "weight": 3,
+      "dataSource": "Laporan audit & arsip pajak",
+      "roleCodes": [
+        "FAT-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATADM-01",
+      "title": "Kelengkapan & Kerapian Pengarsipan Dokumen Keuangan",
+      "outcome": "Seluruh bukti transaksi dan surat bank tertata mudah dicari.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bundel dokumen lengkap / Total dokumen diperiksa) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Audit arsip bulanan FAT",
+      "roleCodes": [
+        "FAT-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATADM-02",
+      "title": "Kecepatan Registrasi & Distribusi Berkas Masuk ke Finance Manager",
+      "outcome": "Dokumen tagihan dan memo diteruskan pada hari yang sama.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Berkas diproses hari sama / Total berkas masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Buku register dokumen FAT",
+      "roleCodes": [
+        "FAT-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATADM-03",
+      "title": "Akurasi Rekapitulasi Klaim & Administrasi Pengeluaran Harian",
+      "outcome": "Rekap klaim biaya bebas salah ketik nominal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Rekap tanpa revisi kesalahan hitung / Total rekap) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Rekap klaim administrasi FAT",
+      "roleCodes": [
+        "FAT-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATADM-04",
+      "title": "Ketepatan Pemeriksaan Kelengkapan Tanda Tangan Berkas Persetujuan",
+      "outcome": "Tidak ada berkas cacat tanda tangan lolos ke arsip final.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Berkas lolos tanpa koreksi kelengkapan / Total berkas) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Daftar cek berkas FAT",
+      "roleCodes": [
+        "FAT-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATADM-05",
+      "title": "Ketepatan Waktu Penyiapan Bundel Rekening Koran & Dokumen Audit",
+      "outcome": "Dokumen pendukung tersedia sebelum jadwal tutup buku.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bundel siap sebelum batas waktu / Total jadwal) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Jadwal tutup buku bulanan",
+      "roleCodes": [
+        "FAT-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATADM-06",
+      "title": "Respons Administrasi Koordinasi Lintas Unit FAT",
+      "outcome": "Permintaan salinan bukti bayar/faktur dari unit lain dilayani cepat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Permintaan selesai sesuai SLA / Total permintaan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Log permintaan unit lain",
+      "roleCodes": [
+        "FAT-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATADM-07",
+      "title": "Dokumen Keuangan Hilang atau Salah Pengarsipan",
+      "outcome": "Menjaga keamanan dan kerahasiaan arsip keuangan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus dokumen tidak ditemukan atau salah arsip",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan Finance Manager",
+      "roleCodes": [
+        "FAT-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATFINSPV-01",
+      "title": "Ketertiban Rekonsiliasi Kas & Bank Harian Tim Finance",
+      "outcome": "Saldo kas dan mutasi bank cocok setiap hari kerja.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari kerja terekonsiliasi tuntas / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 12,
+      "dataSource": "Laporan rekonsiliasi bank harian",
+      "roleCodes": [
+        "FAT-FIN-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATFINSPV-02",
+      "title": "Tingkat Kolektibilitas Piutang Jatuh Tempo (AR Collection Rate)",
+      "outcome": "Pembayaran pelanggan tertagih sesuai target termin.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Total AR tertagih tepat termin / Total AR jatuh tempo) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Laporan aging piutang",
+      "roleCodes": [
+        "FAT-FIN-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATFINSPV-03",
+      "title": "Ketepatan Jadwal Pembayaran Utang Usaha (AP)",
+      "outcome": "Tagihan vendor lengkap dibayar sesuai tanggal jatuh tempo.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(AP dibayar tepat waktu / Total AP jatuh tempo) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Jadwal pembayaran AP",
+      "roleCodes": [
+        "FAT-FIN-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATFINSPV-04",
+      "title": "Akurasi Rencana Pembayaran Mingguan Tanpa Revisi Mendadak",
+      "outcome": "Pengajuan dana mingguan sesuai kebutuhan operasional aktual.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Rencana bayar tanpa koreksi besar / Total minggu) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Rencana pembayaran mingguan",
+      "roleCodes": [
+        "FAT-FIN-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATFINSPV-05",
+      "title": "Kecepatan Penyelesaian Konfirmasi Transfer & Selisih Setoran",
+      "outcome": "Transaksi gantung bank diselesaikan maksimal 2 hari kerja.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Selisih selesai <= 2 hari / Total item gantung bank) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Log rekonsiliasi bank",
+      "roleCodes": [
+        "FAT-FIN-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATFINSPV-06",
+      "title": "Kelengkapan Pembinaan & Evaluasi Staf AR/AP",
+      "outcome": "Staf di bawah pengawasan dievaluasi sesuai jadwal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Staf terevaluasi tepat waktu / Total staf AR & AP) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Catatan evaluasi Finance SPV",
+      "roleCodes": [
+        "FAT-FIN-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATFINSPV-07",
+      "title": "Kesalahan Transfer Pembayaran atau Denda Keterlambatan Bank/Vendor",
+      "outcome": "Menjaga akurasi transaksi perbankan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus salah bayar atau denda keterlambatan",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log insiden keuangan",
+      "roleCodes": [
+        "FAT-FIN-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAR-01",
+      "title": "Ketepatan Waktu Penerbitan & Pengiriman Faktur Tagihan",
+      "outcome": "Faktur terbit dan dikirim setelah bukti kirim lengkap diterima.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Faktur terbit sesuai SLA / Total pengiriman bertagihan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Register faktur AR",
+      "roleCodes": [
+        "FAT-AR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAR-02",
+      "title": "Kecepatan Pencatatan Pelunasan Pelanggan (AR Clearing)",
+      "outcome": "Pembayaran masuk tercatat pada hari transaksi yang sama.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Setoran tercatat di hari sama / Total setoran masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 12,
+      "dataSource": "Mutasi bank & buku AR",
+      "roleCodes": [
+        "FAT-AR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAR-03",
+      "title": "Kepatuhan Pengiriman Pengingat Jatuh Tempo Pelanggan",
+      "outcome": "Pengingat dikirim rutin sebelum dan saat tanggal jatuh tempo.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Akun jatuh tempo terkonfirmasi / Total akun jatuh tempo) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log penagihan AR",
+      "roleCodes": [
+        "FAT-AR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAR-04",
+      "title": "Akurasi Rekonsiliasi Saldo Piutang vs Buku Besar Akuntansi",
+      "outcome": "Saldo kartu piutang cocok dengan catatan Accounting.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Periode tanpa selisih AR-GL / Total tutup buku bulanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Berita acara rekonsiliasi bulanan",
+      "roleCodes": [
+        "FAT-AR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAR-05",
+      "title": "Kecepatan Tindak Lanjut Selisih Bayar atau Potongan Klaim Pelanggan",
+      "outcome": "Selisih transfer atau potongan retur diklarifikasi dengan Sales/Operation.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kasus selisih selesai tepat SLA / Total kasus selisih) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Daftar selisih AR",
+      "roleCodes": [
+        "FAT-AR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAR-06",
+      "title": "Kelengkapan Berkas Tukar Faktur & Tanda Terima Pelanggan",
+      "outcome": "Faktur tersimpan lengkap dengan bukti terima pelanggan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Berkas tagihan lengkap / Total faktur diterbitkan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Arsip tukar faktur AR",
+      "roleCodes": [
+        "FAT-AR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAR-07",
+      "title": "Kesalahan Nominal Penagihan atau Salah Alokasi Pembayaran Pelanggan",
+      "outcome": "Menjaga keakuratan saldo piutang tiap pelanggan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah koreksi salah catat pelunasan atau faktur",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log koreksi AR",
+      "roleCodes": [
+        "FAT-AR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAP-01",
+      "title": "Akurasi Verifikasi Tagihan Tiga Pihak (Invoice, PO, Terima Barang)",
+      "outcome": "Tagihan yang diproses bebas dari selisih harga/kuantitas.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Tagihan lolos tanpa koreksi ulang / Total tagihan masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Register verifikasi AP",
+      "roleCodes": [
+        "FAT-AP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAP-02",
+      "title": "Ketepatan Penjadwalan Pembayaran Utang Sesuai Termin",
+      "outcome": "Tagihan lengkap dibayar tepat waktu tanpa melewati jatuh tempo.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Tagihan terbayar tepat waktu / Total tagihan lengkap) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Daftar umur utang AP",
+      "roleCodes": [
+        "FAT-AP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAP-03",
+      "title": "Kecepatan Pencatatan & Pengiriman Bukti Pembayaran",
+      "outcome": "Bukti transfer dicatat dan dikirim ke vendor maksimal H+1.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pembayaran tercatat & terkirim <= H+1 / Total pembayaran) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log bukti transfer AP",
+      "roleCodes": [
+        "FAT-AP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAP-04",
+      "title": "Akurasi Rekonsiliasi Saldo Utang Usaha vs Buku Besar",
+      "outcome": "Saldo kartu utang sesuai dengan catatan Accounting.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bulan tanpa selisih AP-GL / Total bulan berjalan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Rekonsiliasi AP bulanan",
+      "roleCodes": [
+        "FAT-AP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAP-05",
+      "title": "Kelengkapan Faktur Pajak & Bukti Potong dalam Berkas AP",
+      "outcome": "Setiap tagihan jasa/barang kena pajak dilengkapi dokumen fiskal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Berkas lengkap pajak / Total tagihan kena pajak) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Daftar cek berkas AP-Tax",
+      "roleCodes": [
+        "FAT-AP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAP-06",
+      "title": "Kecepatan Pengembalian & Klarifikasi Berkas Vendor Tidak Lengkap",
+      "outcome": "Vendor mendapat pemberitahuan kekurangan berkas dengan cepat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Klarifikasi disampaikan <= 2 hari / Total berkas kurang) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Log penerimaan tagihan",
+      "roleCodes": [
+        "FAT-AP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATAP-07",
+      "title": "Pembayaran Ganda (Double Payment) atau Salah Rekening Tujuan",
+      "outcome": "Mencegah kesalahan transfer dana perusahaan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus pembayaran ganda atau salah tujuan",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan audit bank & AP",
+      "roleCodes": [
+        "FAT-AP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACCSPV-01",
+      "title": "Ketepatan Jadwal Penyelesaian Tutup Buku Akuntansi Bulanan",
+      "outcome": "Draf laporan keuangan tersedia tepat tanggal cut-off.",
+      "unit": "hari",
+      "direction": "lower-is-better",
+      "formulaDescription": "Hari keterlambatan dari jadwal tutup buku internal (0 = tepat waktu)",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Kalender tutup buku Accounting",
+      "roleCodes": [
+        "FAT-ACC-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACCSPV-02",
+      "title": "Akurasi Rekonsiliasi Akun Neraca (Kas, AR, AP, Persediaan, Aset)",
+      "outcome": "Seluruh akun neraca didukung rincian saldo yang cocok.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Akun neraca terekonsiliasi bersih / Total akun neraca utama) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Kertas kerja tutup buku",
+      "roleCodes": [
+        "FAT-ACC-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACCSPV-03",
+      "title": "Kepatuhan Peninjauan & Persetujuan Jurnal Harian Tepat Waktu",
+      "outcome": "Jurnal transaksi operasional diverifikasi rutin setiap minggu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Minggu tanpa tunggakan review jurnal / Total minggu) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log review jurnal sistem",
+      "roleCodes": [
+        "FAT-ACC-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACCSPV-04",
+      "title": "Akurasi Pencatatan Nilai Persediaan & HPP Bersama Logistik",
+      "outcome": "Selisih stok opname dan mutasi tercatat rapi dengan persetujuan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Periode rekonsiliasi stok selesai tuntas / Total siklus opname) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 9,
+      "dataSource": "Berita acara opname LOG-FAT",
+      "roleCodes": [
+        "FAT-ACC-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACCSPV-05",
+      "title": "Kualitas Kesiapan Data Audit & Permintaan Klarifikasi Auditor",
+      "outcome": "Permintaan data audit terpenuhi lengkap dan tepat jadwal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Dokumen audit tersedia sesuai tenggat / Total permintaan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "annual",
+      "weight": 6,
+      "dataSource": "Daftar permintaan audit (PBC)",
+      "roleCodes": [
+        "FAT-ACC-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACCSPV-06",
+      "title": "Pelaksanaan Pembinaan & Evaluasi Accounting Staff",
+      "outcome": "Kinerja staf akuntansi dipantau dan dibina teratur.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Sesi evaluasi terlaksana tepat waktu / Total periode) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Catatan evaluasi Accounting SPV",
+      "roleCodes": [
+        "FAT-ACC-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACCSPV-07",
+      "title": "Temuan Koreksi Jurnal Material Setelah Laporan Terbit",
+      "outcome": "Menjaga akurasi laporan manajemen.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah jurnal koreksi material pasca-tutup buku",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Log revisi laporan keuangan",
+      "roleCodes": [
+        "FAT-ACC-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACC-01",
+      "title": "Ketepatan Waktu Penjurnalan Transaksi Keuangan Harian",
+      "outcome": "Transaksi harian dibukukan tidak tertunda melewati H+1.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Transaksi terjurnal tepat waktu / Total transaksi masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 12,
+      "dataSource": "Log penjurnalan sistem",
+      "roleCodes": [
+        "FAT-ACC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACC-02",
+      "title": "Akurasi Pengkodean Akun (Chart of Accounts) pada Jurnal",
+      "outcome": "Pembebanan pos akun biaya dan aset sesuai standar.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jurnal tanpa koreksi pos akun / Total jurnal diperiksa) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Catatan review Accounting SPV",
+      "roleCodes": [
+        "FAT-ACC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACC-03",
+      "title": "Ketepatan Penyiapan Kertas Kerja Aset Tetap & Akrual Bulanan",
+      "outcome": "Daftar penyusutan dan biaya akrual siap sebelum tanggal cut-off.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kertas kerja siap tepat jadwal / Total jadwal tutup buku) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Checklist tutup buku bulanan",
+      "roleCodes": [
+        "FAT-ACC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACC-04",
+      "title": "Akurasi Pencatatan Rekonsiliasi Kas Kecil & Uang Muka",
+      "outcome": "Seluruh bukti kas kecil dan uang muka terekonsiliasi bersih.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Periode tanpa selisih gantung kas kecil / Total bulan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Buku kas kecil & uang muka",
+      "roleCodes": [
+        "FAT-ACC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACC-05",
+      "title": "Kelengkapan Bukti Pendukung pada Setiap Bundel Jurnal",
+      "outcome": "Setiap nomor jurnal memiliki bukti transaksi asli terlampir.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jurnal berbukti lengkap / Total sampel audit jurnal) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Audit arsip jurnal bulanan",
+      "roleCodes": [
+        "FAT-ACC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACC-06",
+      "title": "Dukungan Rekonsiliasi Mutasi Persediaan Harian/Bulanan",
+      "outcome": "Data pembukuan stok selaras dengan laporan mutasi logistik.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bulan selaras tanpa selisih tak terjelaskan / Total bulan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Laporan stok LOG vs GL",
+      "roleCodes": [
+        "FAT-ACC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATACC-07",
+      "title": "Salah Input Nominal atau Duplikasi Pembukuan Jurnal",
+      "outcome": "Menjaga kebersihan dan keandalan buku besar.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kesalahan input nominal atau duplikasi jurnal",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log koreksi Accounting SPV",
+      "roleCodes": [
+        "FAT-ACC"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAXSPV-01",
+      "title": "Ketepatan Waktu Pelaporan & Penyetoran Seluruh SPT Pajak",
+      "outcome": "SPT PPN, PPh 21, 23, dan 4(2) dilaporkan sebelum batas waktu UU.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(SPT tepat waktu / Total SPT wajib lapor) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Arsip BPE & NTPN pajak",
+      "roleCodes": [
+        "FAT-TAX-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAXSPV-02",
+      "title": "Akurasi Rekonsiliasi Omzet & Biaya Pembukuan vs SPT Pajak",
+      "outcome": "Tidak ada selisih tak terjelaskan antara pembukuan dan SPT.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bulan terekonsiliasi bersih / Total bulan berjalan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Kertas kerja ekualisasi pajak",
+      "roleCodes": [
+        "FAT-TAX-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAXSPV-03",
+      "title": "Optimalisasi Pengkreditan Faktur Pajak Masukan Sah",
+      "outcome": "Seluruh faktur pajak masukan yang memenuhi syarat dikreditkan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Faktur masukan sah terkreditkan / Total faktur masukan sah) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Rekap faktur pajak masukan",
+      "roleCodes": [
+        "FAT-TAX-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAXSPV-04",
+      "title": "Kecepatan Tindak Lanjut Klarifikasi atau Surat Imbauan Pajak",
+      "outcome": "Respons surat kantor pajak disiapkan dalam tenggat resmi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Klarifikasi dijawab tepat tenggat / Total surat diterima) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Register korespondensi KPP",
+      "roleCodes": [
+        "FAT-TAX-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAXSPV-05",
+      "title": "Kepatuhan Penerapan Tarif Pemotongan PPh pada Transaksi Jasa/Sewa",
+      "outcome": "Transaksi objek PPh dipotong sesuai ketentuan terbaru.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Transaksi terpotong tepat tarif / Total transaksi objek PPh) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Sampel audit bukti potong",
+      "roleCodes": [
+        "FAT-TAX-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAXSPV-06",
+      "title": "Pembinaan & Evaluasi Ketelitian Tax Staff",
+      "outcome": "Tax Staff dibina dan dievaluasi secara berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Evaluasi terlaksana tepat jadwal / Total periode) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Catatan evaluasi Tax SPV",
+      "roleCodes": [
+        "FAT-TAX-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAXSPV-07",
+      "title": "Sanksi Administrasi atau Denda Keterlambatan Pajak",
+      "outcome": "Nihil denda akibat kelalaian lapor atau setor.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah surat tagihan denda/bunga pajak akibat kelalaian",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Arsip STP pajak perusahaan",
+      "roleCodes": [
+        "FAT-TAX-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAX-01",
+      "title": "Ketepatan Waktu Penerbitan Faktur Pajak Keluaran",
+      "outcome": "Faktur pajak dibuat sesuai tanggal transaksi penyerahan barang/faktur.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Faktur pajak terbit tepat waktu / Total faktur wajib pajak) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Register e-Faktur keluaran",
+      "roleCodes": [
+        "FAT-TAX"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAX-02",
+      "title": "Akurasi Input Data NPWP, DPP, & PPN pada Faktur/Bukti Potong",
+      "outcome": "Nihil faktur pengganti atau pembatalan karena salah ketik.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Dokumen pajak tanpa pembatalan salah ketik / Total terbit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Log faktur pengganti/batal",
+      "roleCodes": [
+        "FAT-TAX"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAX-03",
+      "title": "Ketepatan Verifikasi Kelengkapan Faktur Pajak Masukan Vendor",
+      "outcome": "Faktur masukan dipastikan sah dan terbaca sebelum pembayaran.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Faktur masukan tervalidasi / Total faktur masukan diterima) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Rekap verifikasi AP-Tax",
+      "roleCodes": [
+        "FAT-TAX"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAX-04",
+      "title": "Ketepatan Waktu Penyiapan Kode Billing Sebelum Tanggal Jatuh Tempo",
+      "outcome": "Billing siap minimal H-2 sebelum batas penyetoran.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Billing siap tepat waktu / Total jenis pajak bulanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Kalender setor pajak",
+      "roleCodes": [
+        "FAT-TAX"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAX-05",
+      "title": "Kecepatan Pengiriman Bukti Potong PPh ke Pemasok/Mitra",
+      "outcome": "Bukti potong terkirim rutin setelah pelaporan masa selesai.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bukti potong terkirim tepat waktu / Total bukti potong) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log pengiriman bukti potong",
+      "roleCodes": [
+        "FAT-TAX"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAX-06",
+      "title": "Kelengkapan Arsip NTPN, BPE, & Kertas Kerja Pajak Bulanan",
+      "outcome": "Seluruh bukti setor dan lapor terarsip rapi tiap bulan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bulan berarsip lengkap / Total bulan berjalan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Checklist arsip pajak",
+      "roleCodes": [
+        "FAT-TAX"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-FATTAX-07",
+      "title": "Faktur Pajak Cacat atau Ditolak akibat Kelalaian Validasi",
+      "outcome": "Menjaga keabsahan administrasi faktur pajak.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah faktur pajak ditolak/kedaluwarsa karena kelalaian",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan koreksi Tax SPV",
+      "roleCodes": [
+        "FAT-TAX"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGMGR-01",
+      "title": "Ketepatan Pengiriman Penuh & Tepat Waktu (OTIF)",
+      "outcome": "Pesanan pelanggan terkirim lengkap sesuai jadwal SLA.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pengiriman tepat waktu & lengkap / Total pengiriman) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Laporan OTIF distribusi",
+      "roleCodes": [
+        "LOG-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGMGR-02",
+      "title": "Akurasi Persediaan Fisik vs Sistem pada Stok Opname",
+      "outcome": "Selisih stok gudang terjaga minimal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Nilai item cocok / Total nilai persediaan opname) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 12,
+      "dataSource": "Berita acara stok opname",
+      "roleCodes": [
+        "LOG-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGMGR-03",
+      "title": "Efisiensi Rasio Biaya Logistik terhadap Nilai Penjualan",
+      "outcome": "Biaya armada, BBM, dan ekspedisi berada dalam pagu anggaran.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Anggaran logistik / Realisasi biaya logistik) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Laporan biaya logistik FAT-LOG",
+      "roleCodes": [
+        "LOG-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGMGR-04",
+      "title": "Tingkat Utilisasi Kapasitas Armada Pengiriman",
+      "outcome": "Rute dan muatan truk teroptimasi setiap hari.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kapasitas muat terpakai / Kapasitas siap operasi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Rekap muat armada harian",
+      "roleCodes": [
+        "LOG-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGMGR-05",
+      "title": "Tingkat Barang Rusak atau Kadaluwarsa di Gudang (Shrinkage)",
+      "outcome": "Kualitas penyimpanan dan rotasi stok FEFO/FIFO terjaga.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(1 - Nilai rusak/selisih / Total nilai stok) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Laporan penyusutan barang",
+      "roleCodes": [
+        "LOG-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGMGR-06",
+      "title": "Penyelesaian Pembinaan & Evaluasi Tim Logistik",
+      "outcome": "SPV dan personel logistik dievaluasi berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Evaluasi terlaksana tepat jadwal / Total periode) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Rekap Record KPI LOG",
+      "roleCodes": [
+        "LOG-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGMGR-07",
+      "title": "Kecelakaan Kerja Gudang atau Armada Berat",
+      "outcome": "Keselamatan kerja gudang dan pengiriman tetap terjaga.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah insiden keselamatan kerja serius di area logistik",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Log K3 logistik & HRGA",
+      "roleCodes": [
+        "LOG-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSPV-01",
+      "title": "Ketepatan Keberangkatan Armada Pengiriman Pagi Sesuai Jadwal",
+      "outcome": "Armada berangkat sesuai jam cut-off agar pengiriman tuntas.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Armada berangkat tepat jam / Total jadwal rute) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 12,
+      "dataSource": "Log gate keberangkatan gudang",
+      "roleCodes": [
+        "LOG-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSPV-02",
+      "title": "Kepatuhan Penyelesaian Pengiriman Harian Tanpa Tertunda",
+      "outcome": "Order terjadwal hari itu selesai dikirim kecuali kendala sah.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order terkirim sesuai jadwal / Total order terjadwal) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Rekap surat jalan kembali",
+      "roleCodes": [
+        "LOG-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSPV-03",
+      "title": "Akurasi Hasil Cycle Count & Stok Opname Tim Gudang",
+      "outcome": "Catatan kartu/sistem stok selaras dengan jumlah fisik rak.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(SKU cocok 100% / Total SKU dihitung) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Log cycle count mingguan",
+      "roleCodes": [
+        "LOG-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSPV-04",
+      "title": "Kecepatan Proses Penerimaan & Penataan Barang Masuk Gudang",
+      "outcome": "Barang datang diperiksa dan masuk rak pada hari yang sama.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Penerimaan tertata hari sama / Total kedatangan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Register penerimaan gudang",
+      "roleCodes": [
+        "LOG-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSPV-05",
+      "title": "Kepatuhan K3 & Kerapian Area Gudang (5R)",
+      "outcome": "Jalur forklift, palet, dan APAR selalu bebas hambatan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Inspeksi 5R memenuhi standar / Total inspeksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Daftar cek 5R gudang",
+      "roleCodes": [
+        "LOG-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSPV-06",
+      "title": "Kelengkapan Penilaian & Briefing Tim Lapangan",
+      "outcome": "Staf, Checker, Helper, dan Driver terbina teratur.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Sesi evaluasi terlaksana / Total jadwal) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Catatan evaluasi LOG SPV",
+      "roleCodes": [
+        "LOG-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSPV-07",
+      "title": "Kesalahan Muat atau Surat Jalan Kembali Tidak Lengkap",
+      "outcome": "Mencegah salah kirim barang dan hilangnya bukti terima.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus salah kirim atau surat jalan tanpa tanda terima",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Log retur & selisih kirim",
+      "roleCodes": [
+        "LOG-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSTF-01",
+      "title": "Kecepatan Input Mutasi Barang Masuk & Keluar di Sistem",
+      "outcome": "Seluruh mutasi dicatat pada hari transaksi yang sama.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Transaksi terinput hari sama / Total transaksi gudang) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 15,
+      "dataSource": "Log transaksi sistem stok",
+      "roleCodes": [
+        "LOG-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSTF-02",
+      "title": "Akurasi Kesesuaian Dokumen Surat Jalan vs Picking List",
+      "outcome": "Tidak ada salah ketik item, jumlah, atau alamat kirim.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Surat jalan bebas koreksi / Total surat jalan terbit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Register surat jalan gudang",
+      "roleCodes": [
+        "LOG-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSTF-03",
+      "title": "Ketepatan Penyerahan Surat Jalan Bertanda Tangan ke Admin/AR",
+      "outcome": "Surat jalan kembali diserahkan tepat waktu agar faktur segera terbit.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Surat jalan diserah <= H+1 / Total pengiriman selesai) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Serah terima surat jalan ke AR",
+      "roleCodes": [
+        "LOG-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSTF-04",
+      "title": "Akurasi Rekonsiliasi Laporan Stok Harian vs Hasil Cycle Count",
+      "outcome": "Selisih catatan sistem terhadap fisik ditelusuri tuntas.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari kerja tanpa selisih tak terjelaskan / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Laporan rekonsiliasi stok",
+      "roleCodes": [
+        "LOG-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSTF-05",
+      "title": "Kelengkapan Dokumen Penerimaan Barang & Berita Acara Selisih",
+      "outcome": "Setiap kedatangan barang dilengkapi dokumen sah.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Penerimaan berdokumen lengkap / Total penerimaan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Arsip penerimaan gudang",
+      "roleCodes": [
+        "LOG-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSTF-06",
+      "title": "Ketepatan Pembaruan Daftar Stok Mendekati Kedaluwarsa (FEFO)",
+      "outcome": "Laporan stok near-expiry dilaporkan berkala ke SPV/Operation.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Laporan FEFO terbit sesuai jadwal / Total jadwal bulanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Laporan pantau kadaluwarsa",
+      "roleCodes": [
+        "LOG-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGSTF-07",
+      "title": "Kehilangan Surat Jalan Asli atau Salah Input Saldo Stok",
+      "outcome": "Menjaga integritas bukti serah terima pengiriman.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus surat jalan hilang atau salah input saldo",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Log koreksi LOG SPV",
+      "roleCodes": [
+        "LOG-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGTRK-01",
+      "title": "Tingkat Penyelesaian Pengiriman Rute Sesuai Jadwal Harian",
+      "outcome": "Seluruh titik kirim pada rute terselesaikan tepat waktu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Titik terkirim tepat hari / Total titik rute ditugaskan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Log rute dan surat jalan",
+      "roleCodes": [
+        "LOG-TRK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGTRK-02",
+      "title": "Keutuhan & Kelengkapan Surat Jalan Bertanda Tangan Kembali",
+      "outcome": "Semua surat jalan kembali berstempel/tanda tangan sah penerima.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Surat jalan kembali sah / Total pengiriman selesai) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Serah terima dokumen ke LOG Staff",
+      "roleCodes": [
+        "LOG-TRK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGTRK-03",
+      "title": "Kepatuhan Pemeriksaan Harian & Perawatan Truk (P2H)",
+      "outcome": "Daftar cek kelaikan truk diisi lengkap setiap pagi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari kerja dengan P2H lengkap / Total hari tugas) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 9,
+      "dataSource": "Kartu P2H armada truk",
+      "roleCodes": [
+        "LOG-TRK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGTRK-04",
+      "title": "Keutuhan Barang Selama Pengiriman Tanpa Rusak/Kurang",
+      "outcome": "Muatan terjaga dari benturan, hujan, dan kehilangan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pengiriman tanpa klaim rusak/hilang / Total pengiriman) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Log klaim pengiriman",
+      "roleCodes": [
+        "LOG-TRK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGTRK-05",
+      "title": "Ketepatan Laporan Pengeluaran BBM, Tol, & Parkir",
+      "outcome": "Nota biaya perjalanan sesuai rute dan standar pemakaian BBM.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Rute dengan laporan biaya akurat / Total rute) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Rekap klaim biaya armada",
+      "roleCodes": [
+        "LOG-TRK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGTRK-06",
+      "title": "Pelanggaran Lalu Lintas, Keterlambatan Pagi, atau Keluhan Pelanggan",
+      "outcome": "Disiplin waktu berangkat dan sopan melayani penerima barang.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah pelanggaran lalu lintas atau keluhan sikap di pelanggan",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Catatan evaluasi LOG SPV",
+      "roleCodes": [
+        "LOG-TRK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGTRK-07",
+      "title": "Kecelakaan atau Kerusakan Truk akibat Kelalaian Pengemudi",
+      "outcome": "Menjaga keselamatan berkendara angkutan barang.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah insiden kecelakaan akibat kelalaian",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan insiden HRGA-LOG",
+      "roleCodes": [
+        "LOG-TRK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGHLP-01",
+      "title": "Kecepatan & Ketepatan Penyelesaian Bongkar Muat Sesuai Jadwal",
+      "outcome": "Proses muat pagi dan bongkar barang berjalan tepat waktu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jadwal muat/bongkar selesai tepat waktu / Total jadwal) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Log aktivitas muat gudang",
+      "roleCodes": [
+        "LOG-HLP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGHLP-02",
+      "title": "Tingkat Keamanan Penanganan Barang Tanpa Kerusakan Fisik",
+      "outcome": "Barang tidak jatuh, tertindih salah, atau rusak saat bongkar muat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Aktivitas bongkar muat tanpa barang rusak / Total aktivitas) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Catatan kerusakan gudang/kirim",
+      "roleCodes": [
+        "LOG-HLP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGHLP-03",
+      "title": "Akurasi Pengambilan & Penyusunan Barang Sesuai Rak/Rute",
+      "outcome": "Barang diambil sesuai jenis/batch dan disusun sesuai urutan turun.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Muatan sesuai urutan & SKU / Total order dimuat) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Verifikasi Checker gudang",
+      "roleCodes": [
+        "LOG-HLP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGHLP-04",
+      "title": "Kepatuhan Kehadiran & Kesiapan Kerja Shift Gudang",
+      "outcome": "Hadir tepat waktu untuk persiapan muat pagi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari hadir tepat waktu / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Rekap absensi & log briefing",
+      "roleCodes": [
+        "LOG-HLP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGHLP-05",
+      "title": "Kepatuhan Penggunaan APD & Aturan Keselamatan Gudang",
+      "outcome": "Memakai sepatu keselamatan/sarung tangan saat bongkar muat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari inspeksi patuh APD / Total hari inspeksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Daftar cek K3 gudang",
+      "roleCodes": [
+        "LOG-HLP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGHLP-06",
+      "title": "Kerapian Penataan Rak & Area Kerja Seusai Bongkar Muat",
+      "outcome": "Palet kosong, plastik, dan area loading kembali rapi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari area kerja rapi sesuai standar / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Inspeksi harian LOG SPV",
+      "roleCodes": [
+        "LOG-HLP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGHLP-07",
+      "title": "Keluhan Sikap Layanan di Pelanggan atau Kelalaian Muat Barang",
+      "outcome": "Menjaga sikap sopan dan ketelitian kerja.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah keluhan pelanggan atau kelalaian barang tertinggal",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Catatan evaluasi LOG SPV",
+      "roleCodes": [
+        "LOG-HLP"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGCHK-01",
+      "title": "Akurasi Pemeriksaan Barang Keluar (Nihil Salah Kirim / Kurang)",
+      "outcome": "Barang yang lolos verifikasi Checker sesuai 100% dengan surat jalan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pengiriman bebas selisih kirim / Total pengiriman diperiksa) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Log komplain & retur kirim",
+      "roleCodes": [
+        "LOG-CHK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGCHK-02",
+      "title": "Akurasi Pemeriksaan Barang Masuk & Retur Pelanggan",
+      "outcome": "Ketidaksesuaian jumlah atau kondisi rusak terdeteksi saat penerimaan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Penerimaan & retur terverifikasi akurat / Total transaksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Berita acara terima/retur",
+      "roleCodes": [
+        "LOG-CHK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGCHK-03",
+      "title": "Kepatuhan Pelaksanaan Cycle Count Harian Sesuai Target SKU",
+      "outcome": "Jumlah SKU terjadwal dihitung tuntas setiap hari kerja.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(SKU terhitung sesuai jadwal / Total target SKU harian) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 9,
+      "dataSource": "Jadwal cycle count gudang",
+      "roleCodes": [
+        "LOG-CHK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGCHK-04",
+      "title": "Kecepatan Penyelesaian Pemeriksaan Muatan Sebelum Cut-Off",
+      "outcome": "Verifikasi muat tidak menghambat jadwal keberangkatan truk.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pemeriksaan selesai sebelum jam berangkat / Total trip) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log loading gudang",
+      "roleCodes": [
+        "LOG-CHK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGCHK-05",
+      "title": "Kepatuhan Verifikasi Batch & Tanggal Kedaluwarsa (FEFO)",
+      "outcome": "Tidak ada barang kedaluwarsa atau salah batch lolos pengiriman.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pengiriman sesuai aturan FEFO / Total sampel verifikasi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Audit kualitas keluar gudang",
+      "roleCodes": [
+        "LOG-CHK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGCHK-06",
+      "title": "Ketelitian Pencatatan Kondisi Kemasan & Berita Acara Selisih",
+      "outcome": "Setiap temuan selisih/rusak tercatat rinci beserta bukti.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Temuan tercatat lengkap / Total temuan selisih) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Arsip daftar cek Checker",
+      "roleCodes": [
+        "LOG-CHK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-LOGCHK-07",
+      "title": "Barang Salah Item/Jumlah Lolos Pengiriman Setelah Diperiksa Checker",
+      "outcome": "Menjaga fungsi kontrol kualitas terakhir sebelum barang keluar.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus salah kirim yang lolos verifikasi Checker",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan koreksi LOG SPV",
+      "roleCodes": [
+        "LOG-CHK"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSPV-01",
+      "title": "Ketersediaan Sistem & Jaringan Operasional (System Uptime)",
+      "outcome": "Server, jaringan kantor, dan aplikasi inti beroperasi stabil.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jam operasional tanpa downtime kritis / Total jam kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Log pantau jaringan & server",
+      "roleCodes": [
+        "IT-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSPV-02",
+      "title": "Kepatuhan Keberhasilan Backup & Uji Pemulihan Data",
+      "outcome": "Cadangan data harian terlaksana dan teruji dapat dipulihkan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jadwal backup & uji pulih sukses / Total jadwal) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Log verifikasi backup IT",
+      "roleCodes": [
+        "IT-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSPV-03",
+      "title": "Tingkat Penyelesaian Tiket Gangguan IT Tim Sesuai SLA",
+      "outcome": "Keluhan pengguna ditangani sesuai target waktu prioritas.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Tiket selesai tepat SLA / Total tiket masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Sistem pelacakan tiket IT",
+      "roleCodes": [
+        "IT-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSPV-04",
+      "title": "Ketepatan Waktu Penyelesaian Milestone Proyek IT Development",
+      "outcome": "Pengembangan aplikasi internal sesuai jadwal yang disetujui.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Milestone rilis tepat jadwal / Total milestone) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 9,
+      "dataSource": "Papan proyek pengembangan IT",
+      "roleCodes": [
+        "IT-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSPV-05",
+      "title": "Kepatuhan Pengendalian Akses Pengguna & Keamanan Perangkat",
+      "outcome": "Audit akun non-aktif karyawan keluar dan antivirus berjalan tertib.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Audit keamanan tanpa temuan kritis / Total audit bulanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Checklist keamanan akses IT",
+      "roleCodes": [
+        "IT-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSPV-06",
+      "title": "Pembinaan & Penilaian Kinerja IT Staff dan IT Development",
+      "outcome": "Tim IT dievaluasi berkala sesuai target kerja.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Anggota tim terevaluasi tepat waktu / Total anggota tim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Rekap Record KPI IT",
+      "roleCodes": [
+        "IT-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSPV-07",
+      "title": "Insiden Kehilangan Data atau Pelanggaran Keamanan Sistem Kritis",
+      "outcome": "Menjaga kelangsungan bisnis dan kerahasiaan data perusahaan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah insiden kebocoran/kehilangan data kritis",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan insiden IT ke Direksi",
+      "roleCodes": [
+        "IT-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSTF-01",
+      "title": "Kecepatan Respons Awal Tiket Gangguan Pengguna (Response Time)",
+      "outcome": "Permintaan bantuan pengguna ditanggapi dalam batas SLA.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Tiket direspons tepat waktu / Total tiket masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Log helpdesk IT",
+      "roleCodes": [
+        "IT-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSTF-02",
+      "title": "Tingkat Penyelesaian Tiket Teknis Sesuai Target Waktu",
+      "outcome": "Gangguan PC, printer, dan jaringan diselesaikan tuntas.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Tiket selesai tepat SLA / Total tiket ditangani) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Sistem tiket IT",
+      "roleCodes": [
+        "IT-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSTF-03",
+      "title": "Kepatuhan Jadwal Pemeliharaan Preventif Perangkat & Printer",
+      "outcome": "Perangkat operasional dibersihkan dan diperiksa rutin.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Perangkat dirawat sesuai jadwal / Total perangkat terjadwal) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Jadwal perawatan hardware IT",
+      "roleCodes": [
+        "IT-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSTF-04",
+      "title": "Akurasi Pencatatan & Pelabelan Inventaris Perangkat IT",
+      "outcome": "Lokasi, pengguna, dan spesifikasi perangkat cocok dengan register.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Aset IT cocok dengan register / Total aset diperiksa) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 9,
+      "dataSource": "Register aset IT",
+      "roleCodes": [
+        "IT-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSTF-05",
+      "title": "Ketepatan Waktu Penyiapan Akun & Perangkat Karyawan Baru",
+      "outcome": "PC dan akses dasar siap sebelum hari pertama karyawan masuk.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Onboarding IT siap tepat waktu / Total karyawan baru) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Koordinasi HRGA-IT",
+      "roleCodes": [
+        "IT-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSTF-06",
+      "title": "Tingkat Kepuasan Layanan Dukungan Pengguna Internal",
+      "outcome": "Masalah selesai tanpa keluhan berulang pada kasus yang sama.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Tiket selesai tanpa dibuka ulang / Total tiket selesai) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log tiket dibuka ulang",
+      "roleCodes": [
+        "IT-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITSTF-07",
+      "title": "Keterlambatan Penonaktifan Akses Karyawan Keluar atau Kelalaian Aset",
+      "outcome": "Menjaga keamanan akun dan kelengkapan perangkat kerja.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah akun keluar telat dinonaktifkan atau aset hilang",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Audit akses HRGA-IT",
+      "roleCodes": [
+        "IT-STF"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITDEV-01",
+      "title": "Ketepatan Waktu Penyelesaian Fitur Sesuai Jadwal Sprint/Rilis",
+      "outcome": "Tugas pengembangan selesai sesuai estimasi yang disepakati.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Item selesai tepat target rilis / Total item komitmen) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Papan backlog pengembangan IT",
+      "roleCodes": [
+        "IT-DEV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITDEV-02",
+      "title": "Kualitas Rilis Aplikasi Tanpa Bug Kritis di Produksi",
+      "outcome": "Fitur baru berjalan stabil tanpa mengganggu operasional pengguna.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Rilis tanpa rollback/bug kritis / Total rilis produksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Log rilis & insiden aplikasi",
+      "roleCodes": [
+        "IT-DEV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITDEV-03",
+      "title": "Kecepatan Perbaikan Bug Operasional Dilaporkan Pengguna",
+      "outcome": "Bug berdampak operasional ditangani sesuai SLA prioritas.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bug selesai tepat SLA / Total laporan bug valid) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Pelacak isu pengembangan IT",
+      "roleCodes": [
+        "IT-DEV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITDEV-04",
+      "title": "Cakupan Pengujian Otomatis & Validasi Sebelum Deploy",
+      "outcome": "Setiap perubahan logika inti dilengkapi uji dan lolos typecheck/build.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Rilis lolos seluruh suite uji & build / Total rilis) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Log pengujian & build sistem",
+      "roleCodes": [
+        "IT-DEV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITDEV-05",
+      "title": "Kelengkapan Dokumentasi Teknis & Panduan Fitur Baru",
+      "outcome": "Perubahan skema data dan penggunaan fitur terdokumentasi jelas.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Fitur dengan dokumentasi lengkap / Total fitur dirilis) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Repositori dokumentasi IT",
+      "roleCodes": [
+        "IT-DEV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITDEV-06",
+      "title": "Ketersediaan & Performa Aplikasi Internal Terpelihara",
+      "outcome": "Waktu muat dan respons halaman tetap cepat bagi pengguna.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pengecekan performa memenuhi ambang / Total audit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log pantau aplikasi",
+      "roleCodes": [
+        "IT-DEV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-ITDEV-07",
+      "title": "Celah Keamanan Input atau Kesalahan Migrasi Data di Produksi",
+      "outcome": "Melindungi integritas data dan keamanan sistem internal.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah temuan celah keamanan kritis atau kehilangan data migrasi",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Audit teknis IT SPV",
+      "roleCodes": [
+        "IT-DEV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSMGR-01",
+      "title": "Tingkat Pemenuhan SLA Pemrosesan Pesanan Lintas Kanal",
+      "outcome": "Pesanan TO, Modern Outlet, dan E-Commerce terproses tepat waktu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pesanan terproses sesuai SLA / Total pesanan masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Laporan kinerja order Operation",
+      "roleCodes": [
+        "OPS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSMGR-02",
+      "title": "Pengendalian Rasio Retur Operasional akibat Kesalahan Proses",
+      "outcome": "Kesalahan faktur, salah input order, dan keterlambatan kirim minimal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(1 - Order retur salah proses / Total order dikirim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Rekap alasan retur bulanan",
+      "roleCodes": [
+        "OPS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSMGR-03",
+      "title": "Akurasi Sinkronisasi Data Order vs Penjualan & Persediaan",
+      "outcome": "Nihil selisih pesanan menggantung antara Sales, Operation, dan Logistik.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Periode rekonsiliasi order bersih / Total minggu) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Laporan rekonsiliasi OPS-LOG",
+      "roleCodes": [
+        "OPS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSMGR-04",
+      "title": "Kecepatan Penyelesaian Eskalasi Kendala Pelanggan & Marketplace",
+      "outcome": "Kendala stok, retur, atau klaim akun diselesaikan cepat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Eskalasi selesai sesuai SLA / Total eskalasi masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Log eskalasi Operation Manager",
+      "roleCodes": [
+        "OPS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSMGR-05",
+      "title": "Kepatuhan Administrasi & Pengarsipan Dokumen Operasional",
+      "outcome": "Seluruh catatan order batal, retur, dan berita acara tertib.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Audit arsip operasional memenuhi standar / Total audit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Audit internal Operation",
+      "roleCodes": [
+        "OPS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSMGR-06",
+      "title": "Penyelesaian Evaluasi & Pembinaan Tim Operation",
+      "outcome": "Admin Operation, E-Commerce Helper, dan Operation SPV dinilai berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Anggota terevaluasi tepat jadwal / Total tim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Rekap Record KPI OPS",
+      "roleCodes": [
+        "OPS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSMGR-07",
+      "title": "Kegagalan Pemenuhan Kontrak SLA Kanal Modern Outlet / E-Commerce",
+      "outcome": "Menghindari penalti pembatalan otomatis atau denda gerai.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus penalti SLA kanal utama",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan penalti & evaluasi Direksi",
+      "roleCodes": [
+        "OPS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSADM-01",
+      "title": "Ketepatan Waktu Penyampaian Laporan Harian Operasional",
+      "outcome": "Rekap gabungan seluruh kanal diterima Operation Manager tepat jam.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Laporan terbit tepat waktu / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 15,
+      "dataSource": "Log pengiriman laporan harian",
+      "roleCodes": [
+        "OPS-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSADM-02",
+      "title": "Akurasi Data Kompilasi Pesanan, Backlog, & Retur",
+      "outcome": "Angka rekap konsisten dengan data transaksi masing-masing kanal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Laporan tanpa revisi kesalahan hitung / Total laporan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Verifikasi Operation Manager",
+      "roleCodes": [
+        "OPS-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSADM-03",
+      "title": "Kelengkapan Arsip Persetujuan, Pembatalan Order, & Berita Acara",
+      "outcome": "Dokumen persetujuan tersimpan rapi dan mudah ditelusuri.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Dokumen terarsip lengkap / Total transaksi disetujui) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Register arsip Operation",
+      "roleCodes": [
+        "OPS-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSADM-04",
+      "title": "Kecepatan Distribusi Disposisi & Informasi Operation Manager",
+      "outcome": "Arahan manajer tersampaikan tepat waktu ke tim Operation SPV/Helper.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Informasi diteruskan tepat waktu / Total disposisi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log koordinasi tim Operation",
+      "roleCodes": [
+        "OPS-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSADM-05",
+      "title": "Ketepatan Waktu Penyiapan Bahan Rapat Tinjauan Mingguan",
+      "outcome": "Data performa kanal dan daftar kendala siap sebelum rapat dimulai.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Materi rapat siap sebelum jadwal / Total jadwal rapat) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Notulensi mingguan Operation",
+      "roleCodes": [
+        "OPS-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSADM-06",
+      "title": "Kepatuhan Tindak Lanjut Administrasi Klaim & Memo Internal",
+      "outcome": "Memo ke FAT, Logistik, atau HRGA terproses tanpa tertinggal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Memo selesai tepat SLA / Total memo dibuat) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Buku register memo Operation",
+      "roleCodes": [
+        "OPS-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSADM-07",
+      "title": "Keterlambatan Laporan Kritis atau Kehilangan Dokumen Persetujuan",
+      "outcome": "Menjaga keandalan dokumentasi keputusan manajerial.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus laporan terlewat atau berkas hilang",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Evaluasi Operation Manager",
+      "roleCodes": [
+        "OPS-ADM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECH-01",
+      "title": "Ketepatan Pengemasan & Penyerahan Paket Sebelum Cut-Off Kurir",
+      "outcome": "Pesanan masuk terkemas dan dipickup pada hari sesuai SLA platform.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Paket siap sebelum cut-off / Total order siap kemas) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 15,
+      "dataSource": "Log pickup ekspedisi e-commerce",
+      "roleCodes": [
+        "OPS-ECH"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECH-02",
+      "title": "Akurasi Kesesuaian Item & Varian Paket vs Label Resi",
+      "outcome": "Tidak ada salah kirim varian, ukuran, atau kekurangan isi paket.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Paket akurat tanpa komplain salah isi / Total paket kirim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Rekap komplain marketplace",
+      "roleCodes": [
+        "OPS-ECH"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECH-03",
+      "title": "Kualitas Pengemasan Aman Tanpa Kerusakan Barang di Perjalanan",
+      "outcome": "Pengemasan mencegah barang pecah, bocor, atau penyok.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Paket diterima tanpa rusak kemasan / Total paket terkirim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Data ulasan & retur rusak e-commerce",
+      "roleCodes": [
+        "OPS-ECH"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECH-04",
+      "title": "Kelengkapan Bukti Serah Terima (Manifest) dengan Kurir Pickup",
+      "outcome": "Setiap paket keluar memiliki manifest bertanda tangan/scan kurir.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Batch pickup bermenifest lengkap / Total batch pickup) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 9,
+      "dataSource": "Arsip manifest ekspedisi",
+      "roleCodes": [
+        "OPS-ECH"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECH-05",
+      "title": "Kepatuhan Pemantauan Stok Bahan Kemas Harian",
+      "outcome": "Kardus, bubble wrap, dan lakban selalu tersedia tanpa menghentikan packing.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari kerja tanpa kehabisan bahan kemas / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Kartu cek bahan kemas",
+      "roleCodes": [
+        "OPS-ECH"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECH-06",
+      "title": "Kerapian & Kebersihan Meja Packing serta Area Stok E-Commerce",
+      "outcome": "Area pengemasan tertata agar terhindar dari tertukarnya label resi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Inspeksi area packing rapi / Total inspeksi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Inspeksi Operation Manager",
+      "roleCodes": [
+        "OPS-ECH"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECH-07",
+      "title": "Paket Tertukar Label Resi atau Hilang Sebelum Diserahkan Kurir",
+      "outcome": "Menjaga akurasi pengemasan setiap resi pelanggan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus salah tempel resi atau paket hilang di area packing",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Log insiden e-commerce",
+      "roleCodes": [
+        "OPS-ECH"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSSPV-01",
+      "title": "Ketepatan Penerusan Order Terverifikasi ke Logistik Sebelum Cut-Off",
+      "outcome": "Seluruh order valid diteruskan ke gudang tepat jadwal kirim.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order diteruskan sebelum cut-off / Total order valid harian) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 12,
+      "dataSource": "Log penerusan order OPS-LOG",
+      "roleCodes": [
+        "OPS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSSPV-02",
+      "title": "Akurasi Pemrosesan Order & Harga oleh Tim Admin Kanal",
+      "outcome": "Nihil kesalahan kode barang, diskon, atau tujuan pengiriman.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order tanpa koreksi/revisi faktur / Total order diproses) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Log revisi faktur & kredit memo",
+      "roleCodes": [
+        "OPS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSSPV-03",
+      "title": "Kecepatan Penyelesaian Administrasi Retur & Nota Kredit Tim",
+      "outcome": "Dokumen retur dituntaskan maksimal sesuai SLA sejak barang diterima.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Retur tuntas sesuai SLA / Total berkas retur masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Register pemantauan retur",
+      "roleCodes": [
+        "OPS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSSPV-04",
+      "title": "Tingkat Penyelesaian Order E-Commerce Tanpa Batal Otomatis",
+      "outcome": "Pesanan marketplace terkonfirmasi dan diproses sebelum batas waktu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order diproses tanpa auto-cancel / Total order masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Dasbor penjual marketplace",
+      "roleCodes": [
+        "OPS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSSPV-05",
+      "title": "Akurasi Rekonsiliasi Status PO Modern Outlet & Taking Order",
+      "outcome": "Tidak ada PO menggantung yang terlewat jadwal kirim outlet.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(PO selesai diproses tepat jadwal kirim / Total PO masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Pelacak PO Modern Outlet",
+      "roleCodes": [
+        "OPS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSSPV-06",
+      "title": "Pelaksanaan Pembinaan & Penilaian Staf Admin Operation",
+      "outcome": "Keempat peran admin di bawah supervisi dinilai berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Staf admin terevaluasi tepat jadwal / Total anggota tim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Catatan evaluasi OPS SPV",
+      "roleCodes": [
+        "OPS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSSPV-07",
+      "title": "Keterlambatan Pemrosesan Order Kritis yang Memicu Penalti/Batal Massal",
+      "outcome": "Menjaga kedisiplinan jam operasional seluruh kanal.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah insiden terlewat cut-off atau penalti portal outlet",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Laporan kendala Operation Manager",
+      "roleCodes": [
+        "OPS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSRET-01",
+      "title": "Kecepatan Pemrosesan Dokumen Retur Sejak Fisik Diterima",
+      "outcome": "Nota retur diproses maksimal H+2 setelah verifikasi Checker.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Retur selesai <= 2 hari kerja / Total retur terverifikasi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Register waktu proses retur",
+      "roleCodes": [
+        "OPS-RET"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSRET-02",
+      "title": "Akurasi Kesesuaian Item & Nilai Nota Retur vs Fisik Barang",
+      "outcome": "Nilai pemotongan piutang sama persis dengan berita acara fisik.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Nota retur bebas revisi / Total nota retur terbit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Audit retur AR & Accounting",
+      "roleCodes": [
+        "OPS-RET"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSRET-03",
+      "title": "Kelengkapan Bukti Pendukung pada Setiap Berkas Retur",
+      "outcome": "Nomor faktur asal, foto kondisi, dan persetujuan lengkap.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Berkas retur berdokumen lengkap / Total berkas retur) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Arsip administrasi retur",
+      "roleCodes": [
+        "OPS-RET"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSRET-04",
+      "title": "Ketepatan Pemantauan Barang Retur dalam Perjalanan Kembali",
+      "outcome": "Surat tugas tarik retur terpantau hingga fisik masuk gudang.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Retur tercatat kembali tuntas tepat jadwal / Total surat tarik) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log serah terima armada-retur",
+      "roleCodes": [
+        "OPS-RET"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSRET-05",
+      "title": "Akurasi Rekonsiliasi Retur Bulanan Bersama Bagian AR & Gudang",
+      "outcome": "Seluruh transaksi retur bulan berjalan tercatat sinkron.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Bulan terekonsiliasi tanpa selisih / Total bulan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Berita acara rekonsiliasi bulanan",
+      "roleCodes": [
+        "OPS-RET"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSRET-06",
+      "title": "Ketepatan Pelaporan Klasifikasi Penyebab Retur Mingguan",
+      "outcome": "Alasan retur (rusak, ED, salah kirim, toko tutup) dikelompokkan rapi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Laporan tren terbit tepat jadwal / Total minggu) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Laporan mingguan Operation SPV",
+      "roleCodes": [
+        "OPS-RET"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSRET-07",
+      "title": "Penerbitan Nota Kredit Ganda atau Tanpa Verifikasi Fisik Checker",
+      "outcome": "Mencegah kebocoran pemotongan piutang pelanggan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus nota retur ganda atau tanpa berita acara Checker",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Audit internal FAT-OPS",
+      "roleCodes": [
+        "OPS-RET"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECM-01",
+      "title": "Tingkat Pesanan Terkonfirmasi & Terkirim Tepat SLA Platform",
+      "outcome": "Nihil keterlambatan resi atau pembatalan akibat kelalaian toko.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order dikirim tepat SLA / Total order valid marketplace) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 15,
+      "dataSource": "Metrik seller center platform",
+      "roleCodes": [
+        "OPS-ECM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECM-02",
+      "title": "Kecepatan & Tingkat Respons Chat Pelanggan (Chat Response Rate)",
+      "outcome": "Pertanyaan pembeli dijawab cepat, ramah, dan informatif.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Chat dibalas sesuai SLA platform / Total chat masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Laporan performa toko online",
+      "roleCodes": [
+        "OPS-ECM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECM-03",
+      "title": "Akurasi Sinkronisasi Stok & Harga Tayang vs Data Gudang",
+      "outcome": "Tidak terjadi pembelian item kosong atau salah harga promo.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Audit stok-harga sesuai sistem / Total item diperiksa) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Audit katalog e-commerce",
+      "roleCodes": [
+        "OPS-ECM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECM-04",
+      "title": "Kecepatan Penyelesaian Komplain & Pusat Resolusi Pembeli",
+      "outcome": "Sengketa paket ditindaklanjuti dengan bukti foto/video sebelum batas waktu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Komplain diselesaikan tepat SLA / Total komplain masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Log pusat resolusi marketplace",
+      "roleCodes": [
+        "OPS-ECM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECM-05",
+      "title": "Akurasi Rekonsiliasi Penjualan vs Pencairan Dana ke Rekening",
+      "outcome": "Seluruh pencairan saldo, ongkir, dan potongan promo cocok tercatat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Periode pencairan cocok 100% / Total siklus rekonsiliasi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Laporan settlement OPS-AR",
+      "roleCodes": [
+        "OPS-ECM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECM-06",
+      "title": "Ketepatan Penyerahan Rekap Order & Resi ke E-Commerce Helper",
+      "outcome": "Resi dicetak dan diserahkan teratur sebelum jam packing.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Batch resi diserahkan tepat jam / Total sesi harian) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 6,
+      "dataSource": "Log koordinasi packing harian",
+      "roleCodes": [
+        "OPS-ECM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSECM-07",
+      "title": "Poin Penalti Toko akibat Batal Otomatis atau Kesalahan Pengaturan Harga",
+      "outcome": "Menjaga reputasi skor toko dan margin penjualan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah pelanggaran penalti toko atau salah harga promosi",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan performa Operation SPV",
+      "roleCodes": [
+        "OPS-ECM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSAMO-01",
+      "title": "Ketepatan Waktu Pemrosesan PO Masuk ke Sales Order Gudang",
+      "outcome": "PO portal/email diproses pada hari yang sama sebelum cut-off.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(PO terproses hari sama / Total PO Modern Outlet masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 15,
+      "dataSource": "Register pemantauan PO MO",
+      "roleCodes": [
+        "OPS-AMO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSAMO-02",
+      "title": "Akurasi Kesesuaian Harga Kontrak, PLU/SKU, & Kuantitas PO",
+      "outcome": "Tidak terjadi selisih harga atau salah kode barang pada faktur.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(SO tanpa revisi harga/SKU / Total SO Modern Outlet) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Log koreksi faktur MO",
+      "roleCodes": [
+        "OPS-AMO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSAMO-03",
+      "title": "Tingkat Keberhasilan Pengiriman Sebelum Tanggal Expired PO",
+      "outcome": "Tidak ada PO kedaluwarsa karena kelalaian penjadwalan admin.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(PO terkirim sebelum expired / Total PO aktif) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Pelacak masa berlaku PO MO",
+      "roleCodes": [
+        "OPS-AMO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSAMO-04",
+      "title": "Kelengkapan Dokumen Khusus Pengiriman DC / Gerai Modern",
+      "outcome": "Surat jalan, faktur, dan lampiran portal disiapkan lengkap.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pengiriman tanpa tolak dokumen di DC / Total pengiriman) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log kendala penerimaan DC",
+      "roleCodes": [
+        "OPS-AMO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSAMO-05",
+      "title": "Kecepatan Koordinasi Selisih Harga atau Kekurangan Stok PO",
+      "outcome": "Kendala diinformasikan ke Sales Modern Outlet maksimal 1×24 jam.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kendala diklarifikasi <= 1 hari / Total PO bermasalah) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Log koordinasi OPS-MO",
+      "roleCodes": [
+        "OPS-AMO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSAMO-06",
+      "title": "Ketepatan Penyampaian Laporan Fill Rate & Status PO Mingguan",
+      "outcome": "Laporan pemenuhan tiap jaringan outlet terbit rutin.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Laporan terbit tepat jadwal / Total minggu) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Laporan mingguan Operation SPV",
+      "roleCodes": [
+        "OPS-AMO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSAMO-07",
+      "title": "Penolakan Pengiriman Gerai atau Denda Administrasi akibat Dokumen PO",
+      "outcome": "Mencegah penalti potongan tagihan dari jaringan ritel modern.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus denda administrasi atau tolak dokumen gerai",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan klaim MO & FAT",
+      "roleCodes": [
+        "OPS-AMO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSATO-01",
+      "title": "Kecepatan & Ketepatan Input Order Sales Sebelum Cut-Off Gudang",
+      "outcome": "Order valid yang masuk hari itu diteruskan lengkap sebelum batas jam.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order masuk selesai diproses tepat cut-off / Total order masuk) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 15,
+      "dataSource": "Log batch SO Taking Order",
+      "roleCodes": [
+        "OPS-ATO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSATO-02",
+      "title": "Akurasi Harga, Promo, & Nama Pelanggan pada Sales Order",
+      "outcome": "Faktur terbit bebas kesalahan ketik produk, diskon, atau alamat kirim.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(SO bebas koreksi administrasi / Total SO terbit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Log koreksi/batal faktur",
+      "roleCodes": [
+        "OPS-ATO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSATO-03",
+      "title": "Kepatuhan Verifikasi Status Kredit Pelanggan Sebelum Rilis Order",
+      "outcome": "Tidak ada order pelanggan bermasalah lolos tanpa izin AR/Sales SPV.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order diperiksa status kredit / Total order kredit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 9,
+      "dataSource": "Log persetujuan kredit AR-OPS",
+      "roleCodes": [
+        "OPS-ATO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSATO-04",
+      "title": "Tingkat Ketersediaan Info Stok & Pending Order Tepat Waktu ke Sales",
+      "outcome": "Daftar barang kosong atau order tertunda diinformasikan tiap sore.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Hari penyampaian update tepat jadwal / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 9,
+      "dataSource": "Log informasi tim Sales",
+      "roleCodes": [
+        "OPS-ATO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSATO-05",
+      "title": "Tingkat Penyelesaian Tindak Lanjut Order Tertunda (Pending Order)",
+      "outcome": "Order tertunda dipantau untuk dikirim segera atau ditutup jelas.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Pending order terselesaikan <= 3 hari / Total pending) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Daftar pantau pending order",
+      "roleCodes": [
+        "OPS-ATO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSATO-06",
+      "title": "Ketepatan Rekapitulasi Order Harian per Sales & Wilayah",
+      "outcome": "Data penjualan harian akurat sebagai acuan pemantauan Sales Supervisor.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Rekap harian terbit akurat / Total hari kerja) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 6,
+      "dataSource": "Laporan order harian TO",
+      "roleCodes": [
+        "OPS-ATO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-OPSATO-07",
+      "title": "Kesalahan Penerusan Order Dobel atau Order Blokir Kredit Tanpa Izin",
+      "outcome": "Menjaga disiplin kontrol kredit dan efisiensi armada.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus order ganda atau lolos blokir kredit",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan evaluasi OPS SPV & AR",
+      "roleCodes": [
+        "OPS-ATO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSNSM-01",
+      "title": "Pencapaian Target Omzet Penjualan Nasional",
+      "outcome": "Realisasi penjualan gabungan kanal reguler dan Modern Outlet mencapai target.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Realisasi omzet nasional / Target omzet nasional) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Laporan penjualan FAT-SLS",
+      "roleCodes": [
+        "SLS-NSM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSNSM-02",
+      "title": "Pertumbuhan Jumlah Outlet Aktif & Pemerataan Distribusi Produk",
+      "outcome": "Ekspansi basis pelanggan aktif terus bertumbuh.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Outlet aktif aktual / Target outlet aktif) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Rekap pelanggan aktif nasional",
+      "roleCodes": [
+        "SLS-NSM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSNSM-03",
+      "title": "Efektivitas Biaya Promosi & Diskon terhadap Penjualan",
+      "outcome": "Program promosi menghasilkan kenaikan penjualan tanpa menggerus margin.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Anggaran promosi disetujui / Realisasi biaya promosi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Laporan biaya promosi FAT",
+      "roleCodes": [
+        "SLS-NSM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSNSM-04",
+      "title": "Tingkat Kolektibilitas Penjualan (Pembayaran Lancar Pelanggan)",
+      "outcome": "Pertumbuhan penjualan seimbang dengan ketertiban penagihan piutang.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Penjualan tertagih tepat termin / Total penjualan kredit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Laporan aging piutang FAT",
+      "roleCodes": [
+        "SLS-NSM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSNSM-05",
+      "title": "Akurasi Proyeksi Permintaan Penjualan (Sales Forecast)",
+      "outcome": "Proyeksi kebutuhan stok mendukung perencanaan pengadaan & logistik.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(1 - |Aktual - Forecast| / Forecast) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Rekap forecast vs aktual bulanan",
+      "roleCodes": [
+        "SLS-NSM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSNSM-06",
+      "title": "Penyelesaian Pembinaan & Evaluasi Pimpinan Penjualan",
+      "outcome": "Sales Manager dan Sales Modern Outlet SPV dievaluasi berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Evaluasi terlaksana tepat jadwal / Total periode) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Rekap Record KPI SLS",
+      "roleCodes": [
+        "SLS-NSM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSNSM-07",
+      "title": "Pelanggaran Kebijakan Harga / Program Dagang Tanpa Otorisasi",
+      "outcome": "Menjaga tata kelola komersial yang sehat dan transparan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus pelanggaran ketentuan harga/diskon tanpa izin",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Audit komersial & Direksi",
+      "roleCodes": [
+        "SLS-NSM"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMGR-01",
+      "title": "Pencapaian Target Omzet Penjualan Wilayah Reguler",
+      "outcome": "Total realisasi penjualan seluruh tim di bawah Sales Manager mencapai kuota.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Omzet aktual tim reguler / Target omzet wilayah) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Laporan penjualan per area",
+      "roleCodes": [
+        "SLS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMGR-02",
+      "title": "Pencapaian Target Penjualan Produk Fokus / Prioritas",
+      "outcome": "SKU prioritas dengan margin sehat mencapai target distribusi.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Penjualan SKU fokus / Target SKU fokus) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Rekap penjualan per SKU",
+      "roleCodes": [
+        "SLS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMGR-03",
+      "title": "Pertumbuhan Toko Aktif & Akuisisi Pelanggan Baru Area",
+      "outcome": "Tim secara konsisten menambah titik penjualan aktif setiap bulan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Outlet aktif & baru / Target outlet wilayah) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Basis data pelanggan aktif",
+      "roleCodes": [
+        "SLS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMGR-04",
+      "title": "Tingkat Kepatuhan Tim terhadap Target Piutang Lancar Area",
+      "outcome": "Menjaga rasio piutang menunggak di bawah batas aman.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Piutang lancar area / Total piutang area) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Laporan aging piutang per sales",
+      "roleCodes": [
+        "SLS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMGR-05",
+      "title": "Pelaksanaan Kunjungan Pendampingan Pasar (Joint Visit)",
+      "outcome": "Melakukan supervisi langsung kondisi pasar bersama Sales Supervisor.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kunjungan terlaksana / Target jadwal kunjungan bulanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log kunjungan pasar manajer",
+      "roleCodes": [
+        "SLS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMGR-06",
+      "title": "Penyelesaian Pembinaan & Evaluasi Kinerja Sales Supervisor",
+      "outcome": "Memberikan umpan balik dan penilaian KPI berkala.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(SPV terevaluasi tepat jadwal / Total periode) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Catatan evaluasi Sales Manager",
+      "roleCodes": [
+        "SLS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMGR-07",
+      "title": "Klaim Program Promosi Tanpa Bukti atau Kredit Macet Baru akibat Kelalaian",
+      "outcome": "Menjaga disiplin persetujuan kredit dan promo di lapangan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah temuan klaim fiktif atau piutang macet baru bermasalah",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Audit internal FAT-SLS",
+      "roleCodes": [
+        "SLS-MGR"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSPV-01",
+      "title": "Pencapaian Target Omzet Penjualan Tim Supervisor",
+      "outcome": "Akumulasi penjualan anggota Sales mencapai target bulanan tim.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Realisasi omzet tim / Target omzet tim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Rekap omzet per Sales SPV",
+      "roleCodes": [
+        "SLS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSPV-02",
+      "title": "Tingkat Pencapaian Effective Call Tim Sales Harian",
+      "outcome": "Kunjungan toko menghasilkan pesanan sesuai rasio standar.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kunjungan bertransaksi / Target effective call tim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Laporan aktivitas harian Sales",
+      "roleCodes": [
+        "SLS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSPV-03",
+      "title": "Tingkat Penambahan Outlet Aktif & Distribusi SKU Merata",
+      "outcome": "Jumlah toko bertransaksi dan variasi item terjual meningkat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Outlet aktif tim / Target outlet aktif) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Laporan sebaran outlet tim",
+      "roleCodes": [
+        "SLS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSPV-04",
+      "title": "Tingkat Penyelesaian Penagihan Piutang Wilayah Tepat Waktu",
+      "outcome": "Tim Sales aktif mengingatkan pembayaran sebelum jatuh tempo.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Tagihan wilayah tertagih lancar / Total jatuh tempo) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Laporan aging piutang wilayah",
+      "roleCodes": [
+        "SLS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSPV-05",
+      "title": "Kepatuhan Pendampingan Lapangan (Coaching Visit) Anggota Tim",
+      "outcome": "Setiap anggota Sales didampingi rutin sesuai jadwal mingguan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Sesi coaching terlaksana / Target jadwal coaching) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Form pendampingan Sales SPV",
+      "roleCodes": [
+        "SLS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSPV-06",
+      "title": "Ketepatan Pengiriman Order Tim Sebelum Jam Cut-Off Admin",
+      "outcome": "Order masuk teratur agar tidak tertahan ke hari berikutnya.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order tim masuk sebelum cut-off / Total order tim) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 6,
+      "dataSource": "Log Admin Taking Order",
+      "roleCodes": [
+        "SLS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSPV-07",
+      "title": "Laporan Kunjungan Fiktif atau Kelalaian Verifikasi Alamat Outlet Baru",
+      "outcome": "Menjaga integritas data kunjungan dan pelanggan baru.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah temuan kunjungan tidak valid atau data outlet bermasalah",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Audit lapangan Sales Manager",
+      "roleCodes": [
+        "SLS-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSLS-01",
+      "title": "Pencapaian Target Omzet Penjualan Pribadi",
+      "outcome": "Realisasi nilai penjualan bulanan mencapai target individu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Omzet aktual / Target omzet individu) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Laporan penjualan per Sales",
+      "roleCodes": [
+        "SLS-SLS"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSLS-02",
+      "title": "Pencapaian Rasio Kunjungan Efektif (Effective Call)",
+      "outcome": "Kunjungan sesuai rencana rute menghasilkan pesanan nyata.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kunjungan berorder / Target effective call) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Rekap aktivitas kunjungan harian",
+      "roleCodes": [
+        "SLS-SLS"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSLS-03",
+      "title": "Kepatuhan Kunjungan Sesuai Jadwal Rute (Call Plan Adherence)",
+      "outcome": "Seluruh toko pada jadwal hari tersebut dikunjungi tertib.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kunjungan sesuai PJP / Total daftar rute harian) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Log kunjungan rute Sales",
+      "roleCodes": [
+        "SLS-SLS"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSLS-04",
+      "title": "Akuisisi Pelanggan Baru & Penjualan SKU Fokus Bulanan",
+      "outcome": "Menambah toko baru yang bertransaksi aktif serta menjual item fokus.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Outlet baru & SKU fokus tercapai / Target bulanan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 9,
+      "dataSource": "Laporan pelanggan baru Sales",
+      "roleCodes": [
+        "SLS-SLS"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSLS-05",
+      "title": "Kontribusi Kelancaran Pelunasan Piutang Pelanggan Sendiri",
+      "outcome": "Pelanggan binaan membayar tepat waktu tanpa tunggakan berlarut.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Faktur pelanggan lunas tepat termin / Total faktur jatuh tempo) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Laporan aging piutang per Sales",
+      "roleCodes": [
+        "SLS-SLS"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSLS-06",
+      "title": "Ketepatan Pengiriman Order Lengkap Sebelum Jam Cut-Off",
+      "outcome": "Order dikirim lengkap kode barang dan syarat bayarnya sebelum batas jam.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Order dikirim lengkap tepat waktu / Total order dibuat) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "daily",
+      "weight": 6,
+      "dataSource": "Log Admin Taking Order",
+      "roleCodes": [
+        "SLS-SLS"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSSLS-07",
+      "title": "Keluhan Salah Janji Harga/Promo atau Kelalaian Tindak Lanjut Keluhan",
+      "outcome": "Menjaga kepercayaan pelanggan terhadap perusahaan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah keluhan pelanggan akibat janji promo tidak sesuai aturan",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Catatan evaluasi Sales SPV",
+      "roleCodes": [
+        "SLS-SLS"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMOSPV-01",
+      "title": "Pencapaian Target Omzet Kanal Modern Outlet",
+      "outcome": "Penjualan seluruh akun jaringan ritel modern mencapai target.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Realisasi omzet MO / Target omzet MO) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Laporan penjualan Modern Outlet",
+      "roleCodes": [
+        "SLS-MO-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMOSPV-02",
+      "title": "Tingkat Pemenuhan PO Jaringan Modern Outlet (Service Level / Fill Rate)",
+      "outcome": "PO yang diterima terpenuhi optimal sesuai jadwal pengiriman DC.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Nilai barang terkirim / Total nilai PO MO valid) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Laporan fill rate OPS-MO",
+      "roleCodes": [
+        "SLS-MO-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMOSPV-03",
+      "title": "Ketersediaan Produk & Eksekusi Pajangan (OSA & Display Compliance)",
+      "outcome": "Produk aktif tersedia di rak dan materi promosi terpasang sesuai kontrak.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Gerai lolos audit OSA & display / Total gerai diaudit) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Laporan audit kunjungan gerai",
+      "roleCodes": [
+        "SLS-MO-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMOSPV-04",
+      "title": "Perluasan Jumlah Gerai Aktif & Listing SKU Baru",
+      "outcome": "Jumlah cabang gerai yang memesan dan varian SKU terdaftar meningkat.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(SKU/gerai aktif baru / Target ekspansi MO) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 9,
+      "dataSource": "Rekap listing SKU Modern Outlet",
+      "roleCodes": [
+        "SLS-MO-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMOSPV-05",
+      "title": "Efektivitas Biaya Promosi & Pengendalian Potongan Klaim Outlet",
+      "outcome": "Biaya promosi dan klaim potongan faktur sesuai perjanjian kontrak.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Klaim/promo sesuai kontrak / Total potongan faktur MO) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Rekonsiliasi klaim MO FAT-SLS",
+      "roleCodes": [
+        "SLS-MO-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMOSPV-06",
+      "title": "Pembinaan & Evaluasi Kinerja Tim Sales Modern Outlet",
+      "outcome": "Anggota tim MO terbimbing dan terevaluasi tepat waktu.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Anggota terevaluasi tepat jadwal / Total anggota MO) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "quarterly",
+      "weight": 6,
+      "dataSource": "Catatan evaluasi MO SPV",
+      "roleCodes": [
+        "SLS-MO-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMOSPV-07",
+      "title": "Denda Out-of-Stock atau Selisih Klaim Potongan Tidak Sah",
+      "outcome": "Mencegah kebocoran margin akibat denda jaringan ritel modern.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah kasus denda OOS atau klaim tidak disetujui",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Laporan evaluasi NSM & FAT",
+      "roleCodes": [
+        "SLS-MO-SPV"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMO-01",
+      "title": "Pencapaian Target Penjualan & Pertumbuhan Order Gerai Kelolaan",
+      "outcome": "Nilai transaksi gerai yang dibina memenuhi target bulanan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Omzet gerai kelolaan / Target omzet gerai) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 15,
+      "dataSource": "Laporan penjualan per akun MO",
+      "roleCodes": [
+        "SLS-MO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMO-02",
+      "title": "Kepatuhan Jadwal Kunjungan Gerai Modern Outlet",
+      "outcome": "Seluruh gerai pada rute kunjungan terdata hadir sesuai jadwal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Kunjungan gerai terlaksana / Target jadwal kunjungan) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 12,
+      "dataSource": "Log kunjungan rute MO",
+      "roleCodes": [
+        "SLS-MO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMO-03",
+      "title": "Tingkat Ketersediaan Produk di Rak Tanpa Kosong (OSA)",
+      "outcome": "Produk terdaftar tersedia di rak saat kunjungan tanpa kehabisan stok.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(SKU tersedia di rak / Total SKU terdaftar di gerai) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Checklist kunjungan OSA MO",
+      "roleCodes": [
+        "SLS-MO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMO-04",
+      "title": "Kualitas Pajangan & Keaktifan Promosi di Gerai (Merchandising)",
+      "outcome": "Produk tertata rapi, label harga terpasang, dan sesuai standar display.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Gerai memenuhi standar display / Total gerai dikunjungi) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 9,
+      "dataSource": "Foto audit display gerai MO",
+      "roleCodes": [
+        "SLS-MO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMO-05",
+      "title": "Ketepatan Pemantauan Tanggal Kedaluwarsa (FEFO) di Gerai",
+      "outcome": "Barang mendekati kedaluwarsa terdeteksi dan ditindaklanjuti lebih awal.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Temuan near-ED dilaporkan <= H-60 / Total kasus ED gerai) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Log pantau ED gerai MO",
+      "roleCodes": [
+        "SLS-MO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMO-06",
+      "title": "Ketepatan Koordinasi Penerbitan PO & Tindak Lanjut Retur Gerai",
+      "outcome": "PO terkonfirmasi ke Admin MO dan kendala pengiriman cepat dibereskan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(PO/retur terkoordinasi tepat waktu / Total kasus) × 100%",
+      "formulaKey": "percentage-ratio",
+      "suggestedTarget": null,
+      "frequency": "weekly",
+      "weight": 6,
+      "dataSource": "Log koordinasi Admin MO",
+      "roleCodes": [
+        "SLS-MO"
+      ],
+      "contentStatus": "proposed-draft"
+    },
+    {
+      "code": "KPI-SLSMO-07",
+      "title": "Barang Kedaluwarsa Ditemukan di Rak Gerai atau Keluhan Toko",
+      "outcome": "Menjaga kualitas produk dan reputasi perusahaan di ritel modern.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah temuan barang kedaluwarsa di rak atau keluhan gerai",
+      "formulaKey": "direct-value",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 3,
+      "dataSource": "Catatan evaluasi MO SPV",
+      "roleCodes": [
+        "SLS-MO"
+      ],
+      "contentStatus": "proposed-draft"
+    }
+  ]
+}
