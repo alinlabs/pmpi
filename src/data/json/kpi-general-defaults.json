@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "generalSharePercent": 40,
+  "updatedBy": "HRD PT Putra Mandiri Perkasa Indonesia",
+  "updatedAt": null,
+  "notes": "Standar KPI Umum Perusahaan ditetapkan oleh HRD dengan total bobot 40% yang digabungkan ke skor KPI staff bersama 60% KPI Khusus Posisi (total 100%).",
+  "items": [
+    {
+      "code": "KPI-HRD-01",
+      "title": "Tingkat Kehadiran & Ketepatan Waktu Kerja",
+      "outcome": "Karyawan hadir tepat waktu dan menjaga konsistensi jam kerja sesuai ketentuan perusahaan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jumlah hari hadir tepat waktu sesuai jadwal kerja / Total hari kerja wajib periode) × 100%",
+      "suggestedTarget": 95,
+      "frequency": "monthly",
+      "weight": 12,
+      "dataSource": "Rekap absensi harian dan catatan pengajuan cuti/izin HRD",
+      "active": true
+    },
+    {
+      "code": "KPI-HRD-02",
+      "title": "Kepatuhan Tata Tertib & Aturan Umum Perusahaan",
+      "outcome": "Karyawan menaati seluruh aturan umum, etika kerja, dan prosedur kedisiplinan perusahaan.",
+      "unit": "kasus",
+      "direction": "lower-is-better",
+      "formulaDescription": "Jumlah temuan pelanggaran tata tertib, teguran tertulis, atau surat peringatan aktif dari HRD (0 = nihil pelanggaran)",
+      "suggestedTarget": 0,
+      "frequency": "monthly",
+      "weight": 10,
+      "dataSource": "Catatan pembinaan disiplin dan arsip HRD",
+      "active": true
+    },
+    {
+      "code": "KPI-HRD-03",
+      "title": "Penerapan Budaya 5R & Keselamatan Kerja (K3)",
+      "outcome": "Area kerja tetap rapi, bersih, aman, dan sesuai standar keselamatan kerja perusahaan.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Skor inspeksi kerapian 5R dan kepatuhan K3 / Skor maksimal penilaian periode) × 100%",
+      "suggestedTarget": 85,
+      "frequency": "monthly",
+      "weight": 8,
+      "dataSource": "Daftar periksa inspeksi 5R dan K3 berkala",
+      "active": true
+    },
+    {
+      "code": "KPI-HRD-04",
+      "title": "Ketepatan Administrasi Kepegawaian & Pengajuan",
+      "outcome": "Seluruh pengajuan izin, cuti, dan kelengkapan data kepegawaian disampaikan tepat waktu sesuai prosedur.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jumlah pengajuan dan dokumen kepegawaian diproses sesuai ketentuan waktu / Total administrasi karyawan) × 100%",
+      "suggestedTarget": 100,
+      "frequency": "monthly",
+      "weight": 6,
+      "dataSource": "Rekap pengajuan dan arsip administrasi HRD",
+      "active": true
+    },
+    {
+      "code": "KPI-HRD-05",
+      "title": "Partisipasi Briefing, Pelatihan & Evaluasi Internal HRD",
+      "outcome": "Karyawan aktif mengikuti program pembinaan, sosialisasi aturan, dan evaluasi berkala HRD.",
+      "unit": "%",
+      "direction": "higher-is-better",
+      "formulaDescription": "(Jumlah sesi briefing, pelatihan, atau evaluasi HRD yang diikuti / Total jadwal wajib karyawan) × 100%",
+      "suggestedTarget": 90,
+      "frequency": "quarterly",
+      "weight": 4,
+      "dataSource": "Daftar hadir pelatihan dan berita acara evaluasi HRD",
+      "active": true
+    }
+  ]
+}

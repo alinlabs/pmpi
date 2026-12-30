@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "code": "DIR",
+      "slug": "direksi",
+      "name": "Direksi",
+      "description": "Penetapan arah strategis, tata kelola kebijakan perusahaan, persetujuan lintas fungsi, dan pengawasan kinerja keseluruhan organisasi.",
+      "displayOrder": 1
+    },
+    {
+      "code": "PA",
+      "slug": "personal-assistant",
+      "name": "Personal Assistant",
+      "description": "Dukungan kesekretariatan eksekutif, pengaturan agenda direksi, notulensi rapat pimpinan, dan tindak lanjut disposisi antarunit.",
+      "displayOrder": 2
+    },
+    {
+      "code": "HRGA",
+      "slug": "hrga",
+      "name": "HRGA",
+      "description": "Pengelolaan sumber daya manusia, rekrutmen, administrasi kepegawaian, kepatuhan legal, serta pemeliharaan fasilitas dan layanan umum kantor.",
+      "displayOrder": 3
+    },
+    {
+      "code": "FAT",
+      "slug": "finance-accounting-tax",
+      "name": "Finance, Accounting & Tax",
+      "description": "Pengelolaan kas dan perbankan, penagihan piutang, verifikasi pembayaran utang, pembukuan akuntansi, dan pelaporan perpajakan perusahaan.",
+      "displayOrder": 4
+    },
+    {
+      "code": "LOG",
+      "slug": "distribution-logistic",
+      "name": "Distribution Logistic",
+      "description": "Pengelolaan gudang, penerimaan dan pemeriksaan stok, penjadwalan armada pengiriman, serta distribusi barang tepat waktu.",
+      "displayOrder": 5
+    },
+    {
+      "code": "IT",
+      "slug": "it",
+      "name": "IT",
+      "description": "Pemeliharaan infrastruktur perangkat keras dan jaringan, dukungan operasional pengguna, serta pengembangan sistem dan aplikasi internal.",
+      "displayOrder": 6
+    },
+    {
+      "code": "OPS",
+      "slug": "operation",
+      "name": "Operation",
+      "description": "Pengendalian operasi harian, pemrosesan pesanan Modern Outlet, Taking Order, E-Commerce, administrasi retur, dan dukungan pemenuhan pesanan.",
+      "displayOrder": 7
+    },
+    {
+      "code": "SLS",
+      "slug": "sales",
+      "name": "Sales",
+      "description": "Pengembangan penjualan nasional, pengelolaan tim penjualan reguler dan Modern Outlet, pencapaian target omzet, serta pembinaan hubungan pelanggan.",
+      "displayOrder": 8
+    }
+  ]
+}
